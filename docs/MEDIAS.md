@@ -18,7 +18,8 @@ Partout : plaques masquées, accord écrit des personnes et propriétaires, fich
 
 | Média | Origine | Licence |
 | --- | --- | --- |
-| Voiture 3D et scènes de l'ouverture | « Car Concept », Eric Chadwick et DGG, modifiée | CC BY 4.0, **attribution obligatoire** sur `/credits` |
+| Voiture de l'ouverture (IMG 9300), du diptyque (IMG 9298) et de la conclusion (IMG 9288) | Alexander-93, Wikimedia Commons ([9300](https://commons.wikimedia.org/wiki/File:Peugeot_e-2008_Facelift_Autofr%C3%BChling_Ulm_IMG_9300.jpg), [9298](https://commons.wikimedia.org/wiki/File:Peugeot_e-2008_Facelift_Autofr%C3%BChling_Ulm_IMG_9298.jpg), [9288](https://commons.wikimedia.org/wiki/File:Peugeot_e-2008_Facelift_Autofr%C3%BChling_Ulm_IMG_9288.jpg)), modifiées | CC BY-SA 4.0 : **attribution obligatoire** sur `/credits`, images modifiées sous la même licence |
+| Voiture 3D, gros plans carrosserie, échappement et roue | Modélisée pour le projet (`scripts/render/vehicule.py`) | Propriété du projet, hors droits du constructeur (voir [VEHICULE.md](VEHICULE.md)) |
 | Planche de bord, écran et valise de diagnostic | Modélisés pour le projet (`scripts/render/scenes.py`) | Propriété du projet |
 | Voiture bâchée | Poly Haven | CC0 |
 | Photos d'ambiance | Unsplash, identifiants dans `content/photos.json` | Licence Unsplash |
@@ -29,5 +30,7 @@ Partout : plaques masquées, accord écrit des personnes et propriétaires, fich
 Plaques et enseignes lisibles floutées, étiquette du bidon d'huile retirée. Les écrans dessinés n'imitent aucune interface de marque. Des marques automobiles restent reconnaissables sur certaines photos : elles seront remplacées par de vraies photos de Foued.
 
 ## Régénérer
+
+Voiture photographiée : marche à suivre dans [VEHICULE.md](VEHICULE.md).
 
 `scripts/render/` (Blender) produit les scènes. `ecran.py` et `ecrans_bord.py` dessinent les écrans, passés par `FA_ECRAN` et `FA_ECRANS`. Ensuite, `scripts/media/` prépare photos, scènes, modèle et données géographiques.

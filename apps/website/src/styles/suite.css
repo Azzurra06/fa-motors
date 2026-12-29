@@ -858,10 +858,11 @@
 /* La voiture occupe la moitié droite : les textes restent sur le noir. */
 .final-pose,
 .final canvas {
+  --large: min(72vw, var(--haut) * 1.78);
   position: absolute;
-  inset: auto auto 0 17vw;
-  width: 92vw;
-  height: 100%;
+  inset: auto calc(var(--large) * -0.045) 0 auto;
+  width: var(--large);
+  height: calc(var(--large) * 9 / 16);
 }
 .final-pose img {
   object-position: 0 100%;

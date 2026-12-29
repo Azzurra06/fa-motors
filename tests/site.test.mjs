@@ -427,6 +427,19 @@ describe('Navigateur', { concurrency: 4 }, () => {
     ]);
     await p.context().close();
   });
+  test('voiture : crédits des photographies et modèle du projet', async () => {
+    const html = await (await fetch(`${DEMO}/credits`)).text();
+    assert.match(html, /Alexander-93/);
+    assert.match(html, /creativecommons\.org\/licenses\/by-sa\/4\.0/);
+    assert.equal(html.match(/commons\.wikimedia\.org\/wiki\/File:/g).length, 3);
+    assert.doesNotMatch(html, /Car Concept/);
+    const glb = readFileSync('apps/website/public/media/3d/voiture.glb');
+    assert.ok(glb.length < 1.8e6, `modèle 3D trop lourd : ${glb.length}`);
+    const json = JSON.parse(glb.subarray(20, 20 + glb.readUInt32LE(12)).toString());
+    assert.equal(json.images, undefined);
+    const noms = json.materials.map((m) => m.name);
+    for (const n of ['Laque', 'Glass', 'Headlight']) assert.ok(noms.includes(n), n);
+  });
   test('exploration 3D : chargement différé et fiche', async () => {
     const p = await page();
     assert.equal(await p.evaluate(() => performance.getEntriesByType('resource').some((r) => r.name.endsWith('.glb'))), false);

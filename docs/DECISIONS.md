@@ -4,7 +4,7 @@
 
 **2. Pas de React sur la vitrine.** La page d'accueil est surtout du contenu et des scènes graphiques. React est réservé aux écrans à états nombreux (configurateur, réservation, back-office).
 
-**3. Lumière calculée en direct sur des rendus photoréalistes.** Une voiture 3D temps réel dans l'ouverture aurait été lourde et moins belle. Chaque lampe est rendue séparément sous Blender, puis mélangée par un petit shader. Le poids est celui de quelques images.
+**3. Lumière calculée en direct sur des images photoréalistes.** Une voiture 3D temps réel dans l'ouverture aurait été lourde et moins belle. Chaque lampe est calculée séparément sous Blender, puis mélangée par un petit shader. Le poids est celui de quelques images.
 
 **4. La 3D temps réel est limitée à l'exploration.** Elle est chargée à l'approche de la section, avec image fixe de repli.
 
@@ -26,6 +26,6 @@
 
 **13. Pas de comparaison avant/après.** Sans travaux réels à montrer, la section n'apportait qu'une image de synthèse. Elle est retirée avec ses ressources. Elle pourra revenir avec de vraies photos.
 
-**14. La voiture principale reste provisoire.** Aucun modèle libre de Peugeot 2008 restylée n'est au niveau. Options, droits et remplacement : [VEHICULE.md](VEHICULE.md).
+**14. Une vraie voiture photographiée, une 3D faite maison.** Aucun modèle libre de Peugeot 2008 restylée n'était au niveau. L'ouverture, le diptyque et la conclusion partent de photographies libres, et l'exploration utilise un modèle construit pour le projet. Ce modèle sert aussi à calculer la lumière posée sur les photos, ce qui conserve l'éclairage animé. Droits et limites : [VEHICULE.md](VEHICULE.md).
 
 **15. Mécanique en accordéon.** Quatre lignes, une seule ouverte, une photographie qui suit. Les listes détaillées sont réservées à la page dédiée.

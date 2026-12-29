@@ -25,7 +25,7 @@
 
 - [ ] Direction artistique, logo, rythme de la page
 - [ ] Ton des textes
-- [ ] Voiture de synthèse en ouverture, ou photo d'une vraie voiture plus tard
+- [ ] Voiture de démonstration (photos libres et modèle 3D) : avis sur les droits du constructeur, voir [VEHICULE.md](VEHICULE.md)
 - [ ] Informations de Foued : téléphone, WhatsApp, e-mail, intitulé exact du BTS, formulation du parcours chez Peugeot, langues parlées
 - [ ] Liste des interventions de mécanique (`content/mecanique.json`), spécialité par spécialité
 - [ ] Lecture à la valise : proposée seule, ou seulement pendant une inspection

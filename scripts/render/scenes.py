@@ -87,7 +87,7 @@ def _covered(k):
     return objs
 
 
-def _duo(k, nom, couverte, mobile=False):
+def _duo(k, nom, couverte, mobile=False, photo=None):
     """Deux univers qui se font face : la voiture entiere, en bas, devant un cyclorama eclaire par le sol.
 
     Trois groupes de lampes rendus separement, melanges ensuite (scripts/media/scenes.py) :
@@ -122,6 +122,8 @@ def _duo(k, nom, couverte, mobile=False):
     ]
     for l in corps + eclat:
         k.only_on(l, objs + [sol] if l.name == "haut" else objs)
+    if photo:
+        _appareil(k, photo); _passes(k, {"fond": fond, "corps": corps, "eclat": eclat}, objs, M, (("Headlight", 1.6),)); return
     if mobile:
         k.camera(cam, (0, 0, 0.7), 42, 1000, 1500, shift=(0.035 * sens, 0.25), fstop=1.8, focus=(0, -1.6, 0.6))
     else:
@@ -139,12 +141,13 @@ def scene_duo_cherchee_m(k): _duo(k, "cherchee", True, True)
 def scene_disque(k):
     """Roue propre, disque visible a travers la jante (recit de l'annonce)."""
     k.load_car(); k.floor()
+    c = (0.80, -1.30, 0.36)
     lights = [
-        k.area("a", (3.2, -2.6, 1.9), (1.6, 1.2), target=(1, -1.49, 0.38), power=70, color=ICE),
-        k.area("b", (2.6, 0.6, 0.9), (0.3, 1.8), target=(1, -1.49, 0.38), power=60, color=COLD),
-        k.area("c", (1.2, -1.4, 3.0), (3, 0.4), target=(1, -1.4, 0), power=80, color=ICE),
+        k.area("a", (3.2, -2.5, 1.9), (1.6, 1.2), target=c, power=70, color=ICE),
+        k.area("b", (2.6, 0.7, 0.9), (0.3, 1.8), target=c, power=60, color=COLD),
+        k.area("c", (1.2, -1.3, 3.0), (3, 0.4), target=(1, -1.3, 0), power=80, color=ICE),
     ]
-    k.camera((3.0, -2.35, 0.55), (1.0, -1.45, 0.42), 62, 1600, 1000, fstop=5.6)
+    k.camera((2.75, -2.20, 0.52), (0.80, -1.28, 0.40), 62, 1600, 1000, fstop=5.6)
     k.solo(lights, "aa-disque")
 
 
@@ -152,23 +155,21 @@ def scene_disque(k):
 
 def scene_detail_carrosserie(k):
     """Portiere repeinte et mal ajustee : la teinte et le jour ne correspondent plus au reste."""
-    import math
+    import vehicule
     objs, M = k.load_car(); k.glow_init(M); k.floor()
-    teinte = M["Paint 1 Carmine"].copy()
-    k.setp(teinte, Base_Color=(0.012, 0.034, 0.092, 1), Metallic=0.3, Roughness=0.42, Coat_Weight=0.6, Coat_Roughness=0.12)
-    for o in objs:
-        if o.name.startswith("BodyDoorLColor"):
-            if o.name.endswith("1"):
-                o.material_slots[0].material = teinte
-            o.matrix_world.translation.x += 0.014
-            o.matrix_world.translation.y -= 0.012
-            o.matrix_world.translation.z -= 0.008
+    teinte = M["Laque"].copy()
+    k.setp(teinte, Base_Color=(0.013, 0.037, 0.092, 1), Metallic=0.3, Roughness=0.42, Coat_Weight=0.6, Coat_Roughness=0.12)
+    # La portiere avant, repeinte, est posee en surepaisseur : le jour devient irregulier.
+    vehicule.MAT["teinte"] = teinte
+    caisse = vehicule.Caisse(next(o for o in objs if o.name.startswith("caisse")))
+    contour = [(.775, -.79, 1.026), (.864, -.832, .934), (.881, -.856, .771), (.874, -.858, .565), (.868, -.832, .392), (.855, .100, .392), (.858, .108, .578), (.877, .133, .779), (.856, .163, .960), (.785, .204, 1.036)]
+    caisse.piece("portiere", contour, "teinte", 0.013, n=(1, 0, 0), r=0.004, bord=0.012, double=False)
     L = [
         k.area("a", (3.4, 0.2, 2.2), (0.22, 4.5), target=(1.1, 0.6, 0.6), power=95, color=ICE),
         k.area("b", (2.8, 2.6, 0.9), (0.3, 2.2), target=(1.1, 0.6, 0.6), power=55, color=COLD),
         k.area("c", (1.0, 0.4, 3.0), (3, 0.4), target=(1, 0.5, 0), power=60, color=ICE),
     ]
-    k.camera((2.75, 1.75, 0.95), (1.06, 0.55, 0.68), 62, 1200, 750, fstop=4)
+    k.camera((2.55, 1.35, 1.08), (0.86, 0.16, 0.76), 62, 1200, 750, fstop=4)
     k.solo(L, "detail-carrosserie")
 
 
@@ -296,6 +297,8 @@ def scene_detail_echappement(k):
     """Double sortie d'echappement encrassee, sous le bouclier arriere."""
     import bpy, math
     objs, M = k.load_car(); k.glow_init(M); k.floor()
+    for o in objs:
+        if o.name.startswith("echappement"): o.hide_render = True
     inox = bpy.data.materials.new("inox"); inox.use_nodes = True
     nt, b = inox.node_tree, k.bsdf(inox)
     b.inputs["Metallic"].default_value = 1.0
@@ -308,7 +311,7 @@ def scene_detail_echappement(k):
     k.setp(suie, Base_Color=(0.004, 0.004, 0.004, 1), Roughness=0.95)
     for x in (-0.42, -0.62):
         for rayon, mat, prof in ((0.085, inox, 0.34), (0.076, suie, 0.336)):
-            bpy.ops.mesh.primitive_cylinder_add(radius=rayon, depth=prof, end_fill_type="NOTHING", vertices=96, location=(x, 2.02, 0.24), rotation=(math.radians(90), 0, 0))
+            bpy.ops.mesh.primitive_cylinder_add(radius=rayon, depth=prof, end_fill_type="NOTHING", vertices=96, location=(x, 2.06, 0.31), rotation=(math.radians(90), 0, 0))
             o = bpy.context.object; bpy.ops.object.shade_smooth(); o.data.materials.append(mat)
             if mat is inox:
                 e = o.modifiers.new("e", "SOLIDIFY"); e.thickness = 0.009; e.offset = -1
@@ -318,7 +321,7 @@ def scene_detail_echappement(k):
         k.area("b", (1.4, 3.6, 0.6), (0.3, 1.4), target=(-0.5, 2, 0.3), power=16, color=COLD),
         k.area("c", (-0.5, 3.0, 2.6), (3, 0.3), target=(-0.5, 2, 0.4), power=50, color=ICE),
     ]
-    k.camera((-1.5, 3.75, 0.5), (-0.5, 2.1, 0.3), 68, 1200, 750, fstop=5.6)
+    k.camera((-1.5, 3.85, 0.62), (-0.5, 2.1, 0.40), 68, 1200, 750, fstop=5.6)
     k.solo(L, "detail-echappement")
 
 
@@ -394,3 +397,73 @@ def scene_multimedia(k):
     ]
     k.camera((0.34, -0.92, 0.42), (-0.06, 0.08, 0.07), 40, 1600, 1000, fstop=5.6, focus=(0, 0.03, 0.12))
     k.solo(L, "multimedia")
+
+
+# ---------- Photographies reeclairees ----------
+# Positions des appareils retrouvees a partir des photos (largeur ramenee a 500 px) : le modele 3D se superpose
+# au vehicule photographie et fournit la lumiere du studio, lampe par lampe (scripts/media/photo2008.py).
+APPAREILS = {
+    "avant": dict(h=285, c=(5.0551, -7.5856, 1.4320), t=(0.4765, -1.0602, 0.7576), f=1251.2, a=-0.01289),
+    "arriere": dict(h=309, c=(3.9734, 7.0748, 1.5319), t=(-0.0842, 0.2401, 0.6254), f=1193.2, a=0.00533),
+    "droite": dict(h=283, c=(-5.5278, -8.2730, 1.4350), t=(-0.4205, -0.9841, 0.7651), f=1354.6, a=0.00315),
+}
+# Cadre final : largeur, hauteur, echelle (px par unite photo), decalage x, y.
+CADRES = {
+    "hero_d": ("avant", 1920, 1080, 2.15, 834, 445),
+    "hero_m": ("avant", 900, 1600, 2.75, -4, 510),
+    "final": ("arriere", 1920, 1080, 2.75, 562, 249),
+    "duo_trouvee": ("droite", 1600, 1300, 2.0, 52, 690),
+    "duo_trouvee_m": ("droite", 1000, 1500, 1.66, 92, 862),
+}
+
+
+def _appareil(k, cadre):
+    import math
+    from mathutils import Matrix, Vector
+    nom, w, h, e, ox, oy = CADRES[cadre]; q = APPAREILS[nom]
+    o = k.camera(q["c"], q["t"], q["f"] * e * 36 / w, w, h, shift=((w / 2 - 250 * e - ox) / w, (q["h"] / 2 * e + oy - h / 2) / w))
+    o.data.sensor_width = 36; o.data.sensor_fit = "HORIZONTAL"
+    o.matrix_world = Matrix.Translation(q["c"]) @ (Vector(q["c"]) - Vector(q["t"])).to_track_quat("Z", "Y").to_matrix().to_4x4() @ Matrix.Rotation(q["a"], 4, "Z")
+    return q["c"]
+
+
+def _passes(k, L, objs, M, glow=()):
+    """Trois rendus par lampe : reflets (materiaux reels), eclairement (blanc mat), sol seul."""
+    import bpy
+    vl = k.S.view_layers[0]; blanc = bpy.data.materials.new("blanc"); blanc.use_nodes = True
+    k.setp(blanc, Base_Color=(0.8, 0.8, 0.8, 1), Roughness=1.0, Specular_IOR_Level=0.0)
+    # Identifiants : laque en rouge, vitres en vert, noir laque en bleu.
+    if not k.A.only or "id" in k.A.only.split(","):
+        liens = [(s, s.material) for o in objs if o.type == "MESH" for s in o.material_slots]; ident = {}
+        for n, c in (("Laque", (1, 0, 0)), ("Glass", (0, 1, 0)), ("NoirLaque", (0, 0, 1)), ("", (1, 1, 1))):
+            m = bpy.data.materials.new("id" + n); m.use_nodes = True
+            k.setp(m, Base_Color=(0, 0, 0, 1), Specular_IOR_Level=0.0, Emission_Color=(*c, 1), Emission_Strength=1.0); ident[n] = m
+        for s, m in liens: s.material = ident[m.name if m.name in ident else ""]
+        k.solo([], "id"); [setattr(s, "material", m) for s, m in liens]
+    for n, lampes in L.items():
+        g = glow if n in ("feux", "corps") else ()
+        k.solo(lampes, n + "-r", g)
+        vl.material_override = blanc; k.solo(lampes, n + "-e", ()); vl.material_override = None
+        for o in objs: o.visible_camera = False
+        k.S.render.resolution_percentage = 50; k.solo(lampes, n + "-s", g); k.S.render.resolution_percentage = 100
+        for o in objs: o.visible_camera = True
+
+
+def scene_photo_hero_d(k, cadre="hero_d"):
+    objs, M = k.load_car(); k.glow_init(M); k.floor(); L = rig(k, objs); _appareil(k, cadre)
+    _passes(k, L, objs, M, (("Headlight", 1.6),))
+
+
+def scene_photo_hero_m(k): scene_photo_hero_d(k, "hero_m")
+
+
+def scene_photo_final(k):
+    objs, M = k.load_car(); k.glow_init(M); k.floor(); L = rig(k, objs)
+    L = {n: L[n] for n in ("tube1", "tube2", "tube3", "contre", "flanc")}
+    for lampe in L["contre"] + L["flanc"]: k.only_on(lampe, objs)
+    L["feux"] = [k.area("lueur", (0, 2.35, 0.95), (1.9, 0.05), target=(0, 5, 0), power=26, color=(1.0, 0.04, 0.03))]
+    _appareil(k, "final"); _passes(k, L, objs, M, (("Brakelight", 2.2),))
+
+
+def scene_photo_duo(k): _duo(k, "trouvee", False, photo="duo_trouvee")
+def scene_photo_duo_m(k): _duo(k, "trouvee", False, True, photo="duo_trouvee_m")

@@ -9,7 +9,7 @@
   --haut: max(540px, 100svh - clamp(0px, (100svh - 640px) * 0.45, 104px));
   --u: min(100vw / 1900, var(--haut) / 1120);
   --zone: clamp(430px, 37vw, 620px);
-  --gauche: max(100vw - var(--l) * var(--u), var(--marge) + var(--zone) - 420 * var(--u));
+  --gauche: max(100vw - var(--l) * var(--u), var(--marge) + var(--zone) - 850 * var(--u));
   position: relative;
   height: var(--haut);
   overflow: clip;
@@ -52,7 +52,7 @@
 .hero-titre {
   position: absolute;
   left: var(--marge);
-  bottom: calc(480 * var(--u));
+  bottom: calc(566 * var(--u));
   font-size: calc(230 * var(--u));
   line-height: 0.88;
   letter-spacing: -0.022em;
@@ -124,8 +124,8 @@
   .hero::after {
     content: '';
     position: absolute;
-    inset: 50% 0 0;
-    background: linear-gradient(transparent, rgb(8 9 12 / 0.94) 46%);
+    inset: 61% 0 0;
+    background: linear-gradient(transparent, rgb(8 9 12 / 0.94) 34%);
     pointer-events: none;
   }
   .hero-titre-plan {
@@ -183,8 +183,8 @@
     --haut: 740px;
   }
   .hero::after {
-    inset: 36% 0 0;
-    background: linear-gradient(transparent, var(--color-carbone) 34%);
+    inset: 50% 0 0;
+    background: linear-gradient(transparent, var(--color-carbone) 24%);
   }
   .hero-actions {
     grid-template-columns: 1fr;

@@ -1,5 +1,12 @@
 # Journal
 
+## 0.5.0 - Véhicule principal
+
+- Ouverture, diptyque et conclusion : photographies réelles d'une Peugeot 2008 restylée, repeintes en bleu profond, sans plaque ni logo. Éclairage animé conservé.
+- Exploration 3D : voiture modélisée pour le projet, cadrages et points de contrôle replacés. Plus aucun modèle 3D tiers pour la voiture principale.
+- Gros plans carrosserie, échappement et roue refaits avec cette voiture.
+- Crédits, licences et limites : docs/VEHICULE.md et page Crédits.
+
 ## 0.4.0 - Recette graphique
 
 - Diptyque recomposé : deux univers photographiques sur toute la hauteur, éclairage progressif au survol, cadrages propres au mobile.

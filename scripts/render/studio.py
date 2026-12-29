@@ -16,7 +16,7 @@ from mathutils import Vector
 ap = argparse.ArgumentParser()
 ap.add_argument("scene")
 ap.add_argument("out")
-ap.add_argument("--car", default=os.environ.get("FA_CAR_GLB", "CarConcept.glb"))
+ap.add_argument("--car", default=os.environ.get("FA_CAR_GLB", "voiture.glb"))
 ap.add_argument("--covered", default=os.environ.get("FA_COVERED", ""))
 ap.add_argument("--scale", type=float, default=1.0)
 ap.add_argument("--samples", type=int, default=64)
@@ -66,21 +66,9 @@ def load_car():
     bpy.ops.import_scene.gltf(filepath=A.car)
     objs = [o for o in bpy.data.objects if o not in before]
     M = {m.name: m for m in bpy.data.materials}
-    # Livree FA Motors : bleu nuit laque, bas de caisse carbone satine. Logos tiers retires.
-    setp(M["Paint 1 Carmine"], Base_Color=(0.006, 0.017, 0.05, 1), Metallic=0.55, Roughness=0.26, Coat_Weight=1.0, Coat_Roughness=0.02)
-    setp(M["Paint 2 Carmine"], Base_Color=(0.004, 0.005, 0.008, 1), Metallic=0.2, Roughness=0.32, Coat_Weight=0.35)
-    setp(M["Brake"], Base_Color=(0.02, 0.10, 0.62, 1), Roughness=0.25, Emission_Strength=0.0)
-    for n in ("Interior 3 Carmine",):
-        setp(M[n], Base_Color=(0.012, 0.03, 0.09, 1))
-    for n in ("License", "Hardware", "Mirror", "Rim1", "Rim2"):
-        if n in M:
-            setp(M[n], Emission_Strength=0.0)
+    # Modele du projet (scripts/render/vehicule.py), sans marque ni logo : on assombrit la livree pour le studio.
+    setp(M["Laque"], Base_Color=(0.006, 0.019, 0.05, 1), Metallic=0.55, Roughness=0.26, Coat_Weight=1.0, Coat_Roughness=0.02)
     setp(M["Tireside"], Base_Color=(0.007, 0.0075, 0.009, 1), Roughness=0.5)
-    if "License" in M:
-        setp(M["License"], Base_Color=(0.01, 0.012, 0.016, 1))
-    for o in objs:
-        if o.name.startswith("InteriorSteeringEmblem"):
-            o.hide_render = True
     return objs, M
 
 
@@ -167,7 +155,7 @@ GLOW = {}
 
 
 def glow_init(M):
-    for n in ("Headlight", "Brakelight", "Signallight", "Dashboard"):
+    for n in ("Headlight", "Brakelight", "Dashboard"):
         i = bsdf(M[n]).inputs["Emission Strength"]
         GLOW[n] = (i, i.default_value)
 

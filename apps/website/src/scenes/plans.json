@@ -4,7 +4,7 @@
   "lampes": [
    {
     "nom": "tube1",
-    "expo": 7.4286,
+    "expo": 7.1779,
     "pose": 0.35
    },
    {
@@ -14,17 +14,17 @@
    },
    {
     "nom": "tube3",
-    "expo": 7.6471,
+    "expo": 5.1891,
     "pose": 0.34
    },
    {
     "nom": "tube4",
-    "expo": 6.9774,
+    "expo": 2.552,
     "pose": 0.3
    },
    {
     "nom": "tube5",
-    "expo": 4.4353,
+    "expo": 1.5173,
     "pose": 0.2
    },
    {
@@ -34,17 +34,17 @@
    },
    {
     "nom": "flanc",
-    "expo": 3.5644,
+    "expo": 1.2557,
     "pose": 0.55
    },
    {
     "nom": "face",
-    "expo": 0.5628,
+    "expo": 0.609,
     "pose": 0.16
    },
    {
     "nom": "feux",
-    "expo": 3.4667,
+    "expo": 1.4609,
     "pose": 0.75
    }
   ]
@@ -64,17 +64,17 @@
    },
    {
     "nom": "tube3",
-    "expo": 7.6471,
+    "expo": 6.3987,
     "pose": 0.34
    },
    {
     "nom": "tube4",
-    "expo": 5.5704,
+    "expo": 3.2887,
     "pose": 0.3
    },
    {
     "nom": "tube5",
-    "expo": 4.0906,
+    "expo": 2.1532,
     "pose": 0.2
    },
    {
@@ -84,17 +84,17 @@
    },
    {
     "nom": "flanc",
-    "expo": 1.1638,
+    "expo": 1.408,
     "pose": 0.55
    },
    {
     "nom": "face",
-    "expo": 0.5467,
+    "expo": 0.7325,
     "pose": 0.16
    },
    {
     "nom": "feux",
-    "expo": 3.4667,
+    "expo": 1.4698,
     "pose": 0.75
    }
   ]
@@ -104,32 +104,32 @@
   "lampes": [
    {
     "nom": "tube1",
-    "expo": 5.4809,
+    "expo": 1.1391,
     "pose": 0.35
    },
    {
     "nom": "tube2",
-    "expo": 8.6667,
+    "expo": 3.3304,
     "pose": 0.3
    },
    {
     "nom": "tube3",
-    "expo": 7.6471,
+    "expo": 5.6181,
     "pose": 0.34
    },
    {
     "nom": "contre",
-    "expo": 1.5884,
+    "expo": 1.5944,
     "pose": 0.9
    },
    {
     "nom": "flanc",
-    "expo": 3.1706,
+    "expo": 0.9674,
     "pose": 0.55
    },
    {
     "nom": "feux",
-    "expo": 0.8205,
+    "expo": 0.4307,
     "pose": 0.75
    }
   ]

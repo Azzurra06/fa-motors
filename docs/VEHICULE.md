@@ -1,36 +1,43 @@
 # Véhicule principal
 
-Souhait : Peugeot 2008 de deuxième génération restylée (2023 et après), GT, bleu profond, dans l'ouverture, le diptyque, l'exploration 3D et la conclusion.
+Peugeot 2008 de deuxième génération restylée, finition GT, repeinte en bleu profond.
 
-État : **non remplacé**. Aucun modèle libre n'est à la fois de la bonne génération, assez précis et clair sur ses droits. La voiture actuelle reste en place et aucune fonction 3D n'est modifiée.
+| Emplacement | Nature |
+| --- | --- |
+| Ouverture, diptyque « déjà trouvée », conclusion | Vraies photographies, repeintes et rééclairées en studio |
+| Exploration 3D, gros plans carrosserie, échappement et roue | Modèle 3D réalisé pour le projet |
 
-## Modèles étudiés
+## Photographies
 
-| Source | Génération | Droits affichés | Verdict |
-| --- | --- | --- | --- |
-| Sketchfab, « Peugeot 2008 (2024) », Teegrane | Restylée | CC BY-SA | Généré par IA depuis des photos : arêtes irrégulières, calandre fondue, signature à trois griffes absente. Inutilisable de près |
-| Sketchfab, autres 2008 gratuites | 2020 | CC BY pour certaines | Mauvaise génération. Deux proviennent de jeux vidéo : droits non fiables |
-| RenderHub, « E-2008 2024 », 80 $ affichés | Restylée | Usage éditorial seulement | Interdit sur un site commercial |
-| 3DModels.org, e-2008 GT 2025, environ 81 $ | Restylée | « Royalty Free » annoncé, page non vérifiée | Candidat, licence et aperçus à confirmer avec le vendeur |
-| CGTrader, e-2008 2024, environ 69 $ | Restylée | « Royalty Free » annoncé, page non vérifiée | Candidat, disponibilité et licence à confirmer |
-| hum2d, e-2008 GT 2024, 759 000 polygones | Restylée | « Royalty Free » annoncé, prix non affiché | Candidat pour les rendus, à alléger pour le web |
+Auteur : Alexander-93, Wikimedia Commons, licence CC BY-SA 4.0. Usage commercial autorisé, à deux conditions : citer l'auteur (page `/credits`) et laisser les images modifiées sous la même licence. Ce ne sont pas des images « sans obligation ».
 
-Prix relevés en décembre 2026, à vérifier avant toute décision. Aucun achat sans accord explicite.
+Plaques, lion, nom du modèle, enseigne du vendeur et vignettes sont retirés.
 
-## Avant de choisir
+## Modèle 3D
 
-- Une licence de modèle 3D ne donne aucun droit sur la marque ni sur le dessin de la voiture. Obtenir du vendeur une confirmation écrite d'usage commercial en ligne, y compris pour un modèle téléchargé par le navigateur.
-- Retirer lion et inscriptions. Ne jamais laisser croire à un lien avec le constructeur. Un avis juridique est recommandé si la voiture devient la signature du site.
-- Autre voie : photographier une vraie 2008, avec l'accord du propriétaire et une cession de droits du photographe, pour l'ouverture, le diptyque et la conclusion. L'exploration 3D garde alors la voiture actuelle.
+`scripts/render/vehicule.py` construit la voiture entière : caisse lissée, vitrages, optiques, calandre, roues, habitacle simplifié. Les proportions et les contours ont été relevés sur des photographies dont la position de prise de vue a été retrouvée par calcul. Aucun logo, aucune inscription.
 
-## Fichier attendu
+Limites connues : habitacle simplifié, dessous de caisse absent, motif de calandre approché. Le modèle est fait pour les cadrages du site, pas pour un très gros plan.
 
-GLB, FBX ou BLEND. Carrosserie, vitrages, roues, pneus, optiques et feux séparés. Intérieur au moins simplifié. Matériaux PBR. Échelle réelle.
+## Droits du constructeur
 
-## Remplacement
+Le modèle 3D et les photos sont utilisables, mais la marque et le dessin de la voiture appartiennent au constructeur. Ne jamais remettre le lion ni le nom, ne jamais laisser croire à un lien commercial. Un avis juridique reste recommandé avant la mise en ligne si cette voiture devient la signature du site. La solution la plus sûre à terme : photographier de vraies voitures suivies par Foued, avec l'accord des propriétaires.
 
-1. Associer les matériaux du fichier dans `load_car` (`scripts/render/studio.py`), puis définir `FA_CAR_GLB`.
-2. Relancer les scènes de `scripts/render/scenes.py` : ouverture (bureau et mobile), diptyque (quatre cadrages), détails, fond de l'exploration, conclusion.
-3. Composer les médias avec `scripts/media/scenes.py`, alléger le modèle avec `pnpm model`.
-4. Replacer les points de contrôle et les caméras dans `apps/website/src/scenes/voiture.ts`.
-5. Mettre à jour les crédits, puis lancer `pnpm test`.
+## Régénérer
+
+```bash
+python3 scripts/render/vehicule.py voiture.glb
+```
+
+```bash
+pnpm model voiture.glb
+```
+
+Puis, avec `FA_CAR_GLB=voiture.glb` :
+
+1. Rendre les scènes `photo_hero_d`, `photo_hero_m`, `photo_duo`, `photo_duo_m`, `photo_final` avec `scripts/render/studio.py`, chacune dans un dossier `p_<nom>`.
+2. Télécharger les trois photos en 1920 px (`avant.jpg` = 9300, `droite.jpg` = 9298, `arriere.jpg` = 9288) et les détourer (`*-a.png`, modèle ISNet, licence Apache 2.0).
+3. Composer avec `scripts/media/photo2008.py`, puis encoder avec `scripts/media/scenes.py`.
+4. Refaire l'image de repli de l'exploration avec `scripts/media/explorateur.mjs`.
+
+Les points de contrôle et les caméras de l'exploration sont dans `apps/website/src/scenes/voiture.ts`.
