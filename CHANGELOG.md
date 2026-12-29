@@ -7,6 +7,7 @@
 - Mécanique à domicile : scène interactive à quatre spécialités, demande libre, orientation vers un atelier sans citer d'établissement.
 - Avant/après réorienté vers un phare rénové et un écran multimédia.
 - Tarifs de mécanique sur devis, avec quatre composantes prêtes à être renseignées.
+- Rééclairage : coupure automatique sur les appareils lents, surveillée en continu.
 - Spécification du formulaire de devis mécanique (lot 4). Le formulaire n'est pas développé.
 
 ## 0.2.0 - Deuxième itération de la page d'accueil

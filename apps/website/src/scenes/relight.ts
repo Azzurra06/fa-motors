@@ -38,8 +38,8 @@ export class Relight {
   private ratio = 1;
   private visible = false;
   private boucle = 0;
-  private debutBoucle = 0;
-  private images = 0;
+  private precedente = 0;
+  private lenteur = 0;
   private emplacements: Record<string, WebGLUniformLocation | null> = {};
 
   constructor(
@@ -113,6 +113,8 @@ export class Relight {
 
   relancer(): void {
     if (this.boucle || !this.visible) return;
+    this.precedente = 0;
+    this.lenteur = 0;
     const pas = (t: number): void => {
       this.boucle = 0;
       const continuer = this.avant(t);
@@ -123,11 +125,16 @@ export class Relight {
     this.boucle = requestAnimationFrame(pas);
   }
 
-  /** Moins de 22 images par seconde au démarrage : on rend la main à l'image fixe. */
+  /**
+   * Moins de 24 images par seconde de façon durable : on rend la main à l'image fixe.
+   * Un accroc isolé est compensé par les images fluides qui suivent. Une pause remet la mesure à zéro.
+   */
   private tropLent(t: number): boolean {
-    this.images++;
-    if (this.images === 4) this.debutBoucle = t;
-    return this.images === 14 && t - this.debutBoucle > 450;
+    const ecart = t - this.precedente;
+    this.precedente = t;
+    if (ecart > 1000) return false;
+    this.lenteur = Math.max(0, this.lenteur + (ecart > 42 ? 1 : -1));
+    return this.lenteur >= 10;
   }
 
   private dimensionner(): void {

@@ -6,10 +6,13 @@ pnpm build && pnpm test
 
 La suite lance deux serveurs PHP (démo et production) et Chromium.
 
-## Résultat du lot 1 : 21 tests sur 21
+## Résultat : 36 tests sur 36
 
 - Codes HTTP, redirections, liens internes, contenu présent dans le HTML initial.
 - Production : aucun montant fictif, aucune mention provisoire, aucun faux avant/après, aucun avis inventé.
+- Périmètre : trois prestations principales, une complémentaire, aucune trace de l'ancienne, URL retirée en 404.
+- Mécanique : quatre spécialités au clic et au clavier, hauteur stable, interventions non validées absentes de la production, tarifs sur devis.
+- Définition du formulaire de devis mécanique complète et cohérente.
 - Aucun débordement horizontal en 1920, 1280, 768, 390 et 320 px.
 - Menu au clavier, menu mobile, récit, onglets, comparateur, recherche de commune, exploration 3D.
 - Lecture sans JavaScript et avec mouvement réduit.
@@ -19,7 +22,7 @@ La suite lance deux serveurs PHP (démo et production) et Chromium.
 
 | | Objectif | Bureau | Mobile, WebGL actif | Mobile, sans WebGL |
 | --- | --- | --- | --- | --- |
-| Performance | > 90 | 100 | **69** | 99 |
+| Performance | > 90 | 98 à 100 | **70** | 99 |
 | Accessibilité | > 95 | 100 | 100 | non remesurée |
 | Bonnes pratiques | > 95 | 100 | 100 | 100 |
 | SEO | > 95 | **66** | **66** | **66** |
@@ -31,7 +34,7 @@ Sur bureau, la machine de mesure a déclenché le repli sur image fixe : ce scor
 
 ### Écarts
 
-- **Performance mobile, 69.** La machine de mesure calcule le WebGL sur le processeur, ralenti quatre fois par Lighthouse. Sans WebGL le score est de 99, ce qui désigne l'animation de lumière comme seule cause. Le résultat sur un vrai téléphone reste **à mesurer**.
+- **Performance mobile, 70.** La machine de mesure calcule le WebGL sur le processeur, ralenti quatre fois par Lighthouse. Sans WebGL le score est de 99, ce qui désigne l'animation de lumière comme seule cause. Le résultat sur un vrai téléphone reste **à mesurer**.
 - **SEO, 66.** Seul audit en échec : l'indexation est bloquée volontairement (`noindex`). À lever à la mise en ligne.
 - **INP** ne se mesure que sur des visites réelles.
 
@@ -41,3 +44,4 @@ Sur bureau, la machine de mesure a déclenché le repli sur image fixe : ce scor
 - Safari et Firefox : seul Chromium a été testé.
 - Lecteur d'écran : VoiceOver au minimum.
 - `.htaccess` sur Hostinger.
+- **Garde-fou du rééclairage.** Il surveille maintenant la fluidité en continu. Sous 24 images par seconde de façon durable, l'image fixe reprend la main. Avant cette correction, le score bureau variait de 69 à 97 sur la machine de mesure.
