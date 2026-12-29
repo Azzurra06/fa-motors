@@ -87,27 +87,53 @@ def _covered(k):
     return objs
 
 
-def _duo_lights(k, objs):
-    L = [
-        k.area("a", (0.6, -0.4, 3.4), (5.5, 0.5), target=(0.2, 0, 0), power=210, color=ICE),
-        k.area("b", (-3.8, 1.2, 1.7), (0.5, 6), target=(0, 0, 0.5), power=260, color=COLD),
-        k.area("c", (4.8, -1.0, 1.3), (6, 0.35), target=(0, 0, 0.6), power=130, color=ICE),
-        k.area("d", (0, 4.8, 2.4), (6, 0.5), target=(0, 0, 0.6), power=260, color=COLD),
+def _duo(k, nom, couverte, mobile=False):
+    """Deux univers qui se font face : la voiture entiere, en bas, devant un cyclorama eclaire par le sol.
+
+    Trois groupes de lampes rendus separement, melanges ensuite (scripts/media/scenes.py) :
+    fond = lueur du cyclorama, corps = silhouette, eclat = lumiere ajoutee au survol.
+    Le cadrage depend seulement de `sens` (cote de la diagonale) et des proportions du vehicule.
+    """
+    import bpy, math
+    if couverte:
+        objs = _covered(k)
+    else:
+        objs, M = k.load_car(); k.glow_init(M)
+    sol = k.floor(0.3)
+    sens = -1 if couverte else 1  # la trouvee regarde vers la droite, la cherchee vers la gauche
+    bpy.ops.mesh.primitive_cylinder_add(radius=11, depth=14, location=(0, 0, 7), end_fill_type="NOTHING", vertices=160)
+    mur = bpy.context.object; bpy.ops.object.shade_smooth()
+    m = bpy.data.materials.new("mur"); m.use_nodes = True
+    k.setp(m, Base_Color=(0.055, 0.062, 0.08, 1), Roughness=0.85); mur.data.materials.append(m)
+    cam = (-4.1 * sens, -7.4, 1.05)
+    a = math.atan2(-cam[1], -cam[0])  # axe camera -> voiture
+    def au_fond(d, lat=0.0, z=0.0):
+        return (d * math.cos(a) - lat * math.sin(a), d * math.sin(a) + lat * math.cos(a), z)
+    fond = [k.area("fond", au_fond(6.4, 0, 0.12), (8, 0.3), target=au_fond(11, 0, 2.3), power=330, color=(0.5, 0.68, 1.0))]
+    k.only_on(fond[0], [mur, sol])
+    corps = [
+        k.area("haut", (0.2, 0, 3.5), (4.6, 0.7), target=(0, 0, 0), power=150, color=ICE),
+        k.area("dos", au_fond(4.6, 0, 2.4), (6, 0.4), target=(0, 0, 0.7), power=260, color=COLD),
+        k.area("flanc", (-5.2 * sens, 0.4, 1.4), (6.5, 0.5), target=(0, 0, 0.6), power=260, color=ICE),
     ]
-    k.only_on(L[1], objs)
-    return L
+    eclat = [
+        k.area("face", (-1.2 * sens, -6.4, 2.9), (4.6, 0.9), target=(0, -1.6, 0.5), power=330, color=ICE),
+        k.area("trait", (1.6 * sens, 0.2, 3.0), (0.3, 6.5), target=(0, 0, 0.5), power=150, color=ICE),
+    ]
+    for l in corps + eclat:
+        k.only_on(l, objs + [sol] if l.name == "haut" else objs)
+    if mobile:
+        k.camera(cam, (0, 0, 0.7), 42, 1000, 1500, shift=(0.035 * sens, 0.25), fstop=1.8, focus=(0, -1.6, 0.6))
+    else:
+        k.camera(cam, (0, 0, 0.7), 59 if couverte else 51, 1600, 1300, shift=(0.182 if not couverte else -0.045, 0.195), fstop=1.8, focus=(0, -1.6, 0.6))
+    feux = () if couverte else (("Headlight", 1.6),)
+    k.solo(fond, "fond"); k.solo(corps, "corps", feux); k.solo(eclat, "eclat")
 
 
-def scene_duo_trouvee(k):
-    objs, M = k.load_car(); k.glow_init(M); k.floor()
-    k.camera((3.4, -6.2, 1.15), (0.0, -0.4, 0.6), 62, 1200, 1400, shift=(0, 0.1), fstop=4, focus=(0.6, -2, 0.6))
-    k.solo(_duo_lights(k, objs), "duo-trouvee", (("Headlight", 1.6),))
-
-
-def scene_duo_cherchee(k):
-    objs = _covered(k); k.floor()
-    k.camera((3.4, -6.2, 1.15), (0.0, -0.4, 0.6), 62, 1200, 1400, shift=(0, 0.1), fstop=4, focus=(0.6, -2, 0.6))
-    k.solo(_duo_lights(k, objs), "duo-cherchee")
+def scene_duo_trouvee(k): _duo(k, "trouvee", False)
+def scene_duo_cherchee(k): _duo(k, "cherchee", True)
+def scene_duo_trouvee_m(k): _duo(k, "trouvee", False, True)
+def scene_duo_cherchee_m(k): _duo(k, "cherchee", True, True)
 
 
 def scene_disque(k):
@@ -298,82 +324,8 @@ def scene_detail_echappement(k):
 
 # ---------- Mecanique a domicile : specialites et avant / apres ----------
 
-def scene_optique(k):
-    """Bloc optique : glace ternie et jaunie, puis renovee. Meme bloc, meme lumiere, seule la glace change."""
-    import bpy, math
-    k.floor(0.3).location.z = -0.52
-    def mat(nom, couleur, rug, metal=0.0):
-        m = bpy.data.materials.new(nom); m.use_nodes = True
-        k.setp(m, Base_Color=couleur, Roughness=rug, Metallic=metal); return m
-    noir, chrome = mat("noir", (0.01, 0.011, 0.014, 1), 0.42), mat("chrome", (0.75, 0.77, 0.8, 1), 0.09, 1.0)
-    satin = mat("satin", (0.09, 0.1, 0.12, 1), 0.35, 0.9)
-    verre = mat("verre", (1, 1, 1, 1), 0.0); k.setp(verre, Transmission_Weight=1.0, IOR=1.46)
-    jour = mat("jour", (0, 0, 0, 1), 0.4); k.setp(jour, Emission_Color=(0.75, 0.87, 1, 1), Emission_Strength=7)
-    feu = mat("feu", (0, 0, 0, 1), 0.4); k.setp(feu, Emission_Color=(0.7, 0.85, 1, 1), Emission_Strength=9)
-    forme = [(-1.12, -0.16), (-0.5, -0.34), (0.62, -0.38), (1.02, -0.08), (1.16, 0.4), (0.3, 0.34), (-0.7, 0.14)]
-    def plaque(nom, m, y, prof, ech=1.0, biseau=0.03, rayon=0.11, plein=True):
-        c = bpy.data.curves.new(nom, "CURVE"); c.dimensions = "2D"; c.fill_mode = "BOTH" if plein else "NONE"
-        sp = c.splines.new("POLY"); pts = []
-        n = len(forme)
-        for a in range(n):  # coins arrondis
-            (x0, z0), (x1, z1), (x2, z2) = forme[a - 1], forme[a], forme[(a + 1) % n]
-            def vers(x, z):
-                l = math.hypot(x - x1, z - z1); return x1 + (x - x1) / l * rayon, z1 + (z - z1) / l * rayon
-            (ax, az), (bx, bz) = vers(x0, z0), vers(x2, z2)
-            for t in [q / 10 for q in range(11)]:
-                pts.append(((1-t)**2*ax + 2*t*(1-t)*x1 + t*t*bx, (1-t)**2*az + 2*t*(1-t)*z1 + t*t*bz))
-        sp.points.add(len(pts) - 1)
-        for q, (x, z) in zip(sp.points, pts): q.co = (x * ech, z * ech, 0, 1)
-        sp.use_cyclic_u = True; c.extrude = prof / 2; c.bevel_depth = biseau; c.bevel_resolution = 8
-        o = bpy.data.objects.new(nom, c); k.S.collection.objects.link(o)
-        o.rotation_euler = (math.radians(90), 0, 0); o.location.y = y; o.data.materials.append(m); return o
-    def cyl(r, h, x, y, z, m, creux=False):
-        bpy.ops.mesh.primitive_cylinder_add(radius=r, depth=h, location=(x, y, z), rotation=(math.radians(90), 0, 0), vertices=128, end_fill_type="NOTHING" if creux else "NGON")
-        o = bpy.context.object; bpy.ops.object.shade_auto_smooth() if hasattr(bpy.ops.object, "shade_auto_smooth") else bpy.ops.object.shade_smooth()
-        if creux: e = o.modifiers.new("e", "SOLIDIFY"); e.thickness = 0.018
-        b = o.modifiers.new("b", "BEVEL"); b.width = 0.006; b.segments = 3
-        o.data.materials.append(m); return o
-    plaque("coque", noir, 0.36, 0.34)                      # boitier
-    plaque("fond", satin, 0.13, 0.02, 0.95, 0.01)          # masque interieur
-    tour = plaque("tour", noir, 0.06, 0.2, 1.0, 0.035, plein=False); tour.data.bevel_depth = 0.03
-    for x, z, r in ((0.52, 0.0, 0.235), (-0.08, -0.05, 0.2)):
-        cyl(r, 0.16, x, 0.04, z, chrome, True); cyl(r * 0.86, 0.12, x, 0.06, z, noir, True); cyl(r * 0.8, 0.02, x, 0.1, z, chrome); cyl(r * 0.3, 0.02, x, 0.09, z, feu)
-        bpy.ops.mesh.primitive_uv_sphere_add(radius=r * 0.74, location=(x, 0.06, z), segments=96, ring_count=48)
-        o = bpy.context.object; o.scale.y = 0.62; bpy.ops.object.shade_smooth(); o.data.materials.append(verre)
-    for i in range(5):                                      # feu de jour segmente
-        bpy.ops.mesh.primitive_cube_add(size=1, location=(-0.42 - i * 0.095, 0.05, 0.035 - i * 0.008), rotation=(0, math.radians(20), 0))
-        o = bpy.context.object; o.scale = (0.062, 0.05, 0.13 - i * 0.012); o.data.materials.append(jour)
-    # Glace claire : transparente aux lampes (un verre plein les bloquerait sans caustiques), reflets selon l'angle.
-    clair = bpy.data.materials.new("clair"); clair.use_nodes = True; nc = clair.node_tree
-    tr, gl, fr, mx = (nc.nodes.new("ShaderNode" + x) for x in ("BsdfTransparent", "BsdfGlossy", "LayerWeight", "MixShader"))
-    gl.inputs["Roughness"].default_value = 0.03; fr.inputs["Blend"].default_value = 0.22
-    nc.links.new(fr.outputs["Fresnel"], mx.inputs[0]); nc.links.new(tr.outputs[0], mx.inputs[1]); nc.links.new(gl.outputs[0], mx.inputs[2])
-    nc.links.new(mx.outputs[0], next(x for x in nc.nodes if x.type == "OUTPUT_MATERIAL").inputs["Surface"])
-    glace = plaque("glace", clair, -0.09, 0.03, 1.0, 0.05)
-    terne = mat("terne", (0.72, 0.56, 0.25, 1), 0.5); k.setp(terne, IOR=1.3)
-    nt, b = terne.node_tree, k.bsdf(terne)
-    co = nt.nodes.new("ShaderNodeTexCoord"); n = nt.nodes.new("ShaderNodeTexNoise"); n.inputs["Scale"].default_value = 5.5; n.inputs["Detail"].default_value = 12
-    ra = nt.nodes.new("ShaderNodeValToRGB"); ra.color_ramp.elements[0].position, ra.color_ramp.elements[1].position = 0.36, 0.66
-    ra.color_ramp.elements[0].color, ra.color_ramp.elements[1].color = (0.27, 0.18, 0.06, 1), (0.31, 0.25, 0.14, 1)
-    nt.links.new(co.outputs["Object"], n.inputs["Vector"]); nt.links.new(n.outputs[0], ra.inputs[0]); nt.links.new(ra.outputs[0], b.inputs["Base Color"])
-    mr = nt.nodes.new("ShaderNodeMapRange"); mr.inputs["To Min"].default_value, mr.inputs["To Max"].default_value = 0.35, 0.6
-    nt.links.new(n.outputs[0], mr.inputs["Value"]); nt.links.new(mr.outputs[0], b.inputs["Roughness"])
-    al = nt.nodes.new("ShaderNodeMapRange"); al.inputs["From Min"].default_value, al.inputs["From Max"].default_value = 0.3, 0.7
-    al.inputs["To Min"].default_value, al.inputs["To Max"].default_value = 0.46, 0.68
-    nt.links.new(n.outputs[0], al.inputs["Value"]); nt.links.new(al.outputs[0], b.inputs["Alpha"])
-    L = [
-        k.area("a", (1.6, -3.2, 2.0), (3.2, 0.3), target=(0, 0, 0), power=130, color=ICE),
-        k.area("b", (-3.0, -1.4, 0.8), (0.3, 1.8), target=(0, 0, 0), power=90, color=COLD),
-        k.area("c", (0, 1.4, 2.2), (3, 0.4), target=(0, 0, 0), power=90, color=ICE),
-    ]
-    k.camera((-1.0, -3.6, 0.5), (0.02, 0, 0.0), 54, 1600, 1000, fstop=8)
-    k.solo(L, "optique-apres")
-    glace.data.materials.clear(); glace.data.materials.append(terne); k.setp(jour, Emission_Strength=1.6); k.setp(feu, Emission_Strength=1.5)
-    k.solo(L, "optique-avant")
-
-
 def scene_multimedia(k):
-    """Meme planche de bord avec un autoradio d'origine, puis un ecran multimedia. FA_ECRANS = dossier des ecrans."""
+    """Planche de bord avec ecran multimedia. FA_ECRANS = dossier des ecrans."""
     import bpy, math, os
     def mat(nom, couleur, rug=0.5, metal=0.0, image=None, force=1.0):
         m = bpy.data.materials.new(nom); m.use_nodes = True
@@ -433,21 +385,12 @@ def scene_multimedia(k):
     piv.location = (-0.47, -0.16, 0.13); piv.rotation_euler = (math.radians(68), 0, 0)
     bloc((0.34, 0.12, 0.13), (-0.47, 0.06, 0.3), grain, 0.04, (0, 0, 0), 8)
     D = os.environ["FA_ECRANS"]
-    apres = [bloc((0.31, 0.018, 0.186), (0, 0.028, 0.115), laque, 0.008, (math.radians(-9), 0, 0)),
-             ecran(0.296, 0.172, (0, 0.0178, 0.1165), mat("nav", (0, 0, 0, 1), 0.12, 0, D + "/nav.png", 1.35), math.radians(-9))]
-    avant = [bloc((0.31, 0.02, 0.2), (0, 0.078, 0.11), satin, 0.008, (math.radians(-9), 0, 0)),
-             bloc((0.19, 0.03, 0.056), (0, 0.062, 0.135), laque, 0.004, (math.radians(-9), 0, 0)),
-             ecran(0.088, 0.024, (0.008, 0.0462, 0.143), mat("lcd", (0, 0, 0, 1), 0.3, 0, D + "/lcd.png", 1.1), math.radians(-9)),
-             bloc((0.19, 0.03, 0.05), (0, 0.075, 0.068), grain, 0.006, (math.radians(-9), 0, 0))]
-    avant += [cyl(0.0135, 0.03, (-0.068, 0.045, 0.136), alu)]
-    avant += [bloc((0.012, 0.012, 0.007), (-0.03 + i * 0.0165, 0.049, 0.1215), satin, 0.002, seg=2) for i in range(6)]
+    bloc((0.31, 0.018, 0.186), (0, 0.028, 0.115), laque, 0.008, (math.radians(-9), 0, 0))
+    ecran(0.296, 0.172, (0, 0.0178, 0.1165), mat("nav", (0, 0, 0, 1), 0.12, 0, D + "/nav.png", 1.35), math.radians(-9))
     L = [
         k.area("a", (0.9, -1.1, 1.3), (1.6, 0.3), target=(0, 0.1, 0.1), power=42, color=ICE),
         k.area("b", (-1.3, -0.3, 0.9), (0.2, 1.4), target=(-0.3, 0.1, 0.1), power=30, color=COLD),
         k.area("c", (0.2, 0.9, 1.1), (2.4, 0.2), target=(0, 0.2, 0.3), power=34, color=ICE),
     ]
     k.camera((0.34, -0.92, 0.42), (-0.06, 0.08, 0.07), 40, 1600, 1000, fstop=5.6, focus=(0, 0.03, 0.12))
-    for noms, a, b in (("multimedia-apres", apres, avant), ("multimedia-avant", avant, apres)):
-        for o in a: o.hide_render = False
-        for o in b: o.hide_render = True
-        k.solo(L, noms)
+    k.solo(L, "multimedia")

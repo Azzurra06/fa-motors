@@ -56,6 +56,23 @@ def variants(im, name, out=OUT, widths=WIDTHS):
     return {"largeur": im.width, "hauteur": im.height, "declinaisons": done}
 
 
+def unir(im, zones):
+    """Etiquette de marque recouverte par la matiere voisine : degrade entre deux teintes, bords fondus, grain."""
+    import numpy as np
+    from PIL import ImageDraw, ImageFilter
+    for z in zones:
+        w, h = im.size
+        masque = Image.new("L", im.size, 0)
+        ImageDraw.Draw(masque).polygon([(x * w, y * h) for x, y in z["points"]], fill=255)
+        masque = masque.filter(ImageFilter.GaussianBlur(w * 0.0035))
+        g = np.linspace(0, 1, h)[:, None, None]
+        (y0, a), (y1, b) = ((q["y"], np.array(q["teinte"], float)) for q in (z["haut"], z["bas"]))
+        t = np.clip((g - y0) / (y1 - y0), 0, 1)
+        plat = np.repeat(a * (1 - t) + b * t, w, 1) + np.random.default_rng(1).normal(0, 2.2, (h, w, 1))
+        im = Image.composite(Image.fromarray(np.clip(plat, 0, 255).astype("uint8")), im, masque)
+    return im
+
+
 if __name__ == "__main__":
     path = f"{ROOT}/content/media.json"
     manifest = json.load(open(path)) if os.path.exists(path) else {}
@@ -64,6 +81,7 @@ if __name__ == "__main__":
             continue
         im = ImageOps.exif_transpose(Image.open(f"{SRC}/{p['source']}.jpg"))
         im = flouter(im.convert("RGB"), p.get("flouter", []))
+        im = unir(im, p.get("unir", []))
         if "cadre" in p:  # x0, y0, x1, y1 en fractions
             a, b, c, d = p["cadre"]
             im = im.crop((int(a * im.width), int(b * im.height), int(c * im.width), int(d * im.height)))

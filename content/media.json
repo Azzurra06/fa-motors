@@ -150,22 +150,22 @@
   "dossier": "scenes"
  },
  "duo-trouvee": {
-  "largeur": 1200,
-  "hauteur": 1400,
+  "largeur": 1360,
+  "hauteur": 1105,
   "declinaisons": [
    480,
    900,
-   1200
+   1360
   ],
   "dossier": "scenes"
  },
  "duo-cherchee": {
-  "largeur": 1200,
-  "hauteur": 1400,
+  "largeur": 1360,
+  "hauteur": 1105,
   "declinaisons": [
    480,
    900,
-   1200
+   1360
   ],
   "dossier": "scenes"
  },
@@ -272,7 +272,7 @@
  },
  "vidange": {
   "largeur": 1980,
-  "hauteur": 1467,
+  "hauteur": 1379,
   "declinaisons": [
    480,
    900,
@@ -281,7 +281,7 @@
   ],
   "dossier": "photos"
  },
- "optique-apres": {
+ "multimedia": {
   "largeur": 1600,
   "hauteur": 1000,
   "declinaisons": [
@@ -292,36 +292,41 @@
   ],
   "dossier": "scenes"
  },
- "optique-avant": {
-  "largeur": 1600,
-  "hauteur": 1000,
+ "duo-trouvee-eclat": {
+  "largeur": 1360,
+  "hauteur": 1105,
   "declinaisons": [
    480,
    900,
-   1400,
-   1600
+   1360
   ],
   "dossier": "scenes"
  },
- "multimedia-avant": {
-  "largeur": 1600,
-  "hauteur": 1000,
+ "duo-trouvee-m": {
+  "largeur": 850,
+  "hauteur": 1275,
   "declinaisons": [
    480,
-   900,
-   1400,
-   1600
+   850
   ],
   "dossier": "scenes"
  },
- "multimedia-apres": {
-  "largeur": 1600,
-  "hauteur": 1000,
+ "duo-cherchee-eclat": {
+  "largeur": 1360,
+  "hauteur": 1105,
   "declinaisons": [
    480,
    900,
-   1400,
-   1600
+   1360
+  ],
+  "dossier": "scenes"
+ },
+ "duo-cherchee-m": {
+  "largeur": 850,
+  "hauteur": 1275,
+  "declinaisons": [
+   480,
+   850
   ],
   "dossier": "scenes"
  }

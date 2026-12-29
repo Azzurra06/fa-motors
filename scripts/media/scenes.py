@@ -24,11 +24,11 @@ RELIGHT = {
 }
 # Melange « lumieres installees » : sert d'image fixe (LCP, sans JS, mouvement reduit).
 POSE = {"tube1": 0.35, "tube2": 0.3, "tube3": 0.34, "tube4": 0.3, "tube5": 0.2, "contre": 0.9, "flanc": 0.55, "face": 0.16, "feux": 0.75}
-STILLS = {"aa-disque": ("disque", 1.1), "duo-trouvee": ("duo_trouvee", 1.0), "duo-cherchee": ("duo_cherchee", 1.35),
-          "optique-avant": ("optique", 1.0), "optique-apres": ("optique", 1.0),
-          "multimedia-avant": ("multimedia", 1.0), "multimedia-apres": ("multimedia", 1.0),
+STILLS = {"aa-disque": ("disque", 1.1), "multimedia": ("multimedia", 1.0),
           "detail-carrosserie": ("detail_carrosserie", 1.0), "detail-frein": ("detail_frein", 1.0), "detail-valise": ("detail_valise", 1.0),
           "detail-echappement": ("detail_echappement", 1.9)}
+# Diptyque : lampes par groupe (fond, corps, eclat), image au repos puis image allumee pour le survol.
+DUO = {"trouvee": {"repos": (1.0, 1.0, 0.42), "eclat": (1.45, 1.15, 1.15)}, "cherchee": {"repos": (1.1, 1.25, 0.85), "eclat": (1.5, 1.5, 1.6)}}
 CARBONE = np.array([8, 9, 12], np.float32) / 255
 os.makedirs(OUT, exist_ok=True)
 
@@ -82,4 +82,16 @@ for name, (d, e) in STILLS.items():
             im = im.crop((int(w * .2), 0, int(w * .85), int(h * .8)))
         media[name] = variants(im, name, OUT) | {"dossier": "scenes"}
         print(name)
+for cote in ("trouvee", "cherchee"):
+    for suffixe in ("", "-m"):
+        nom, d = f"duo-{cote}{suffixe}", f"{SRC}/duo_{cote}{suffixe.replace('-', '_')}"
+        if (only and nom not in only) or not os.path.exists(f"{d}/eclat.exr"):
+            continue
+        X = [load(f"{d}/{n}.exr") for n in ("fond", "corps", "eclat")]
+        for etat, poids in DUO[cote].items():
+            if etat == "eclat" and suffixe:
+                continue  # pas de survol sur mobile
+            n = nom + ("-eclat" if etat == "eclat" else "")
+            media[n] = variants(fond(tone(sum(x * p for x, p in zip(X, poids)))), n, OUT) | {"dossier": "scenes"}
+            print(n)
 json.dump(media, open(path, "w"), indent=1); json.dump(plans, open(scenes_path, "w"), indent=1)
