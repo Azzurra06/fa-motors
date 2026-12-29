@@ -98,17 +98,6 @@
   ],
   "dossier": "photos"
  },
- "citadine": {
-  "largeur": 2000,
-  "hauteur": 1334,
-  "declinaisons": [
-   480,
-   900,
-   1400,
-   2000
-  ],
-  "dossier": "photos"
- },
  "mains": {
   "largeur": 2000,
   "hauteur": 1500,
@@ -121,12 +110,13 @@
   "dossier": "photos"
  },
  "hero-d": {
-  "largeur": 1920,
-  "hauteur": 1080,
+  "largeur": 2200,
+  "hauteur": 1100,
   "declinaisons": [
    480,
    900,
-   1920
+   1400,
+   2200
   ],
   "dossier": "scenes"
  },
@@ -161,12 +151,13 @@
   "dossier": "scenes"
  },
  "duo-cherchee": {
-  "largeur": 1360,
-  "hauteur": 1105,
+  "largeur": 1600,
+  "hauteur": 1300,
   "declinaisons": [
    480,
    900,
-   1360
+   1400,
+   1600
   ],
   "dossier": "scenes"
  },
@@ -315,22 +306,35 @@
   "dossier": "scenes"
  },
  "duo-cherchee-eclat": {
-  "largeur": 1360,
-  "hauteur": 1105,
+  "largeur": 1600,
+  "hauteur": 1300,
   "declinaisons": [
    480,
    900,
-   1360
+   1400,
+   1600
   ],
   "dossier": "scenes"
  },
  "duo-cherchee-m": {
-  "largeur": 850,
-  "hauteur": 1275,
+  "largeur": 1000,
+  "hauteur": 1500,
   "declinaisons": [
    480,
-   850
+   900,
+   1000
   ],
   "dossier": "scenes"
+ },
+ "compacte": {
+  "largeur": 1860,
+  "hauteur": 1860,
+  "declinaisons": [
+   480,
+   900,
+   1400,
+   1860
+  ],
+  "dossier": "photos"
  }
 }

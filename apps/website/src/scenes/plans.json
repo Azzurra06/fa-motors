@@ -4,28 +4,28 @@
   "lampes": [
    {
     "nom": "tube1",
-    "expo": 7.1779,
-    "pose": 0.35
+    "expo": 5.2,
+    "pose": 0.5
    },
    {
     "nom": "tube2",
-    "expo": 8.6667,
-    "pose": 0.3
+    "expo": 6.1905,
+    "pose": 0.42
    },
    {
     "nom": "tube3",
-    "expo": 5.1891,
-    "pose": 0.34
+    "expo": 4.5149,
+    "pose": 0.4
    },
    {
     "nom": "tube4",
-    "expo": 2.552,
+    "expo": 3.0261,
     "pose": 0.3
    },
    {
-    "nom": "tube5",
-    "expo": 1.5173,
-    "pose": 0.2
+    "nom": "halo",
+    "expo": 0.3328,
+    "pose": 0.62
    },
    {
     "nom": "contre",
@@ -34,18 +34,18 @@
    },
    {
     "nom": "flanc",
-    "expo": 1.2557,
-    "pose": 0.55
+    "expo": 2.6,
+    "pose": 1.0
    },
    {
-    "nom": "face",
-    "expo": 0.609,
-    "pose": 0.16
+    "nom": "griffes",
+    "expo": 1.5016,
+    "pose": 1.6
    },
    {
-    "nom": "feux",
-    "expo": 1.4609,
-    "pose": 0.75
+    "nom": "phares",
+    "expo": 0.7467,
+    "pose": 2.0
    }
   ]
  },
@@ -54,28 +54,28 @@
   "lampes": [
    {
     "nom": "tube1",
-    "expo": 7.4286,
-    "pose": 0.35
+    "expo": 5.2,
+    "pose": 0.5
    },
    {
     "nom": "tube2",
-    "expo": 8.6667,
-    "pose": 0.3
+    "expo": 6.1905,
+    "pose": 0.42
    },
    {
     "nom": "tube3",
-    "expo": 6.3987,
-    "pose": 0.34
+    "expo": 4.3798,
+    "pose": 0.4
    },
    {
     "nom": "tube4",
-    "expo": 3.2887,
+    "expo": 2.939,
     "pose": 0.3
    },
    {
-    "nom": "tube5",
-    "expo": 2.1532,
-    "pose": 0.2
+    "nom": "halo",
+    "expo": 0.3251,
+    "pose": 0.62
    },
    {
     "nom": "contre",
@@ -84,18 +84,18 @@
    },
    {
     "nom": "flanc",
-    "expo": 1.408,
-    "pose": 0.55
+    "expo": 2.3813,
+    "pose": 1.0
    },
    {
-    "nom": "face",
-    "expo": 0.7325,
-    "pose": 0.16
+    "nom": "griffes",
+    "expo": 1.4952,
+    "pose": 1.6
    },
    {
-    "nom": "feux",
-    "expo": 1.4698,
-    "pose": 0.75
+    "nom": "phares",
+    "expo": 0.701,
+    "pose": 2.0
    }
   ]
  },

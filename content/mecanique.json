@@ -17,6 +17,10 @@
       "chemin": "/contact"
     }
   },
+  "general": {
+    "media": "mecanicien",
+    "alt": "Mains au travail sous le capot d'une voiture"
+  },
   "specialites": [
     {
       "id": "revision",

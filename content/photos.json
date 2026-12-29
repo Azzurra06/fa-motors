@@ -160,13 +160,6 @@
     },
     "actif": false
   },
-  "citadine": {
-    "source": "1549317661-bd32c8ce0db2",
-    "etalonnage": {
-      "expo": 0.72,
-      "sat": 0.4
-    }
-  },
   "mains": {
     "source": "1619642751034-765dfdf7c58e",
     "etalonnage": {

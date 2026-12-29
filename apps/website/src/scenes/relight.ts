@@ -141,8 +141,8 @@ export class Relight {
     const { canvas, gl } = this;
     const { clientWidth: l, clientHeight: h } = canvas;
     if (!l || !h) return;
-    // Le rendu source fait 1920 px : inutile de calculer au-delà.
-    const e = Math.min(devicePixelRatio, 1.75, 1920 / Math.max(l, h));
+    // Le rendu source fait 2200 px au plus : inutile de calculer au-delà.
+    const e = Math.min(devicePixelRatio, 1.75, 2200 / Math.max(l, h));
     canvas.width = Math.round(l * e);
     canvas.height = Math.round(h * e);
     gl.viewport(0, 0, canvas.width, canvas.height);
@@ -167,16 +167,24 @@ export class Relight {
   }
 }
 
-/** Allumage d'un tube : deux ratés, puis la lumière tient. */
-const allumage = (t: number): number => {
-  if (t <= 0) return 0;
-  if (t < 0.05) return 0.8;
-  if (t < 0.13) return 0.1;
-  if (t < 0.18) return 0.9;
-  if (t < 0.26) return 0.25;
-  return borne(0.55 + (t - 0.26) * 1.4);
+/** Arrivée : [départ, durée] en secondes. Les griffes s'éclairent, puis les phares, puis le studio révèle les lignes. */
+const ARRIVEE: Record<string, [number, number]> = {
+  halo: [0, 2.2],
+  griffes: [0.25, 0.9],
+  phares: [0.95, 0.8],
+  contre: [0.7, 1.4],
+  flanc: [1.1, 1.6],
+  tube1: [1.2, 1.4],
+  tube2: [1.35, 1.4],
+  tube3: [1.5, 1.4],
+  tube4: [1.65, 1.4],
 };
-const DEPARTS: Record<string, number> = { feux: 0.1, contre: 0.45, tube1: 0.75, tube2: 0.92, tube3: 1.09, tube4: 1.26, tube5: 1.43, flanc: 1.2, face: 1.7 };
+/** Montée en lumière continue, sans clignotement. */
+const allumage = (nom: string, t: number): number => {
+  const [debut, duree] = ARRIVEE[nom] ?? [0, 1];
+  const x = borne((t - debut) / duree);
+  return x * x * (3 - 2 * x);
+};
 
 export function initLumieres(): void {
   const hero = $('[data-hero]');
@@ -188,15 +196,17 @@ export function initLumieres(): void {
       const scene = new Relight(
         toile,
         (nom, pose) => {
-          const a = calme.matches ? 1 : allumage(t - (DEPARTS[nom] ?? 0));
+          const a = calme.matches ? 1 : allumage(nom, t);
           const extinction = 1 - borne(etat.scroll * 1.5);
           if (nom.startsWith('tube')) {
-            const d = Number(nom.at(-1)) - 1 - etat.cx * 4;
-            return a * extinction * pose * (0.4 + 1.9 * Math.exp((-d * d) / 0.8));
+            const d = Number(nom.at(-1)) - 1 - etat.cx * 3;
+            return a * extinction * pose * (0.62 + 0.95 * Math.exp((-d * d) / 0.8));
           }
-          if (nom === 'feux') return a * pose * (1.15 - 0.4 * borne((etat.scroll - 0.6) * 2.5));
+          // Les optiques et la lueur du fond restent les dernières allumées quand on quitte la scène.
+          if (nom === 'griffes' || nom === 'phares') return a * pose * (1.1 - 0.4 * borne((etat.scroll - 0.6) * 2.5));
+          if (nom === 'halo') return a * pose * (1 - 0.35 * etat.scroll);
           if (nom === 'contre') return a * pose * (0.6 + 0.8 * (1 - etat.cy)) * (1 - 0.6 * etat.scroll);
-          return a * extinction * pose * (nom === 'face' ? 0.4 + 1.2 * etat.cy : 1);
+          return a * extinction * pose;
         },
         (ms) => {
           etat.debut ||= ms;

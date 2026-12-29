@@ -29,7 +29,13 @@
       "titre": "Accompagnement à la vente", "tarifs": ["vente"],
       "resume": "Préparation, photos, rédaction de l'annonce, conseils pour les visites. Votre voiture se présente sous son vrai jour.",
       "detail": "Je vous aide aussi à réunir les documents à remettre à l'acheteur.",
-      "cta": "Préparer ma vente", "media": "citadine"
+      "cta": "Préparer ma vente", "media": "compacte",
+      "accueil": {
+        "titre": "Vous souhaitez vendre votre voiture ?",
+        "texte": "Je vous aide à mettre votre véhicule en valeur, à rédiger une annonce complète et à préparer les visites avec les acheteurs.",
+        "alt": "Une personne photographie avec son téléphone une compacte gris anthracite devant un bâtiment contemporain",
+        "points": ["Conseils de préparation du véhicule", "Photographies et mise en valeur", "Rédaction de l'annonce", "Accompagnement administratif"]
+      }
     }
   ]
 }

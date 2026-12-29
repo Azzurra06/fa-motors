@@ -14,7 +14,6 @@
       { "libelle": "Mécanique à domicile", "chemin": "/mecanique-entretien-domicile", "picto": "mecanique" }
     ]
   },
-  "services": { "complement": "Vous vendez votre voiture ?" },
   "reassurance": [
     { "valeur": "4 ans", "texte": "d'expérience chez Peugeot" },
     { "valeur": "Occasion", "texte": "j'ai été responsable de véhicules d'occasion" },
