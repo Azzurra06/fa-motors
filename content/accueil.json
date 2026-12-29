@@ -35,8 +35,8 @@
     "conclusion": ["Un défaut ne remet pas toujours en cause un achat.", "Mais il peut en changer le prix."]
   },
   "duo": [
-    { "prestation": "inspection", "intitule": "Inspection avant achat", "titre": "Vous avez trouvé une voiture ?", "texte": "Envoyez-moi l'annonce. Je me déplace avec vous ou à votre place pour vérifier son état avant l'achat." },
-    { "prestation": "recherche", "intitule": "Recherche personnalisée", "titre": "Vous cherchez encore la bonne ?", "texte": "Dites-moi ce que vous recherchez et votre budget. Je sélectionne les véhicules qui correspondent à vos besoins." }
+    { "prestation": "inspection", "intitule": "Inspection avant achat", "alt": "Voiture révélée par les lumières d'un studio", "titre": "Vous avez trouvé une voiture ?", "texte": "Envoyez-moi l'annonce. Je me déplace avec vous ou à votre place pour vérifier son état avant l'achat." },
+    { "prestation": "recherche", "intitule": "Recherche personnalisée", "alt": "Voiture encore cachée sous une housse", "titre": "Vous cherchez encore la bonne ?", "texte": "Indiquez-moi vos critères et votre budget. Je recherche les véhicules qui vous correspondent." }
   ],
   "exploration": {
     "titre": "Ce que je vérifie pour vous.",
@@ -74,15 +74,6 @@
     ]
   },
   "apres": { "titre": "Et après l'achat ?", "texte": "De l'entretien courant à la revente de votre véhicule, je continue de vous accompagner." },
-  "comparateur": {
-    "titre": "Le même angle. Pas la même voiture.",
-    "texte": "Faites glisser la ligne.",
-    "mention": "Démonstration en images de synthèse. Les réalisations de Foued prendront leur place ici.",
-    "realisations": [
-      { "nom": "Optiques", "avant": "optique-avant", "apres": "optique-apres", "altAvant": "Phare terni et jauni", "altApres": "Le même phare, glace claire", "demo": true },
-      { "nom": "Multimédia", "avant": "multimedia-avant", "apres": "multimedia-apres", "altAvant": "Planche de bord avec autoradio d'origine", "altApres": "La même planche de bord avec un écran multimédia", "demo": true }
-    ]
-  },
   "tarifs": { "titre": "Le prix, avant la visite.", "texte": "Vous savez ce que vous payez avant que je prenne la route." },
   "foued": {
     "titre": "Je m'appelle Foued.",

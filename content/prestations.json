@@ -20,7 +20,7 @@
       "accroche": "Révision, freins, optiques, multimédia.",
       "titre": "Mécanique à domicile",
       "resume": "Révision, freinage, optiques, multimédia. Je viens chez vous, selon votre véhicule et l'intervention.",
-      "cta": "Demander un devis", "media": "multimedia-apres"
+      "cta": "Demander un devis", "media": "multimedia"
     },
     {
       "id": "vente", "rang": "complementaire", "actif": true,

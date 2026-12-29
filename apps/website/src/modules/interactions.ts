@@ -1,5 +1,5 @@
 import { rafraichir } from './defilement';
-import { $, $$, calme, observer, onglets } from './outils';
+import { $, $$, calme, onglets } from './outils';
 
 export function initParcoursOnglets(): void {
   const s = $('[data-parcours]');
@@ -7,8 +7,19 @@ export function initParcoursOnglets(): void {
   const listes = $$('[role="tabpanel"]', s);
   const nav = $('[data-parcours-nav]', s)!;
   const corps = $('.parcours-corps', s)!;
+  // Un seul trait bleu : il glisse d'un intitulé à l'autre.
+  const placer = (): void => {
+    const b = $('[aria-selected="true"] span', nav)!;
+    const [r, n] = [b.getBoundingClientRect(), nav.getBoundingClientRect()];
+    nav.style.setProperty('--x', `${r.left - n.left}px`);
+    nav.style.setProperty('--y', `${(b.closest('button') as HTMLElement).offsetTop + (b.closest('button') as HTMLElement).offsetHeight}px`);
+    nav.style.setProperty('--l', String(r.width));
+  };
+  new ResizeObserver(placer).observe(nav);
+  document.fonts.ready.then(placer);
   const marquer = onglets(nav, (i) => {
     marquer(i);
+    placer();
     listes.forEach((l, k) => (l.hidden = k !== i));
     rafraichir();
     // Déjà plus bas dans les étapes : on remonte en douceur à la première du nouveau parcours.
@@ -20,67 +31,32 @@ export function initParcoursOnglets(): void {
   });
 }
 
-/** Mécanique à domicile : la grande image suit la spécialité choisie. */
+/** Mécanique à domicile : accordéon à ouverture unique, la photographie suit la spécialité ouverte. */
 export function initMecanique(): void {
   const s = $('[data-mecanique]');
   if (!s) return;
   const images = $$('[data-mecanique-image]', s);
-  const details = $$('[role="tabpanel"]', s);
+  const lignes = $$('[data-specialite]', s);
+  const boutons = lignes.map((l) => $<HTMLButtonElement>('button', l)!);
   let courant = 0;
-  const marquer = onglets($('[role="tablist"]', s)!, (i) => {
-    marquer(i);
+  const ouvrir = (i: number): void => {
+    lignes.forEach((l, k) => {
+      l.classList.toggle('est-ouverte', k === i);
+      boutons[k]!.setAttribute('aria-expanded', String(k === i));
+      // Une fiche reste toujours ouverte : son bouton ne la referme pas.
+      if (k === i) boutons[k]!.setAttribute('aria-disabled', 'true');
+      else boutons[k]!.removeAttribute('aria-disabled');
+    });
     if (i === courant) return;
-    // La nouvelle image balaie l'ancienne, qui reste dessous le temps du passage.
+    // La nouvelle photo se fond sur l'ancienne, qui reste dessous le temps du passage.
     images.forEach((im, k) => {
       im.classList.toggle('est-dessous', k === courant);
       im.classList.toggle('est-devant', k === i);
     });
-    details.forEach((d, k) => d.classList.toggle('est-repliee', k !== i));
     courant = i;
-  });
-}
-
-export function initComparateur(): void {
-  const s = $('[data-comparateur]');
-  if (!s) return;
-  const scenes = $$('[data-comparaison]', s);
-  scenes.forEach((c, k) => {
-    const curseur = $<HTMLInputElement>('input', c)!;
-    const poser = (x: number): void => c.style.setProperty('--x', String(x));
-    let touche = false;
-    curseur.addEventListener('input', () => {
-      touche = true;
-      poser(Number(curseur.value));
-    });
-    if (k > 0 || calme.matches) return;
-    // Une seule démonstration du geste, à la première apparition.
-    let vu = false;
-    observer(
-      c,
-      (v) => {
-        if (!v || vu) return;
-        vu = true;
-        const t0 = performance.now();
-        const pas = (t: number): void => {
-          if (touche) return;
-          const q = Math.min(1, (t - t0) / 2400);
-          const x = 50 + 26 * Math.sin(q * Math.PI * 2) * (1 - q * 0.4);
-          curseur.value = String(x);
-          poser(x);
-          if (q < 1) requestAnimationFrame(pas);
-        };
-        requestAnimationFrame(pas);
-      },
-      '-35% 0px',
-    );
-  });
-  const choix = $$('[data-choix]', s);
-  choix.forEach((b, i) =>
-    b.addEventListener('click', () => {
-      choix.forEach((x, k) => x.setAttribute('aria-pressed', String(k === i)));
-      scenes.forEach((x, k) => (x.hidden = k !== i));
-    }),
-  );
+  };
+  boutons.forEach((b, i) => b.addEventListener('click', () => ouvrir(i)));
+  ouvrir(0);
 }
 
 export function initTarifs(): void {

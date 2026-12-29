@@ -1,10 +1,16 @@
 <?php /** @var FA\Site\Vue $v @var array $s @var array $prestations */ ?>
 <section class="duo" aria-label="Mes deux prestations principales">
-<?php foreach ($s as $i => $d): $p = $prestations[$d['prestation']]; ?>
+<?php foreach ($s as $d): $p = $prestations[$d['prestation']]; ?>
   <article class="duo-volet">
-    <?= $v->image($p['media'], $d['prestation'] === 'inspection' ? 'Voiture révélée sous les lumières du studio' : 'Voiture encore cachée sous une housse', '(max-width: 900px) 100vw, 60vw', 'duo-image') ?>
+    <div class="duo-image">
+      <div class="duo-plan">
+        <?= $v->image($p['media'], $d['alt'], '(max-width: 900px) 1px, 60vw', 'duo-large') ?>
+        <?= $v->image($p['media'] . '-m', $d['alt'], '(max-width: 900px) 100vw, 1px', 'duo-haute') ?>
+        <?= $v->image($p['media'] . '-eclat', '', '(max-width: 900px) 1px, 60vw', 'duo-eclat') ?>
+      </div>
+    </div>
     <div class="duo-texte">
-      <p class="duo-intitule"><b>0<?= $i + 1 ?></b> <span aria-hidden="true">/</span> <?= $v->t($d['intitule']) ?></p>
+      <p class="duo-intitule"><?= $v->t($d['intitule']) ?></p>
       <h2><?= $v->t($d['titre']) ?></h2>
       <p class="duo-resume"><?= $v->t($d['texte']) ?></p>
       <?= $v->rendre('partials/bouton', ['libelle' => $p['cta'], 'chemin' => $p['chemin']]) ?>

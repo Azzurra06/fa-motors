@@ -101,7 +101,7 @@ function parcours(): void {
       'li',
       panneaux.find((p) => !p.hidden)!,
     );
-    const seuil = innerHeight * 0.62;
+    const seuil = innerHeight * 0.52;
     const i = Math.max(
       0,
       li.findLastIndex((l) => l.getBoundingClientRect().top <= seuil),

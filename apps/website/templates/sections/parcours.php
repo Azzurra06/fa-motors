@@ -5,7 +5,7 @@
   </div>
     <div class="parcours-nav" role="tablist" data-parcours-nav aria-label="Choisir une prestation">
 <?php foreach ($s['variantes'] as $i => $va): ?>
-      <button type="button" role="tab" id="onglet-<?= $v->e($va['id']) ?>" aria-controls="parcours-<?= $v->e($va['id']) ?>" aria-selected="<?= $i ? 'false' : 'true' ?>" tabindex="<?= $i ? -1 : 0 ?>"><?= $v->picto($va['id']) ?><span><?= $v->t($va['nom']) ?></span></button>
+      <button type="button" role="tab" id="onglet-<?= $v->e($va['id']) ?>" aria-controls="parcours-<?= $v->e($va['id']) ?>" aria-selected="<?= $i ? 'false' : 'true' ?>" tabindex="<?= $i ? -1 : 0 ?>"><?= $v->icone($va['id']) ?><span><?= $v->t($va['nom']) ?></span></button>
 <?php endforeach ?>
     </div>
   <div class="parcours-corps">

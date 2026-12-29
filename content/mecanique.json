@@ -1,13 +1,13 @@
 {
-  "_note": "Prestation mécanique. Les interventions détaillées sont des exemples : tant que aValider vaut true, leur liste n'est jamais affichée lorsque APP_ENV=production. Voir docs/PRESTATIONS.md.",
+  "_note": "Prestation mécanique. `texte` s'affiche dans l'accordéon de l'accueil. `interventions` est la liste détaillée, réservée à la page dédiée : ce sont des exemples à faire valider par Foued (aValider). `atelier` sert à la page dédiée et à la FAQ. Voir docs/PRESTATIONS.md.",
   "titre": "Mécanique à domicile",
-  "texte": "Besoin d'une révision, de remplacer vos freins ou d'installer un écran CarPlay ? Je me déplace directement chez vous, selon votre véhicule et l'intervention à réaliser.",
+  "texte": "Je me déplace chez vous pour l'entretien et l'équipement de votre véhicule.",
   "cta": {
     "libelle": "Demander un devis",
     "chemin": "/devis"
   },
   "autre": {
-    "libelle": "Une autre intervention ? Parlons-en.",
+    "libelle": "Une autre intervention ? Contactez-moi.",
     "chemin": "/contact"
   },
   "atelier": {
@@ -22,7 +22,7 @@
       "id": "revision",
       "nom": "Révision",
       "titre": "Révision et entretien courant",
-      "texte": "Les opérations d'entretien prévues pour votre voiture.",
+      "texte": "Vidange, remplacement des filtres, contrôle des niveaux et entretien courant selon les besoins de votre véhicule.",
       "media": "vidange",
       "alt": "Huile moteur versée dans un entonnoir, capot ouvert",
       "aValider": true,
@@ -41,7 +41,7 @@
       "id": "freinage",
       "nom": "Freinage",
       "titre": "Freinage",
-      "texte": "Contrôle visuel de l'état, puis remplacement des pièces usées.",
+      "texte": "Contrôle de l'état des freins et remplacement des plaquettes et des disques.",
       "media": "detail-frein",
       "alt": "Disque de frein ventilé et son étrier",
       "aValider": true,
@@ -56,7 +56,7 @@
       "id": "optiques",
       "nom": "Optiques",
       "titre": "Optiques et éclairage",
-      "texte": "Des phares ternis éclairent moins bien. Je les rénove, ou je les remplace.",
+      "texte": "Rénovation des phares, remplacement des ampoules et interventions sur les équipements d'éclairage.",
       "media": "optique",
       "alt": "Gros plan d'un phare allumé",
       "aValider": true,
@@ -71,8 +71,8 @@
       "id": "multimedia",
       "nom": "Multimédia",
       "titre": "Multimédia et équipements",
-      "texte": "Un écran récent dans une voiture qui ne l'est plus tout à fait.",
-      "media": "multimedia-apres",
+      "texte": "Installation d'autoradios, d'écrans compatibles CarPlay et Android Auto ou de caméras de recul, selon votre véhicule.",
+      "media": "multimedia",
       "alt": "Écran multimédia installé dans une planche de bord",
       "aValider": true,
       "interventions": [
