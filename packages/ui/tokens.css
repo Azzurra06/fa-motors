@@ -1,0 +1,30 @@
+/* Jetons de design FA Motors, partagés par le site public et le futur back-office. */
+@theme {
+  --color-carbone: #08090c;
+  --color-nuit: #091426;
+  --color-marine: #102447;
+  --color-polaire: #f7f9fc;
+  --color-alu: #a1a8b5;
+  --color-accent: #397bff;
+
+  --font-titre: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-texte: 'Manrope', system-ui, sans-serif;
+  --font-mesure: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --ease-volet: cubic-bezier(0.76, 0, 0.18, 1);
+  --ease-sortie: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  /* Pente du monogramme : tous les biais du site reprennent cet angle (0,36 = 19,8 degrés). */
+  --pente: 0.36;
+  --marge: clamp(20px, 4vw, 76px);
+  --filet: color-mix(in srgb, var(--color-alu) 26%, transparent);
+  --t-geant: clamp(3.1rem, 8.6vw, 9.4rem);
+  --t-1: clamp(2.6rem, 5.4vw, 5.6rem);
+  --t-2: clamp(1.75rem, 2.7vw, 2.75rem);
+  --t-3: clamp(1.35rem, 1.7vw, 1.75rem);
+  --t-chapeau: clamp(1.12rem, 1.45vw, 1.45rem);
+  --t-texte: clamp(1rem, 1.05vw, 1.09rem);
+  --respire: clamp(96px, 13vw, 210px);
+}
