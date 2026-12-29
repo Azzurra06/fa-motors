@@ -29,16 +29,16 @@ interface Vue {
 }
 /** Repère du modèle : x = côté conducteur, y = haut, z = avant. */
 const POINTS: Record<string, Vue & { repere: [number, number, number] }> = {
-  moteur: { repere: [0, 0.8, 1.55], cible: [0, 0.65, 1.4], angle: 0.35, hauteur: 0.5, distance: 4.3 },
-  carrosserie: { repere: [1.03, 0.6, -0.15], cible: [0.8, 0.55, -0.25], angle: 1.05, hauteur: 0.1, distance: 4.6 },
-  optiques: { repere: [0.66, 0.68, 2.08], cible: [0.55, 0.62, 2.0], angle: 0.5, hauteur: 0.12, distance: 3.1 },
-  pneumatiques: { repere: [1.12, 0.12, 1.49], cible: [1, 0.36, 1.49], angle: 1.02, hauteur: 0.04, distance: 3.1 },
-  freinage: { repere: [1.02, 0.5, -1.32], cible: [1, 0.4, -1.32], angle: 1.7, hauteur: 0.06, distance: 2.6 },
-  habitacle: { repere: [0.55, 0.92, 0.1], cible: [0, 0.68, 0.2], angle: 1.25, hauteur: 0.42, distance: 3.4 },
-  electronique: { repere: [0, 0.86, 0.85], cible: [0, 0.72, 0.7], angle: 0.25, hauteur: 0.62, distance: 3.6 },
-  echappement: { repere: [0.55, 0.25, -2.0], cible: [0.2, 0.45, -1.9], angle: 2.72, hauteur: 0.08, distance: 4.2 },
+  moteur: { repere: [0, 0.96, 1.55], cible: [0, 0.78, 1.4], angle: 0.35, hauteur: 0.42, distance: 4.5 },
+  carrosserie: { repere: [0.88, 0.74, -0.15], cible: [0.7, 0.72, -0.25], angle: 1.05, hauteur: 0.1, distance: 4.9 },
+  optiques: { repere: [0.72, 0.88, 1.88], cible: [0.5, 0.74, 1.9], angle: 0.5, hauteur: 0.12, distance: 3.3 },
+  pneumatiques: { repere: [0.86, 0.1, 1.3], cible: [0.8, 0.42, 1.3], angle: 1.02, hauteur: 0.04, distance: 3.1 },
+  freinage: { repere: [0.82, 0.42, -1.2], cible: [0.8, 0.42, -1.3], angle: 1.7, hauteur: 0.06, distance: 2.8 },
+  habitacle: { repere: [0.68, 1.2, 0], cible: [0, 0.95, 0.1], angle: 1.25, hauteur: 0.34, distance: 3.8 },
+  electronique: { repere: [0, 1.07, 0.98], cible: [0, 0.95, 0.7], angle: 0.25, hauteur: 0.5, distance: 3.9 },
+  echappement: { repere: [0.46, 0.33, -2.12], cible: [0.2, 0.62, -1.9], angle: 2.72, hauteur: 0.1, distance: 4.3 },
 };
-const ENSEMBLE: Vue = { cible: [0, 0.5, 0], angle: 0.72, hauteur: 0.13, distance: 5.7 };
+const ENSEMBLE: Vue = { cible: [0, 0.68, 0], angle: 0.72, hauteur: 0.13, distance: 6.2 };
 
 /** Studio de réflexion : quelques tubes dans le noir, comme les rendus du hero. */
 function studio(): Scene {
@@ -70,7 +70,7 @@ function ombre(): Mesh {
   x.filter = 'blur(13px)';
   x.fillStyle = '#000';
   x.fillRect(27, 36, 74, 184);
-  const m = new Mesh(new PlaneGeometry(4, 7), new MeshBasicMaterial({ map: new CanvasTexture(c), transparent: true, opacity: 0.92, depthWrite: false }));
+  const m = new Mesh(new PlaneGeometry(3.3, 6.2), new MeshBasicMaterial({ map: new CanvasTexture(c), transparent: true, opacity: 0.92, depthWrite: false }));
   m.rotation.x = -Math.PI / 2;
   m.position.y = 0.012;
   return m;
@@ -132,7 +132,7 @@ export async function creerVoiture(canvas: HTMLCanvasElement, reperes: HTMLEleme
     camera.aspect = l / h;
     etroit = l < 900;
     // La voiture doit toujours tenir dans la largeur.
-    recul = Math.max(1, 1.2 / camera.aspect);
+    recul = Math.max(1, 1.36 / camera.aspect);
     camera.updateProjectionMatrix();
   };
 
