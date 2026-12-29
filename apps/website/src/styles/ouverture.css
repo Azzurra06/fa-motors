@@ -90,6 +90,10 @@
   font-size: clamp(1.14rem, 1.36vw, 1.4rem);
   white-space: nowrap;
 }
+/* La mécanique occupe toute la largeur : troisième activité, visible d'emblée. */
+.hero-actions li:nth-child(3) {
+  grid-column: 1/-1;
+}
 .hero-actions .icone {
   margin-left: auto;
 }
@@ -160,8 +164,7 @@
     font-size: clamp(1rem, 4.3vw, 1.3rem);
     gap: 8px;
   }
-  .hero-actions .icone,
-  .hero-actions .picto {
+  .hero-actions li:nth-child(-n + 2) .icone {
     display: none;
   }
 }
@@ -188,7 +191,7 @@
   }
 }
 
-/* ---------- Prestations : quatre pistes de départ, dans la continuité du hero ---------- */
+/* ---------- Prestations : trois pistes de départ, dans la continuité du hero ---------- */
 .services {
   position: relative;
   overflow: clip;
@@ -196,7 +199,7 @@
 }
 .services-piste {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: 1fr 1fr 1.18fr;
   border-block: 1px solid var(--filet);
 }
 .services-piste li {
@@ -252,7 +255,7 @@
   transform: translateX(6px);
 }
 .service-texte b {
-  max-width: 11ch;
+  max-width: 17ch;
   display: block;
   font: 600 clamp(1.35rem, 1.85vw, 2.05rem) / 1.02 var(--font-titre);
   text-wrap: balance;
@@ -307,36 +310,40 @@
 .services-plus a:hover .icone {
   transform: translateX(5px);
 }
-@media (max-width: 1100px) {
+@media (max-width: 900px) {
   .services-piste {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
   }
-  .services-piste li:nth-child(3)::before {
-    display: none;
-  }
-  .services-piste li:nth-child(n + 3) {
+  .services-piste li + li {
     border-top: 1px solid var(--filet);
   }
-  .services-piste li:nth-child(odd) .service {
-    padding-left: var(--marge);
+  .services-piste li + li::before {
+    display: none;
   }
-  .service {
-    height: 132px;
-  }
-}
-@media (max-width: 700px) {
-  .service {
-    --biais: 26px;
-    grid-template-columns: 1fr;
-    align-content: center;
-    gap: 10px;
-    padding: 0 12px 0 calc(var(--biais) + 10px);
+  .service,
+  .services-piste li:first-child .service {
+    grid-template-columns: auto 1fr;
+    height: auto;
+    min-height: 92px;
+    padding-block: 14px;
+    padding-inline: var(--marge) calc(var(--marge) + 34px);
   }
   .service .picto {
-    width: 54px;
+    width: 58px;
+  }
+  .service-texte b {
+    max-width: none;
+    font-size: clamp(1.35rem, 5.6vw, 1.9rem);
   }
   .service-texte span {
-    display: none;
+    margin-top: 4px;
+    font-size: 0.88rem;
+  }
+  .service > .icone {
+    top: calc(50% - 10px);
+    right: var(--marge);
+    opacity: 1;
+    transform: none;
   }
   .services-plus {
     text-align: left;

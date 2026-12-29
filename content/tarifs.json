@@ -1,5 +1,11 @@
 {
-  "_note": "Montants FICTIFS (demo: true), en centimes. Tant que demo vaut true, un prix n'est jamais affiché lorsque APP_ENV=production : il est remplacé par « Sur devis ». Voir FA\\Site\\Content\\Tarif.",
+  "_note": "Montants FICTIFS (demo: true), en centimes. Tant que demo vaut true, un prix n'est jamais affiché lorsque APP_ENV=production : il est remplacé par « Sur devis ». Voir FA\\Site\\Content\\Tarif. Mécanique : tout est sur devis. Les composantes (centimes, null = au devis) et un montant de départ pourront être renseignés par intervention.",
+  "composantes": [
+    { "id": "main_oeuvre", "nom": "Main-d'œuvre" },
+    { "id": "pieces", "nom": "Pièces et fournitures" },
+    { "id": "equipements", "nom": "Équipements" },
+    { "id": "deplacement", "nom": "Frais de déplacement" }
+  ],
   "groupes": [
     {
       "nom": "Avant l'achat",
@@ -12,14 +18,12 @@
       ]
     },
     {
-      "nom": "Au quotidien",
+      "nom": "Après l'achat",
       "lignes": [
-        { "id": "diagnostic", "nom": "Diagnostic électronique", "aide": "Lecture des calculateurs à la valise et explication des défauts relevés.", "mode": "a_partir_de", "montant": 3900, "demo": true },
-        { "id": "mecanique", "nom": "Mécanique", "aide": "Le prix dépend du modèle, des pièces et du temps. Je chiffre avant d'intervenir.", "mode": "devis", "montant": null, "demo": false },
-        { "id": "net-interieur", "nom": "Nettoyage intérieur", "aide": "Aspiration, plastiques, vitres et textiles.", "mode": "a_partir_de", "montant": 4900, "demo": true },
-        { "id": "net-exterieur", "nom": "Nettoyage extérieur", "aide": "Carrosserie, jantes, vitres.", "mode": "a_partir_de", "montant": 2900, "demo": true },
-        { "id": "net-complet", "nom": "Nettoyage complet", "aide": "Intérieur et extérieur dans la même visite.", "mode": "a_partir_de", "montant": 6900, "demo": true },
-        { "id": "optiques", "nom": "Rénovation des optiques", "aide": "Pour des phares ternis ou jaunis.", "mode": "a_partir_de", "montant": 5900, "demo": true },
+        { "id": "meca-revision", "nom": "Révision et entretien courant", "aide": "Le prix dépend du modèle, des filtres et de l'huile préconisée.", "mode": "devis", "montant": null, "demo": false, "composantes": { "main_oeuvre": null, "pieces": null, "equipements": null, "deplacement": null } },
+        { "id": "meca-freinage", "nom": "Freinage", "aide": "Plaquettes, disques. Je chiffre avant d'intervenir.", "mode": "devis", "montant": null, "demo": false, "composantes": { "main_oeuvre": null, "pieces": null, "equipements": null, "deplacement": null } },
+        { "id": "meca-optiques", "nom": "Optiques et éclairage", "aide": "Rénovation ou remplacement, selon l'état de vos phares.", "mode": "devis", "montant": null, "demo": false, "composantes": { "main_oeuvre": null, "pieces": null, "equipements": null, "deplacement": null } },
+        { "id": "meca-multimedia", "nom": "Multimédia et équipements", "aide": "Pose seule, ou pose et fourniture de l'équipement.", "mode": "devis", "montant": null, "demo": false, "composantes": { "main_oeuvre": null, "pieces": null, "equipements": null, "deplacement": null } },
         { "id": "vente", "nom": "Accompagnement à la vente", "aide": "Préparation, photos, annonce et conseils pour les visites.", "mode": "a_partir_de", "montant": 8900, "demo": true }
       ]
     }

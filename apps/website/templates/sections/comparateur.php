@@ -5,8 +5,8 @@ if (!$liste) { return; } ?>
   <div class="comparateur-scenes">
 <?php foreach ($liste as $i => $r): ?>
     <div class="comparaison" data-comparaison<?= $i ? ' hidden' : '' ?>>
-      <?= $v->image($r['apres'], $r['nom'] . ' après nettoyage', '100vw') ?>
-      <div class="comparaison-avant"><?= $v->image($r['avant'], $r['nom'] . ' avant nettoyage', '100vw') ?></div>
+      <?= $v->image($r['apres'], $r['altApres'], '100vw') ?>
+      <div class="comparaison-avant"><?= $v->image($r['avant'], $r['altAvant'], '100vw') ?></div>
       <div class="comparaison-ligne" aria-hidden="true"><i><?= $v->icone('curseur') ?></i></div>
       <span class="etiquette etiquette-avant" aria-hidden="true">Avant</span><span class="etiquette etiquette-apres" aria-hidden="true">Après</span>
       <input type="range" min="0" max="100" value="50" step="1" aria-label="Comparer avant et après : <?= $v->t($r['nom']) ?>">

@@ -21,7 +21,7 @@ export function onglets(liste: HTMLElement, choisir: (i: number) => void): (i: n
     t.addEventListener('click', () => choisir(i));
     t.addEventListener('keydown', (e) => {
       const n = tabs.length;
-      const cible = { ArrowRight: (i + 1) % n, ArrowLeft: (i + n - 1) % n, Home: 0, End: n - 1 }[e.key];
+      const cible = { ArrowRight: (i + 1) % n, ArrowDown: (i + 1) % n, ArrowLeft: (i + n - 1) % n, ArrowUp: (i + n - 1) % n, Home: 0, End: n - 1 }[e.key];
       if (cible === undefined) return;
       e.preventDefault();
       tabs[cible]!.focus();

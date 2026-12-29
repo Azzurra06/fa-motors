@@ -3,7 +3,7 @@
   "demo": true,
   "depart": "Montpellier",
   "paliers": [
-    { "km": 20, "nom": "Zone 1", "texte": "Je me déplace facilement chez vous, y compris pour un simple nettoyage." },
+    { "km": 20, "nom": "Zone 1", "texte": "Je me déplace facilement chez vous, y compris pour une simple vidange." },
     { "km": 50, "nom": "Zone 2", "texte": "Je me déplace chez vous. Des frais de déplacement peuvent s'ajouter, toujours annoncés avant." },
     { "km": 200, "nom": "Zone 3", "texte": "Je me déplace sur rendez-vous, en priorité pour une inspection ou une recherche. Les frais sont fixés avec vous avant le départ." }
   ],

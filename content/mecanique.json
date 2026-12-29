@@ -1,0 +1,88 @@
+{
+  "_note": "Prestation mécanique. Les interventions détaillées sont des exemples : tant que aValider vaut true, leur liste n'est jamais affichée lorsque APP_ENV=production. Voir docs/PRESTATIONS.md.",
+  "titre": "Mécanique à domicile",
+  "texte": "Besoin d'une révision, de remplacer vos freins ou d'installer un écran CarPlay ? Je me déplace directement chez vous, selon votre véhicule et l'intervention à réaliser.",
+  "cta": {
+    "libelle": "Demander un devis",
+    "chemin": "/devis"
+  },
+  "autre": {
+    "libelle": "Une autre intervention ? Parlons-en.",
+    "chemin": "/contact"
+  },
+  "atelier": {
+    "texte": "Certaines interventions nécessitent du matériel spécifique ou un passage en atelier. Expliquez-moi votre besoin et je vous indiquerai la solution la plus adaptée.",
+    "cta": {
+      "libelle": "Décrire mon besoin",
+      "chemin": "/contact"
+    }
+  },
+  "specialites": [
+    {
+      "id": "revision",
+      "nom": "Révision",
+      "titre": "Révision et entretien courant",
+      "texte": "Les opérations d'entretien prévues pour votre voiture.",
+      "media": "vidange",
+      "alt": "Huile moteur versée dans un entonnoir, capot ouvert",
+      "aValider": true,
+      "interventions": [
+        "Vidange moteur",
+        "Filtre à huile",
+        "Filtre à air",
+        "Filtre d'habitacle",
+        "Filtre à carburant, selon le véhicule",
+        "Contrôle des niveaux",
+        "Vérifications courantes",
+        "Autres opérations de révision, selon le véhicule"
+      ]
+    },
+    {
+      "id": "freinage",
+      "nom": "Freinage",
+      "titre": "Freinage",
+      "texte": "Contrôle visuel de l'état, puis remplacement des pièces usées.",
+      "media": "detail-frein",
+      "alt": "Disque de frein ventilé et son étrier",
+      "aValider": true,
+      "interventions": [
+        "Plaquettes de frein",
+        "Disques de frein",
+        "Contrôle visuel du système de freinage",
+        "Autres interventions sur demande, selon faisabilité"
+      ]
+    },
+    {
+      "id": "optiques",
+      "nom": "Optiques",
+      "titre": "Optiques et éclairage",
+      "texte": "Des phares ternis éclairent moins bien. Je les rénove, ou je les remplace.",
+      "media": "optique",
+      "alt": "Gros plan d'un phare allumé",
+      "aValider": true,
+      "interventions": [
+        "Rénovation des optiques de phares",
+        "Remplacement des ampoules",
+        "Remplacement des blocs optiques, selon le véhicule",
+        "Autres interventions sur demande"
+      ]
+    },
+    {
+      "id": "multimedia",
+      "nom": "Multimédia",
+      "titre": "Multimédia et équipements",
+      "texte": "Un écran récent dans une voiture qui ne l'est plus tout à fait.",
+      "media": "multimedia-apres",
+      "alt": "Écran multimédia installé dans une planche de bord",
+      "aValider": true,
+      "interventions": [
+        "Autoradio",
+        "Écran multimédia",
+        "Systèmes compatibles Apple CarPlay",
+        "Systèmes compatibles Android Auto",
+        "Caméra de recul",
+        "Autres équipements sur demande"
+      ]
+    }
+  ]
+}

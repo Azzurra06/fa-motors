@@ -20,6 +20,26 @@ export function initParcoursOnglets(): void {
   });
 }
 
+/** Mécanique à domicile : la grande image suit la spécialité choisie. */
+export function initMecanique(): void {
+  const s = $('[data-mecanique]');
+  if (!s) return;
+  const images = $$('[data-mecanique-image]', s);
+  const details = $$('[role="tabpanel"]', s);
+  let courant = 0;
+  const marquer = onglets($('[role="tablist"]', s)!, (i) => {
+    marquer(i);
+    if (i === courant) return;
+    // La nouvelle image balaie l'ancienne, qui reste dessous le temps du passage.
+    images.forEach((im, k) => {
+      im.classList.toggle('est-dessous', k === courant);
+      im.classList.toggle('est-devant', k === i);
+    });
+    details.forEach((d, k) => d.classList.toggle('est-repliee', k !== i));
+    courant = i;
+  });
+}
+
 export function initComparateur(): void {
   const s = $('[data-comparateur]');
   if (!s) return;

@@ -414,3 +414,8 @@
     padding: 9px 0;
   }
 }
+
+.volet b,
+.mobile-principal span {
+  text-wrap: balance;
+}

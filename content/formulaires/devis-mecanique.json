@@ -1,0 +1,260 @@
+{
+  "_note": "Définition du futur formulaire de devis mécanique (lot 4). Aucun envoi n'est développé : ce fichier fixe seulement les questions. Règles dans docs/PRESTATIONS.md.",
+  "lot": 4,
+  "etat": "specification",
+  "categories": [
+    {
+      "id": "revision",
+      "nom": "Révision",
+      "champs": [
+        {
+          "id": "operations",
+          "libelle": "Que souhaitez-vous faire ?",
+          "type": "choix_multiple",
+          "source": "mecanique.revision"
+        },
+        {
+          "id": "derniere_revision",
+          "libelle": "Date ou kilométrage de la dernière révision",
+          "type": "texte"
+        },
+        {
+          "id": "carnet",
+          "libelle": "Avez-vous le carnet d'entretien ?",
+          "type": "choix",
+          "options": [
+            "Oui",
+            "En partie",
+            "Non"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "freinage",
+      "nom": "Freinage",
+      "champs": [
+        {
+          "id": "operations",
+          "libelle": "Que souhaitez-vous faire ?",
+          "type": "choix_multiple",
+          "source": "mecanique.freinage"
+        },
+        {
+          "id": "essieu",
+          "libelle": "Quelles roues ?",
+          "type": "choix",
+          "options": [
+            "Avant",
+            "Arrière",
+            "Les quatre",
+            "Je ne sais pas"
+          ]
+        },
+        {
+          "id": "symptomes",
+          "libelle": "Que remarquez-vous ?",
+          "type": "choix_multiple",
+          "options": [
+            "Bruit",
+            "Vibration",
+            "Voyant allumé",
+            "Freinage moins efficace",
+            "Rien de particulier"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "optiques",
+      "nom": "Optiques et éclairage",
+      "champs": [
+        {
+          "id": "operations",
+          "libelle": "Que souhaitez-vous faire ?",
+          "type": "choix_multiple",
+          "source": "mecanique.optiques"
+        },
+        {
+          "id": "cote",
+          "libelle": "Quel côté ?",
+          "type": "choix",
+          "options": [
+            "Gauche",
+            "Droit",
+            "Les deux"
+          ]
+        },
+        {
+          "id": "etat",
+          "libelle": "État des phares",
+          "type": "choix_multiple",
+          "options": [
+            "Jaunis ou ternis",
+            "Rayés",
+            "Humidité à l'intérieur",
+            "Cassés",
+            "Ampoule grillée"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "multimedia",
+      "nom": "Multimédia",
+      "champs": [
+        {
+          "id": "equipement_souhaite",
+          "libelle": "Équipement souhaité",
+          "type": "choix_multiple",
+          "source": "mecanique.multimedia",
+          "requis": true
+        },
+        {
+          "id": "equipement_actuel",
+          "libelle": "Équipement actuellement installé",
+          "type": "texte"
+        },
+        {
+          "id": "compatibilite",
+          "libelle": "Compatibilité souhaitée",
+          "type": "choix_multiple",
+          "options": [
+            "Apple CarPlay",
+            "Android Auto",
+            "Les deux",
+            "Je ne sais pas"
+          ]
+        },
+        {
+          "id": "fourniture_equipement",
+          "libelle": "L'équipement est-il déjà acheté ?",
+          "type": "choix",
+          "options": [
+            "Déjà acheté",
+            "À fournir",
+            "Je ne sais pas encore"
+          ]
+        },
+        {
+          "id": "reference_equipement",
+          "libelle": "Marque et référence de l'équipement",
+          "type": "texte",
+          "si": {
+            "fourniture_equipement": "Déjà acheté"
+          }
+        },
+        {
+          "id": "photo_tableau_de_bord",
+          "libelle": "Photographie du tableau de bord",
+          "type": "photo"
+        }
+      ]
+    },
+    {
+      "id": "autre",
+      "nom": "Autre intervention",
+      "champs": [],
+      "message": "Décrivez-moi votre besoin. J'étudie votre demande avant de confirmer que l'intervention est faisable."
+    }
+  ],
+  "communs": [
+    {
+      "id": "marque",
+      "libelle": "Marque",
+      "type": "texte",
+      "requis": true
+    },
+    {
+      "id": "modele",
+      "libelle": "Modèle",
+      "type": "texte",
+      "requis": true
+    },
+    {
+      "id": "annee",
+      "libelle": "Année",
+      "type": "nombre",
+      "requis": true
+    },
+    {
+      "id": "motorisation",
+      "libelle": "Motorisation, si vous la connaissez",
+      "type": "texte"
+    },
+    {
+      "id": "kilometrage",
+      "libelle": "Kilométrage",
+      "type": "nombre",
+      "requis": true
+    },
+    {
+      "id": "immatriculation",
+      "libelle": "Immatriculation (facultatif)",
+      "type": "texte"
+    },
+    {
+      "id": "commune",
+      "libelle": "Commune d'intervention",
+      "type": "commune",
+      "requis": true
+    },
+    {
+      "id": "description",
+      "libelle": "Description du besoin",
+      "type": "texte_long",
+      "requis": true
+    },
+    {
+      "id": "pieces",
+      "libelle": "Avez-vous déjà les pièces ou les équipements nécessaires ?",
+      "type": "choix",
+      "requis": true,
+      "options": [
+        "Oui, j'ai tout",
+        "En partie",
+        "Non"
+      ]
+    },
+    {
+      "id": "pieces_detail",
+      "libelle": "Lesquels ? Indiquez les références si possible",
+      "type": "texte_long",
+      "si": {
+        "pieces": [
+          "Oui, j'ai tout",
+          "En partie"
+        ]
+      }
+    },
+    {
+      "id": "photos",
+      "libelle": "Photos (facultatif)",
+      "type": "photos"
+    },
+    {
+      "id": "disponibilites",
+      "libelle": "Vos disponibilités",
+      "type": "texte_long",
+      "requis": true
+    },
+    {
+      "id": "nom",
+      "libelle": "Nom",
+      "type": "texte",
+      "requis": true
+    },
+    {
+      "id": "telephone",
+      "libelle": "Téléphone",
+      "type": "telephone",
+      "requis": true
+    },
+    {
+      "id": "email",
+      "libelle": "E-mail",
+      "type": "email",
+      "requis": true
+    }
+  ]
+}

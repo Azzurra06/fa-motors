@@ -2,7 +2,6 @@
    Commun : hauteur des médias, largeur des textes, chevauchement des titres, position des actions.
    Variable : le côté, et le retrait de l'image. */
 .apres {
-  --media: clamp(330px, min(66svh, 40vw), 640px);
   padding: clamp(48px, 9svh, 100px) 0 clamp(56px, 9svh, 110px);
   overflow: clip;
 }
@@ -25,72 +24,249 @@
   line-height: 1.45;
   color: #c9cfda;
 }
+/* Mécanique : une grande scène à gauche, les spécialités à droite. */
+.mecanique {
+  --scene: clamp(560px, 88svh, 780px);
+  --k: calc(var(--scene) * var(--pente));
+  position: relative;
+  display: grid;
+  grid-template-columns: 55fr 45fr;
+}
+.mecanique-scene {
+  grid-area: 1/1;
+  position: relative;
+  height: var(--scene);
+  margin-right: calc(var(--k) * -0.24);
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--k)) 100%, 0 100%);
+  background: var(--color-nuit);
+}
+.mecanique-scene::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background: linear-gradient(270deg, rgb(8 9 12 / 0.7), transparent 42%);
+  pointer-events: none;
+}
+.mecanique-image {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+}
+.mecanique-image picture {
+  height: 100%;
+}
+.mecanique-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.85) brightness(0.92);
+}
+.mecanique-image.est-dessous {
+  visibility: visible;
+}
+.mecanique-image.est-devant {
+  z-index: 1;
+  visibility: visible;
+  animation: balayage 0.8s var(--ease-volet) both;
+}
+.mecanique-image.est-devant img {
+  animation: recul 1.6s var(--ease-sortie) both;
+}
+@keyframes balayage {
+  from {
+    clip-path: polygon(0 0, 0 0, calc(var(--k) * -1) 100%, calc(var(--k) * -1) 100%);
+  }
+  to {
+    clip-path: polygon(0 0, calc(100% + var(--k)) 0, 100% 100%, calc(var(--k) * -1) 100%);
+  }
+}
+@keyframes recul {
+  from {
+    transform: scale(1.12);
+  }
+}
+.mecanique-texte {
+  grid-area: 1/2;
+  position: relative;
+  z-index: 2;
+  align-self: center;
+  padding: 0 var(--marge) 0 calc(var(--k) * 0.18);
+}
+.mecanique h3 {
+  margin-left: calc(var(--k) * -0.18 - 9vw);
+  font-size: clamp(2.8rem, min(5.6vw, 10.5svh), 6rem);
+  line-height: 0.92;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+.mecanique-intro {
+  margin: clamp(12px, 2.2svh, 20px) 0 clamp(16px, 3svh, 30px);
+  max-width: 52ch;
+  line-height: 1.5;
+  color: #dbe0e9;
+}
+.specialites {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: clamp(20px, 2.4vw, 44px);
+}
+.specialites-choix {
+  display: flex;
+  flex-direction: column;
+}
+.specialites-choix button {
+  position: relative;
+  isolation: isolate;
+  min-height: clamp(48px, 7.6svh, 62px);
+  padding: 0 44px 0 16px;
+  text-align: left;
+  font: 600 clamp(1.7rem, min(2.5vw, 4.8svh), 2.6rem) / 1 var(--font-titre);
+  color: #b4bccb;
+  transition: color 0.3s;
+}
+.specialites-choix button::before {
+  content: '';
+  position: absolute;
+  inset: 3px 0;
+  z-index: -1;
+  background: var(--color-polaire);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 20px) 100%, 0 100%);
+  transform: scaleX(0.018);
+  transform-origin: left;
+  opacity: 0.4;
+  transition:
+    transform 0.5s var(--ease-volet),
+    opacity 0.3s;
+}
+.specialites-choix button:hover {
+  color: var(--color-polaire);
+}
+.specialites-choix button:hover::before {
+  background: var(--color-accent);
+  opacity: 1;
+}
+.specialites-choix [aria-selected='true'],
+.specialites-choix [aria-selected='true']:hover {
+  color: var(--color-carbone);
+}
+.specialites-choix [aria-selected='true']::before,
+.specialites-choix [aria-selected='true']:hover::before {
+  background: var(--color-polaire);
+  transform: none;
+  opacity: 1;
+}
+/* Les fiches partagent la même case : la section ne change jamais de hauteur. */
+.specialites-details {
+  display: grid;
+}
+.specialites-details > div {
+  grid-area: 1/1;
+  transition: opacity 0.4s 0.12s;
+}
+.js .specialites-details > .est-repliee {
+  visibility: hidden;
+  opacity: 0;
+  transition: none;
+}
+.specialites h4 {
+  font: 600 1.45rem/1.1 var(--font-titre);
+  letter-spacing: 0;
+}
+.specialites-details p {
+  margin: 6px 0 10px;
+  line-height: 1.45;
+}
+.specialites-details li {
+  display: inline;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #b4bccb;
+}
+.specialites-details li:not(:last-child)::after {
+  content: ' / ';
+  color: var(--color-accent);
+}
+.mecanique-action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+  margin-top: clamp(16px, 3svh, 30px);
+}
+.lien-discret {
+  padding: 12px 0;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  transition: text-underline-offset 0.3s;
+}
+.lien-discret:hover {
+  text-underline-offset: 9px;
+}
+.atelier {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 5vw;
+  margin: clamp(20px, 4svh, 36px) var(--marge) 0;
+  padding: clamp(18px, 3svh, 26px) 0;
+  border-block: 1px solid var(--filet);
+}
+.atelier p {
+  max-width: 78ch;
+  line-height: 1.5;
+  color: #c9cfda;
+}
+.atelier .bouton {
+  flex: none;
+}
+html:not(.js) .specialites-details {
+  gap: 20px;
+}
+html:not(.js) .specialites-details > div {
+  grid-area: auto;
+}
+html:not(.js) .specialites-choix {
+  display: none;
+}
+
+/* Vente : planche complémentaire, image à droite. */
 .planche {
   position: relative;
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   align-items: center;
-  margin-bottom: clamp(40px, 7svh, 84px);
-}
-.planche:last-of-type {
-  margin-bottom: 0;
+  margin-top: clamp(40px, 7svh, 76px);
 }
 .planche-image {
-  grid-row: 1;
-  height: var(--media);
+  grid-area: 1/6/2/13;
+  height: clamp(300px, min(56svh, 34vw), 540px);
 }
 .planche-image img {
-  filter: saturate(0.82) brightness(0.9);
+  filter: saturate(0.5) brightness(0.86);
   transform: translateY(calc((var(--p, 0.5) - 0.5) * -7%)) scale(1.1);
 }
 .planche-texte {
-  grid-row: 1;
+  grid-area: 1/1/2/6;
   z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: clamp(10px, 1.7svh, 16px);
+  padding: 0 3vw 0 var(--marge);
 }
 .planche h3 {
-  font-size: clamp(2.6rem, min(5.2vw, 10svh), 5.6rem);
-  line-height: 0.92;
+  margin: 0 -9vw 4px 0;
+  font-size: clamp(2.5rem, min(4.5vw, 9svh), 4.8rem);
+  line-height: 0.94;
   letter-spacing: -0.013em;
-  margin-bottom: 4px;
 }
 .planche-texte > p {
   max-width: 44ch;
-}
-.planche-1 .planche-image {
-  grid-column: 1/8;
-}
-.planche-1 .planche-image img {
-  object-position: 50% 28%;
-}
-.planche-3 .planche-image {
-  grid-column: 2/8;
-}
-.planche-3 .planche-image img {
-  filter: saturate(0.5) brightness(0.86);
-}
-:is(.planche-1, .planche-3) .planche-texte {
-  grid-column: 8/13;
-  padding: 0 var(--marge) 0 3vw;
-}
-:is(.planche-1, .planche-3) h3 {
-  margin-left: -9vw;
-}
-.planche-2 .planche-image {
-  grid-column: 6/13;
-}
-.planche-2 .planche-image img {
-  object-position: 50% 70%;
-}
-.planche-2 .planche-texte {
-  grid-column: 1/6;
-  padding: 0 3vw 0 var(--marge);
-}
-.planche-2 h3 {
-  margin-right: -9vw;
 }
 .planche-action {
   display: flex;
@@ -108,10 +284,6 @@
   color: var(--color-polaire);
   margin-left: 2px;
 }
-.apres-note {
-  max-width: none;
-  padding: 26px var(--marge) 0;
-}
 @media (max-width: 900px) {
   .apres-tete {
     display: block;
@@ -119,25 +291,65 @@
   .apres-tete p {
     margin-top: 14px;
   }
+  .mecanique {
+    --scene: clamp(270px, 76vw, 560px);
+    display: block;
+  }
+  .mecanique-scene {
+    margin: 0;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 13vw), 0 100%);
+  }
+  .mecanique-texte {
+    padding: 0 var(--marge);
+  }
+  .mecanique h3,
+  .planche h3 {
+    font-size: clamp(2.6rem, 12vw, 5rem);
+    white-space: normal;
+  }
+  .mecanique h3 {
+    margin: -0.75em 0 0;
+  }
+  .specialites {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .specialites-choix {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 8px;
+  }
+  .specialites-choix button {
+    min-height: 58px;
+    padding: 0 20px 0 14px;
+    font-size: clamp(1.45rem, 6.4vw, 2.1rem);
+  }
+  .specialites-choix button::before {
+    inset: 0;
+    background: #1b2536;
+    transform: none;
+    opacity: 1;
+  }
+  .mecanique-action {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .atelier {
+    flex-direction: column;
+    align-items: flex-start;
+  }
   .planche {
     display: block;
-    margin-bottom: 56px;
+    margin-top: 52px;
   }
-  .planche .planche-image {
-    height: clamp(260px, 74vw, 520px);
-  }
-  .planche-2 .planche-image {
+  .planche-image {
+    height: clamp(240px, 68vw, 480px);
     margin-left: var(--marge);
   }
-  .planche-3 .planche-image {
-    margin-right: var(--marge);
-  }
-  .planche .planche-texte {
+  .planche-texte {
     padding: 0 var(--marge);
   }
   .planche h3 {
-    font-size: clamp(2.7rem, 12.5vw, 5rem);
-    margin: -0.62em 0 0 !important;
+    margin: -0.62em 0 0;
     max-width: 10ch;
   }
 }
