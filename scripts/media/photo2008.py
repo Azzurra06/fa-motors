@@ -17,9 +17,10 @@ PHOTOS, RENDUS, SORTIE, seuls = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[
 ICI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ICI)
 from exr import load
-exec(re.search(r"^CADRES = \{.*?^\}", open(f"{ICI}/../render/scenes.py").read(), re.S | re.M).group(0))
+import appareil
+for bloc in ("CADRES", "APPAREILS"): exec(re.search(rf"^{bloc} = \{{.*?^\}}", open(f"{ICI}/../render/scenes.py").read(), re.S | re.M).group(0))
 LAMPES = {
-    "hero_d": ["tube1", "tube2", "tube3", "tube4", "tube5", "contre", "flanc", "face", "feux"],
+    "hero_d": ["tube1", "tube2", "tube3", "tube4", "halo", "contre", "flanc", "feux"],
     "final": ["tube1", "tube2", "tube3", "contre", "flanc", "feux"],
     "duo_trouvee": ["fond", "corps", "eclat"],
 }
@@ -32,6 +33,7 @@ BLEU = np.array([0.0032, 0.0115, 0.040], np.float32)  # laque bleu nuit, lineair
 # copie : (zone, decalage) motif repris a cote ; sombre : contenu de la vitre attenue.
 RETOUCHES = {
     "avant": {
+        "griffes": [[(160, 160), (228, 148), (236, 160), (224, 224), (160, 216)], [(0, 160), (38, 160), (38, 216), (0, 216)]],
         "plaque": [[(44.5, 175.5), (117, 180), (114, 205), (45.5, 198)]],
         "copie": [([(76, 141), (93, 141), (94, 158), (84, 167), (75, 158)], (19.5, 1.0))],
         "efface": [[(78, 129.5), (99.5, 130.5), (99.5, 135), (78, 134)], [(300, 100), (308, 100), (308, 106.5), (300, 106.5)], [(133, 77), (152, 77), (149, 86), (133, 86)],
@@ -106,7 +108,11 @@ def exr(f, taille=None):
 def traiter(cadre):
     d = f"{RENDUS}/{DOSSIER.get(cadre, 'p_' + cadre)}"; nom = CADRES[cadre][0]
     ident = exr(f"{d}/id.exr").clip(0, 1); h, w = ident.shape[:2]; r = w / CADRES[cadre][1]
-    im, a, *zones = detourer(nom)
+    q = APPAREILS[nom]; nom = q.get("photo", nom)
+    im, a, *zones = detourer(nom); griffes = poly(im.shape[:2], RETOUCHES[nom].get("griffes", []), im.shape[1] / 500, 6)
+    if "photo" in q:  # autre point de vue que la photo
+        s = im.shape[1] / 500; lu = appareil.deplacement(load(f"{RENDUS}/releve/position.exr"), APPAREILS[nom], q) * s - 0.5
+        im, a, griffes, *zones = (cv2.remap(x, lu[..., 0], lu[..., 1], cv2.INTER_CUBIC, borderMode=cv2.BORDER_CONSTANT) for x in (im, a, griffes, *zones))
     P = cadrer(im, cadre, w, h); a = cadrer(a, cadre, w, h).astype(np.float32) / 255; vitre, mat, peint, garde, comble, plaque = (cadrer(z, cadre, w, h).astype(np.float32) / 255 for z in zones)
     guide = P.astype(np.float32) / 255; L8 = P.max(2).astype(np.float32) / 255; sat = guide.max(2) - guide.min(2)
     P = lin(guide[..., ::-1])
@@ -136,12 +142,16 @@ def traiter(cadre):
     gris = diffus.mean(2, keepdims=True); froid = gris * np.array([0.90, 0.98, 1.12])  # le reste est refroidi, sans dominante de rue
     rouge = np.clip((sat - 0.25) / 0.2, 0, 1)[..., None] * (P[..., :1] > 1.6 * P[..., 1:2])
     diffus = diffus * rouge + froid * (1 - rouge)
-    diffus = diffus * (1 - ml[..., None]) + BLEU * {"duo": 0.65, "fin": 0.7}.get(cadre[:3], 1) * forme * ml[..., None]
+    diffus = diffus * (1 - ml[..., None]) + BLEU * {"duo": 0.65, "fin": 0.7, "her": 0.6}.get(cadre[:3], 1) * forme * ml[..., None]
     diffus = diffus * (1 - 0.96 * mv[..., None]) * (1 - 0.85 * mn[..., None])
     S = {}
     for l in LAMPES[cadre]:
         R, E, F = (exr(f"{d}/{l}-{s}.exr", (w, h)) for s in "res")
         if comble.any(): R, E = combler(R, comble, 14 * r), combler(E, np.maximum(comble, plaque), 40 * r)
+        if "photo" in q:  # le bandeau lateral se boucle dans le creux des portes : on l'eteint a cet endroit
+            _, _, _, e, ox, oy = CADRES[cadre]; z = np.zeros((h, w), np.uint8); pts = np.array([(308, 176), (420, 150), (428, 168), (420, 186), (322, 200), (306, 194)], np.float32) * e + (ox, oy)
+            cv2.fillPoly(z, [(pts * r).astype(np.int32)], 255); z = cv2.GaussianBlur(z, (0, 0), 9 * r).astype(np.float32)[..., None] / 255; R = combler(R, z[..., 0], 26 * r)
+        if "photo" in q: F = F * {"flanc": 0.3, "contre": 0.3, "halo": 1}.get(l, 0.6)
         E = cv2.GaussianBlur(E, (0, 0), 3 * r) / 0.8
         spec = cv2.GaussianBlur(R, (0, 0), 0.8 * r); doux = spec / (1 + 1.6 * spec.max(2, keepdims=True)) * np.array([0.92, 0.98, 1.08], np.float32)
         ombre = np.clip(forme, 0, 1.15)
@@ -154,6 +164,9 @@ def traiter(cadre):
             X = X + lum * source * (0.35 + 0.65 * np.clip(L8 / 0.55, 0, 1)[..., None] if nom != "arriere" else 1)
             X = X + 0.10 * cv2.GaussianBlur(lum * source, (0, 0), 22 * r)
         S[l] = X * a[..., None] + F * (1 - a[..., None])
+    if griffes.any():  # les griffes s'allument avant les phares
+        g = cadrer(griffes, cadre, w, h).astype(np.float32)[..., None] / 255; feux = S.pop("feux")
+        S["griffes"] = feux * g + cv2.GaussianBlur(feux * g, (0, 0), 60 * r) * 0.25; S["phares"] = feux * (1 - g)
     os.makedirs(f"{SORTIE}/{cadre}", exist_ok=True)
     for l, X in S.items(): OpenEXR.File({"compression": OpenEXR.ZIP_COMPRESSION, "type": OpenEXR.scanlineimage}, {"RGB": np.ascontiguousarray(np.maximum(X, 0), np.float16)}).write(f"{SORTIE}/{cadre}/{l}.exr")
     al = (np.clip(a, 0, 1) * 255).astype(np.uint8); cv2.imwrite(f"{SORTIE}/{cadre}/matte.png", np.dstack([al, al, al, al]))

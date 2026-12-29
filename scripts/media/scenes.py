@@ -18,17 +18,18 @@ GAMMA = 3.0
 LUM = np.array([0.2126, 0.7152, 0.0722], np.float32)
 TINT = {"feux": (0.80, 0.90, 1.10), "contre": (0.84, 0.94, 1.10)}
 RELIGHT = {
-    "hero_d": ["tube1", "tube2", "tube3", "tube4", "tube5", "contre", "flanc", "face", "feux"],
-    "hero_m": ["tube1", "tube2", "tube3", "tube4", "tube5", "contre", "flanc", "face", "feux"],
+    "hero_d": ["tube1", "tube2", "tube3", "tube4", "halo", "contre", "flanc", "griffes", "phares"],
+    "hero_m": ["tube1", "tube2", "tube3", "tube4", "halo", "contre", "flanc", "griffes", "phares"],
     "final": ["tube1", "tube2", "tube3", "contre", "flanc", "feux"],
 }
 # Melange « lumieres installees » : sert d'image fixe (LCP, sans JS, mouvement reduit).
 POSE = {"tube1": 0.35, "tube2": 0.3, "tube3": 0.34, "tube4": 0.3, "tube5": 0.2, "contre": 0.9, "flanc": 0.55, "face": 0.16, "feux": 0.75}
+POSE_HERO = {"tube1": 0.5, "tube2": 0.42, "tube3": 0.4, "tube4": 0.3, "halo": 0.62, "contre": 0.9, "flanc": 1.0, "griffes": 1.6, "phares": 2.0}
 STILLS = {"aa-disque": ("disque", 1.1), "multimedia": ("multimedia", 1.0),
           "detail-carrosserie": ("detail_carrosserie", 1.0), "detail-frein": ("detail_frein", 1.0), "detail-valise": ("detail_valise", 1.0),
           "detail-echappement": ("detail_echappement", 1.9)}
 # Diptyque : lampes par groupe (fond, corps, eclat), image au repos puis image allumee pour le survol.
-DUO = {"trouvee": {"repos": (1.0, 1.0, 0.42), "eclat": (1.45, 1.15, 1.15)}, "cherchee": {"repos": (1.1, 1.25, 0.85), "eclat": (1.5, 1.5, 1.6)}}
+DUO = {"trouvee": {"repos": (1.0, 1.0, 0.42), "eclat": (1.45, 1.15, 1.15)}, "cherchee": {"repos": (1.0, 0.72, 0.4), "eclat": (1.45, 0.95, 0.85)}}
 CARBONE = np.array([8, 9, 12], np.float32) / 255
 os.makedirs(OUT, exist_ok=True)
 
@@ -39,6 +40,7 @@ def fond(x):
 
 
 def relight(plan, lamps):
+    POSE = POSE_HERO if plan.startswith("hero") else globals()["POSE"]
     X = {n: load(f"{SRC}/{plan}/{n}.exr") for n in lamps}
     Y = {n: x @ LUM for n, x in X.items()}
     # Assez de marge pour que les reflets et les phares saturent vraiment, sans gaspiller la précision des ombres.
@@ -55,7 +57,7 @@ def relight(plan, lamps):
     im = Image.fromarray((np.clip(chroma / 4, 0, 1) ** 0.5 * 255).astype(np.uint8))
     im.resize((im.width // 2, im.height // 2), Image.BOX).filter(ImageFilter.GaussianBlur(0.6)).save(f"{OUT}/{plan}-c.webp", quality=78, method=6)
     poster = fond(tone(tot))
-    media[plan.replace("_", "-")] = variants(poster, plan.replace("_", "-"), OUT, (480, 900, 1920)) | {"dossier": "scenes"}
+    media[plan.replace("_", "-")] = variants(poster, plan.replace("_", "-"), OUT, (480, 900, 1400, 2200)) | {"dossier": "scenes"}
     meta = {"gamma": GAMMA, "lampes": [{"nom": n, "expo": round(expo[n], 4), "pose": POSE[n]} for n in lamps]}
     m = f"{SRC}/{plan}/matte.png"
     if os.path.exists(m):

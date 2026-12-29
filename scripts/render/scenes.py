@@ -62,29 +62,23 @@ def scene_final(k):
 
 
 def _covered(k):
+    """Nappe simulee (scripts/render/housse.py) : satin bleu nuit, tissage fin, revers mat."""
     import bpy
-    import math
-    from mathutils import Vector
-    before = set(bpy.data.objects)
-    bpy.ops.import_scene.gltf(filepath=k.A.covered)
-    objs = [o for o in bpy.data.objects if o not in before]
-    pts = [o.matrix_world @ Vector(c) for o in objs if o.type == "MESH" for c in o.bound_box]
-    print("COV", [(round(min(p[i] for p in pts), 2), round(max(p[i] for p in pts), 2)) for i in range(3)])
-    for m in bpy.data.materials:
-        if m.name.startswith("covered"):
-            nt, b = m.node_tree, k.bsdf(m)
-            src = b.inputs["Base Color"].links[0].from_socket if b.inputs["Base Color"].links else None
-            if src:
-                h = nt.nodes.new("ShaderNodeHueSaturation")
-                h.inputs["Saturation"].default_value = 0.0
-                h.inputs["Value"].default_value = 0.42
-                mix = nt.nodes.new("ShaderNodeMix"); mix.data_type = "RGBA"; mix.blend_type = "MULTIPLY"
-                mix.inputs["Factor"].default_value = 1
-                nt.links.new(src, h.inputs["Color"])
-                nt.links.new(h.outputs[0], mix.inputs[6])
-                mix.inputs[7].default_value = (0.62, 0.76, 1.0, 1)
-                nt.links.new(mix.outputs[2], b.inputs["Base Color"])
-    return objs
+    import numpy as np
+    d = np.load(k.A.covered); me = bpy.data.meshes.new("nappe"); me.from_pydata(d["V"].tolist(), [], d["F"].tolist())
+    for p in me.polygons: p.use_smooth = True
+    o = bpy.data.objects.new("nappe", me); k.S.collection.objects.link(o)
+    l = o.modifiers.new("l", "SMOOTH"); l.factor = 0.5; l.iterations = 3
+    f = o.modifiers.new("f", "SUBSURF"); f.levels = f.render_levels = 2
+    e = o.modifiers.new("e", "SOLIDIFY"); e.thickness = 0.004; e.offset = 1
+    m = bpy.data.materials.new("satin"); m.use_nodes = True; t, b = m.node_tree, k.bsdf(m)
+    k.setp(m, Base_Color=(0.006, 0.016, 0.062, 1), Roughness=0.47, Specular_IOR_Level=0.5, Sheen_Weight=0.18, Sheen_Roughness=0.35, Sheen_Tint=(0.35, 0.5, 0.9, 1), Anisotropic=0.5)
+    g = t.nodes.new("ShaderNodeNewGeometry"); a = t.nodes.new("ShaderNodeTexNoise"); a.inputs["Scale"].default_value = 420; a.inputs["Detail"].default_value = 2
+    c = t.nodes.new("ShaderNodeTexNoise"); c.inputs["Scale"].default_value = 9; c.inputs["Detail"].default_value = 4; x = t.nodes.new("ShaderNodeMath"); x.operation = "MULTIPLY_ADD"; x.inputs[1].default_value = 0.10
+    for n in (a, c): t.links.new(g.outputs["Position"], n.inputs["Vector"])
+    t.links.new(a.outputs["Fac"], x.inputs[0]); t.links.new(c.outputs["Fac"], x.inputs[2]); u = t.nodes.new("ShaderNodeBump"); u.inputs["Strength"].default_value = 0.22; u.inputs["Distance"].default_value = 0.006
+    t.links.new(x.outputs[0], u.inputs["Height"]); t.links.new(u.outputs[0], b.inputs["Normal"]); me.materials.append(m)
+    return [o]
 
 
 def _duo(k, nom, couverte, mobile=False, photo=None):
@@ -122,6 +116,8 @@ def _duo(k, nom, couverte, mobile=False, photo=None):
     ]
     for l in corps + eclat:
         k.only_on(l, objs + [sol] if l.name == "haut" else objs)
+    if photo and couverte:  # meme appareil que la voiture de gauche, en miroir
+        _appareil(k, photo); k.solo(fond, "fond"); k.solo(corps, "corps"); k.solo(eclat, "eclat"); return
     if photo:
         _appareil(k, photo); _passes(k, {"fond": fond, "corps": corps, "eclat": eclat}, objs, M, (("Headlight", 1.6),)); return
     if mobile:
@@ -132,10 +128,6 @@ def _duo(k, nom, couverte, mobile=False, photo=None):
     k.solo(fond, "fond"); k.solo(corps, "corps", feux); k.solo(eclat, "eclat")
 
 
-def scene_duo_trouvee(k): _duo(k, "trouvee", False)
-def scene_duo_cherchee(k): _duo(k, "cherchee", True)
-def scene_duo_trouvee_m(k): _duo(k, "trouvee", False, True)
-def scene_duo_cherchee_m(k): _duo(k, "cherchee", True, True)
 
 
 def _roue_ajouree(M, centre):
@@ -468,16 +460,22 @@ def scene_multimedia(k):
 # au vehicule photographie et fournit la lumiere du studio, lampe par lampe (scripts/media/photo2008.py).
 APPAREILS = {
     "avant": dict(h=285, c=(5.0551, -7.5856, 1.4320), t=(0.4765, -1.0602, 0.7576), f=1251.2, a=-0.01289),
+    # Ouverture : le meme vehicule, vu de plus pres et de plus bas (scripts/media/appareil.py).
+    "avant_bas": dict(h=285, c=(3.6286, -5.5349, 0.78), t=(0.30, -0.75, 0.72), f=849.6, a=-0.01289, photo="avant"),
     "arriere": dict(h=309, c=(3.9734, 7.0748, 1.5319), t=(-0.0842, 0.2401, 0.6254), f=1193.2, a=0.00533),
     "droite": dict(h=283, c=(-5.5278, -8.2730, 1.4350), t=(-0.4205, -0.9841, 0.7651), f=1354.6, a=0.00315),
+    "gauche": dict(h=283, c=(5.5278, -8.2730, 1.4350), t=(0.4205, -0.9841, 0.7651), f=1354.6, a=-0.00315),
 }
 # Cadre final : largeur, hauteur, echelle (px par unite photo), decalage x, y.
 CADRES = {
-    "hero_d": ("avant", 1920, 1080, 2.15, 834, 445),
-    "hero_m": ("avant", 900, 1600, 2.75, -4, 510),
+    "hero_d": ("avant_bas", 2200, 1100, 2.742, 863, 325),
+    "releve": ("avant", 1920, 1095, 3.84, 0, 0),
+    "hero_m": ("avant_bas", 900, 1600, 2.4, 49, 495),
     "final": ("arriere", 1920, 1080, 2.75, 562, 249),
-    "duo_trouvee": ("droite", 1600, 1300, 2.0, 52, 690),
+    "duo_trouvee": ("droite", 1600, 1300, 1.74, 117, 722),
+    "duo_cherchee": ("gauche", 1600, 1300, 1.66, 620, 753),
     "duo_trouvee_m": ("droite", 1000, 1500, 1.66, 92, 862),
+    "duo_cherchee_m": ("gauche", 1000, 1500, 1.58, 98, 883),
 }
 
 
@@ -507,15 +505,58 @@ def _passes(k, L, objs, M, glow=()):
     for n, lampes in L.items():
         g = glow if n in ("feux", "corps") else ()
         k.solo(lampes, n + "-r", g)
+        k.S.render.resolution_percentage = 50  # lumiere douce : la demi-definition suffit
         vl.material_override = blanc; k.solo(lampes, n + "-e", ()); vl.material_override = None
         for o in objs: o.visible_camera = False
-        k.S.render.resolution_percentage = 50; k.solo(lampes, n + "-s", g); k.S.render.resolution_percentage = 100
+        k.solo(lampes, n + "-s", g); k.S.render.resolution_percentage = 100
         for o in objs: o.visible_camera = True
 
 
+def _cyclo(k, cadre):
+    """Mur courbe du studio, a huit metres derriere la voiture, face a l'appareil."""
+    import bpy, math
+    from mathutils import Vector
+    q = APPAREILS[CADRES[cadre][0]]; v = Vector(q["t"]) - Vector(q["c"]); v.z = 0; v.normalize(); g = Vector((-v.y, v.x, 0)); o = Vector((0, 0, 0)) + v * 5.2
+    profil = [(0, .001)] + [(2.4 * math.sin(a), 2.4 - 2.4 * math.cos(a)) for a in (math.pi / 2 * i / 24 for i in range(1, 25))] + [(2.4, 14)]
+    V = [tuple(o + v * d + g * x + Vector((0, 0, z))) for x in (-24, 24) for d, z in profil]; n = len(profil)
+    me = bpy.data.meshes.new("cyclo"); me.from_pydata(V, [], [(i, i + 1, n + i + 1, n + i) for i in range(n - 1)]); ob = bpy.data.objects.new("cyclo", me); k.S.collection.objects.link(ob)
+    for p in me.polygons: p.use_smooth = True
+    m = bpy.data.materials.new("cyclo"); m.use_nodes = True; k.setp(m, Base_Color=(0.055, 0.075, 0.12, 1), Roughness=0.9, Specular_IOR_Level=0.1); me.materials.append(m)
+    return ob, v, g
+
+
+def _studio_ouverture(k, objs, cadre):
+    """Studio de l'ouverture : quatre tubes au plafond, contre-jours, bandeaux lateraux, mur eclaire par l'arriere."""
+    from mathutils import Vector
+    mur, v, g = _cyclo(k, cadre); L = {}
+    for i, y in enumerate((2.5, 0.6, -1.3, -3.4)):
+        L[f"tube{i + 1}"] = [k.area(f"tube{i + 1}", (0.2, y, 3.1), (5.2, 0.16), target=(0.2, y, 0), power=230, color=ICE)]
+    # La lumiere du mur part du sol, cachee par la voiture : claire a l'horizon, elle s'eteint en montant.
+    p = v * 3.4 + g * -0.4
+    L["halo"] = [k.area("halo", (p.x, p.y, 0.25), (5.5, 0.5), target=tuple(v * 7.6 + g * -0.4 + Vector((0, 0, 1.5))), power=260, color=(0.36, 0.55, 1.0))]
+    L["contre"] = [k.area("contre_g", (-3.6, 0.6, 1.5), (0.35, 6.5), target=(0, 0, 0.5), power=230, color=COLD),
+                   k.area("contre_h", (0, 4.6, 2.2), (6, 0.4), target=(0, 0, 0.6), power=260, color=COLD)]
+    L["flanc"] = [k.area("flanc", (5.4, 0.6, 1.15), (8.5, 0.34), target=(0, 0.2, 0.6), power=230, color=ICE),
+                  k.area("flanc_l", (5.4, 7.6, 1.02), (12.0, 0.30), target=(0, 3.0, 0.75), power=420, color=ICE),
+                  k.area("face", (1.6, -7.0, 2.8), (4.5, 1.0), target=(0, -1.6, 0.4), power=60, color=ICE)]
+    L["feux"] = [k.spot(f"phare{s}", (0.72 * s, -2.55, 0.62), (0.95 * s, -7.5, -0.35), 420, 62, 1.0, (0.75, 0.87, 1.0)) for s in (-1, 1)]
+    for n in ("contre", "flanc"):
+        for lampe in L[n]: k.only_on(lampe, objs)
+    return L
+
+
 def scene_photo_hero_d(k, cadre="hero_d"):
-    objs, M = k.load_car(); k.glow_init(M); k.floor(); L = rig(k, objs); _appareil(k, cadre)
+    objs, M = k.load_car(); k.glow_init(M); k.floor(0.13); L = _studio_ouverture(k, objs, cadre); _appareil(k, cadre)
     _passes(k, L, objs, M, (("Headlight", 1.6),))
+
+
+def scene_releve(k):
+    """Position 3D de chaque pixel de la photo d'ouverture : sert a deplacer l'appareil apres coup."""
+    import bpy
+    k.load_car(); _appareil(k, "releve"); m = bpy.data.materials.new("position"); m.use_nodes = True; nt = m.node_tree
+    g = nt.nodes.new("ShaderNodeNewGeometry"); e = nt.nodes.new("ShaderNodeEmission"); d = nt.nodes.new("ShaderNodeVectorMath"); d.operation = "ADD"; d.inputs[1].default_value = (4, 4, 4)
+    nt.links.new(g.outputs["Position"], d.inputs[0]); nt.links.new(d.outputs[0], e.inputs[0]); nt.links.new(e.outputs[0], next(n for n in nt.nodes if n.type == "OUTPUT_MATERIAL").inputs[0])
+    k.S.view_layers[0].material_override = m; k.S.cycles.use_denoising = False; k.S.cycles.filter_width = 0.01; k.solo([], "position")
 
 
 def scene_photo_hero_m(k): scene_photo_hero_d(k, "hero_m")
@@ -530,4 +571,6 @@ def scene_photo_final(k):
 
 
 def scene_photo_duo(k): _duo(k, "trouvee", False, photo="duo_trouvee")
+def scene_photo_housse(k): _duo(k, "cherchee", True, photo="duo_cherchee")
+def scene_photo_housse_m(k): _duo(k, "cherchee", True, True, photo="duo_cherchee_m")
 def scene_photo_duo_m(k): _duo(k, "trouvee", False, True, photo="duo_trouvee_m")
