@@ -1,5 +1,5 @@
 <?php /** @var FA\Site\Vue $v @var array $s @var array $prestations */ ?>
-<section class="duo" aria-label="Mes deux prestations principales">
+<section class="duo" data-ecran aria-label="Mes deux prestations principales">
 <?php foreach ($s as $d): $p = $prestations[$d['prestation']]; ?>
   <article class="duo-volet">
     <div class="duo-image">

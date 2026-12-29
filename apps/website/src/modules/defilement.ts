@@ -1,8 +1,9 @@
-/** Animations liées au défilement. Le défilement natif n'est jamais modifié. */
+/** Animations liées au défilement. Elles lisent la position, elles ne la modifient pas : les arrêts sont dans scenes.ts. */
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import { $, $$, borne, calme, observer } from './outils';
+import { declarer, enRoute, glisser } from './scenes';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -57,8 +58,11 @@ function recit(): void {
     if (i === etat - 1 && d > etat * u - 24) i = etat;
     poser(Math.max(-1, i));
   };
+  // Un arrêt par état : l'introduction, puis chaque contrôle. Le dernier mène directement à la scène suivante.
+  const position = (i: number): number => scrollY + defile.getBoundingClientRect().top + (i < 0 ? 0 : AMORCE + (i + 0.3) * pas());
+  declarer(s, () => [-1, ...etapes.keys()].map(position));
   const liberer = (): void => {
-    if (verrou === null) return;
+    if (verrou === null || enRoute()) return;
     verrou = null;
     clearTimeout(minuteur);
     lire();
@@ -67,8 +71,7 @@ function recit(): void {
     clearTimeout(minuteur);
     verrou = i;
     poser(i);
-    const y = scrollY + defile.getBoundingClientRect().top + AMORCE + (i + 0.3) * pas();
-    scrollTo({ top: y, behavior: calme.matches ? 'auto' : 'smooth' });
+    glisser(position(i));
     minuteur = window.setTimeout(liberer, 1200);
   };
   addEventListener('scrollend', liberer);
@@ -96,16 +99,30 @@ function parcours(): void {
   if (!s) return;
   const tambour = $('[data-tambour]', s)!;
   const panneaux = $$('[role="tabpanel"]', s);
+  const cadre = $('.parcours-cadre', s)!;
+  const epinglee = (): boolean => getComputedStyle(cadre).position === 'sticky' && s.offsetHeight - cadre.offsetHeight > 40;
+  declarer(s, () => {
+    if (!epinglee()) return [];
+    const haut = s.getBoundingClientRect().top + scrollY;
+    const n = $$(
+      'li',
+      panneaux.find((p) => !p.hidden)!,
+    ).length;
+    return Array.from({ length: n }, (_, k) => haut + ((s.offsetHeight - cadre.offsetHeight) * k) / (n - 1));
+  });
   majParcours = () => {
     const li = $$(
       'li',
       panneaux.find((p) => !p.hidden)!,
     );
-    const seuil = innerHeight * 0.52;
-    const i = Math.max(
-      0,
-      li.findLastIndex((l) => l.getBoundingClientRect().top <= seuil),
-    );
+    const course = s.offsetHeight - cadre.offsetHeight;
+    // Scène épinglée : la course de la section est partagée entre les étapes. Sinon, l'étape suit la lecture.
+    const i = epinglee()
+      ? Math.round(borne(-s.getBoundingClientRect().top / course) * (li.length - 1))
+      : Math.max(
+          0,
+          li.findLastIndex((l) => l.getBoundingClientRect().top <= innerHeight * 0.4),
+        );
     li.forEach((l, k) => l.classList.toggle('est-active', k === i));
     tambour.style.setProperty('--n', String(i));
   };
@@ -116,7 +133,7 @@ function parcours(): void {
 function titres(): void {
   if (calme.matches) return;
   // Grands titres : les mots montent derrière un cache incliné.
-  $$('main h2, .planche h3').forEach((h) => {
+  $$('main h2, .vente h3').forEach((h) => {
     if (h.closest('.recit')) return;
     SplitText.create(h, {
       type: 'words',
@@ -158,16 +175,11 @@ export function initDefilement(): void {
   parcours();
   titres();
 
-  const reperes = $('[data-reperes]');
-  if (reperes) {
-    const aiguille = $('[data-aiguille]', reperes)!;
-    ScrollTrigger.create({ trigger: reperes, start: 'top 92%', end: 'bottom 45%', onUpdate: (t) => aiguille.style.setProperty('--p', String(t.progress)) });
-  }
   $$('[data-devoile], [data-carte]').forEach((el) =>
     ScrollTrigger.create({ trigger: el, start: 'top 82%', once: true, onEnter: () => el.classList.add('est-visible') }),
   );
   if (!calme.matches) {
-    $$('.planche-image').forEach((el) =>
+    $$('[data-derive]').forEach((el) =>
       ScrollTrigger.create({ trigger: el, start: 'top bottom', end: 'bottom top', onUpdate: (t) => el.style.setProperty('--p', String(t.progress)) }),
     );
   }

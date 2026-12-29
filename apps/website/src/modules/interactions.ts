@@ -1,4 +1,5 @@
 import { rafraichir } from './defilement';
+import { rejoindre } from './scenes';
 import { $, $$, calme, onglets } from './outils';
 
 export function initParcoursOnglets(): void {
@@ -7,6 +8,7 @@ export function initParcoursOnglets(): void {
   const listes = $$('[role="tabpanel"]', s);
   const nav = $('[data-parcours-nav]', s)!;
   const corps = $('.parcours-corps', s)!;
+  const cadre = $('.parcours-cadre', s)!;
   // Un seul trait bleu : il glisse d'un intitulé à l'autre.
   const placer = (): void => {
     const b = $('[aria-selected="true"] span', nav)!;
@@ -24,6 +26,7 @@ export function initParcoursOnglets(): void {
     rafraichir();
     // Déjà plus bas dans les étapes : on remonte en douceur à la première du nouveau parcours.
     // (l'en-tête compact, 68 px, réapparaît quand on remonte : la place lui est réservée)
+    if (getComputedStyle(cadre).position === 'sticky') return void (s.getBoundingClientRect().top < -4 && rejoindre(s));
     const haut = corps.getBoundingClientRect().top;
     const ecart = haut - nav.offsetHeight - 68;
     if (haut < nav.getBoundingClientRect().bottom - 4 && getComputedStyle(nav).position === 'sticky')
@@ -31,32 +34,28 @@ export function initParcoursOnglets(): void {
   });
 }
 
-/** Mécanique à domicile : accordéon à ouverture unique, la photographie suit la spécialité ouverte. */
+/** Mécanique à domicile : tout est replié au départ, une seule fiche ouverte à la fois, la photographie suit. */
 export function initMecanique(): void {
   const s = $('[data-mecanique]');
   if (!s) return;
+  // La première image est la vue générale : elle revient quand aucune fiche n'est ouverte.
   const images = $$('[data-mecanique-image]', s);
   const lignes = $$('[data-specialite]', s);
   const boutons = lignes.map((l) => $<HTMLButtonElement>('button', l)!);
-  let courant = 0;
+  let ouverte = -1;
   const ouvrir = (i: number): void => {
     lignes.forEach((l, k) => {
       l.classList.toggle('est-ouverte', k === i);
       boutons[k]!.setAttribute('aria-expanded', String(k === i));
-      // Une fiche reste toujours ouverte : son bouton ne la referme pas.
-      if (k === i) boutons[k]!.setAttribute('aria-disabled', 'true');
-      else boutons[k]!.removeAttribute('aria-disabled');
     });
-    if (i === courant) return;
     // La nouvelle photo se fond sur l'ancienne, qui reste dessous le temps du passage.
     images.forEach((im, k) => {
-      im.classList.toggle('est-dessous', k === courant);
-      im.classList.toggle('est-devant', k === i);
+      im.classList.toggle('est-dessous', k === ouverte + 1);
+      im.classList.toggle('est-devant', k === i + 1);
     });
-    courant = i;
+    ouverte = i;
   };
-  boutons.forEach((b, i) => b.addEventListener('click', () => ouvrir(i)));
-  ouvrir(0);
+  boutons.forEach((b, i) => b.addEventListener('click', () => ouvrir(i === ouverte ? -1 : i)));
 }
 
 export function initTarifs(): void {

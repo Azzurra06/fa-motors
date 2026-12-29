@@ -1,7 +1,7 @@
 <?php /** @var FA\Site\Vue $v @var array $s */
 $geo = $v->contenu->lire('geo'); $z = $v->contenu->lire('zones');
 if ($v->config->production() && $z['demo']) { $z['paliers'] = []; } ?>
-<section class="zone" data-zone aria-labelledby="zone-titre"
+<section class="zone" data-ecran data-zone aria-labelledby="zone-titre"
   data-config="<?= $v->e(json_encode(['km' => $geo['kmParUnite'], 'depart' => $z['depart'], 'paliers' => $z['paliers'], 'reperes' => $z['reperes']], JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR)) ?>">
   <div class="zone-texte">
     <h2 class="titre-geant" id="zone-titre"><?= $v->t($s['titre']) ?></h2>

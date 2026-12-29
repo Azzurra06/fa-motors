@@ -1,5 +1,5 @@
 <?php /** @var FA\Site\Vue $v @var array $s */ ?>
-<section class="exploration" data-exploration aria-labelledby="exploration-titre">
+<section class="exploration" data-ecran data-exploration aria-labelledby="exploration-titre">
   <div class="exploration-tete">
     <h2 id="exploration-titre"><?= $v->t($s['titre']) ?></h2>
     <p data-exploration-aide><?= $v->t($s['texte']) ?></p>

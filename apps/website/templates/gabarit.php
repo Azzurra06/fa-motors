@@ -22,7 +22,7 @@ $base = $ent['url'] ? rtrim($ent['url'], '/') : null;
 <meta property="og:title" content="<?= $v->t($titre) ?>">
 <?php if ($base): ?><link rel="canonical" href="<?= $v->e($base . $chemin) ?>">
 <meta property="og:url" content="<?= $v->e($base . $chemin) ?>">
-<meta property="og:image" content="<?= $v->e($base . '/media/scenes/hero-d-1920.webp') ?>">
+<meta property="og:image" content="<?= $v->e($base . '/media/scenes/hero-d-1400.webp') ?>">
 <?php endif ?>
 <link rel="icon" href="<?= $v->url('favicon.svg') ?>" type="image/svg+xml">
 <script>document.documentElement.classList.add('js')</script>

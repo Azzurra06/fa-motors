@@ -1,5 +1,5 @@
 <?php /** @var FA\Site\Vue $v @var array $s */ $articles = array_slice($v->contenu->lire('articles')['articles'], 0, 3); if (!$articles) { return; } ?>
-<section class="conseils" aria-labelledby="conseils-titre">
+<section class="conseils" data-ecran aria-labelledby="conseils-titre">
   <h2 id="conseils-titre"><?= $v->t($s['titre']) ?></h2>
 <?php foreach ($articles as $i => $a): ?>
   <article class="article<?= $i ? '' : ' article-une' ?>">

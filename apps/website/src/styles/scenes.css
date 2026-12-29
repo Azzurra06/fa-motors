@@ -1,0 +1,419 @@
+/* ---------- Scènes : chaque grande section de l'accueil remplit la fenêtre ----------
+   Écran large et assez haut : une section, une composition. --tete est la place de l'en-tête compact,
+   qui peut revenir à tout moment ; rien d'essentiel n'est posé dessous. Un contenu plus haut que la fenêtre
+   (question ouverte, zoom) agrandit sa scène, qui se parcourt alors librement : voir modules/scenes.ts. */
+@media (min-width: 901px) and (min-height: 600px) {
+  :root:has([data-hero]) {
+    --tete: 78px;
+    --pied: clamp(26px, 5svh, 64px);
+
+    .hero {
+      --haut: 100svh;
+    }
+    .duo {
+      --haut: 100svh;
+    }
+    .duo-texte {
+      top: clamp(84px, 12svh, 150px);
+    }
+    .exploration {
+      --haut: 100svh;
+    }
+
+    .exploration-tete {
+      top: clamp(72px, 10svh, 100px);
+    }
+
+    /* Étapes : la scène reste en place, le défilement fait avancer le numéro. */
+    .parcours {
+      --course: 26svh;
+      height: calc(100svh + 3 * var(--course));
+      padding: 0;
+    }
+    .parcours-cadre {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      min-height: 600px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: var(--tete) var(--marge) clamp(14px, 3svh, 40px);
+    }
+    .parcours-nav {
+      position: relative;
+      top: 0;
+    }
+    .tambour {
+      position: relative;
+      top: 0;
+      align-self: center;
+      margin-top: 0;
+    }
+
+    @media (max-height: 740px) {
+      .parcours-cadre {
+        padding-top: 72px;
+      }
+      .parcours {
+        --nav: 52px;
+      }
+      .parcours li {
+        padding-block: 13px;
+      }
+      .parcours li h3 {
+        margin-bottom: 5px;
+      }
+      .parcours li p {
+        max-width: none;
+        line-height: 1.42;
+      }
+    }
+
+    /* Après l'achat : l'introduction appartient à la scène mécanique, la vente lui répond en miroir. */
+    .apres {
+      padding: 0;
+    }
+    .apres-mecanique {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      padding: calc(var(--tete) + clamp(4px, 1.6svh, 22px)) 0 0;
+    }
+    .apres-tete {
+      margin-bottom: clamp(18px, 3.4svh, 40px);
+      align-items: center;
+    }
+    .apres-tete h2 {
+      font-size: clamp(2.5rem, min(4.7vw, 8.4svh), 5.4rem);
+    }
+    .apres-tete p {
+      font-size: clamp(1rem, 1.2vw, 1.2rem);
+    }
+    .mecanique {
+      --scene: 100%;
+      flex: 1;
+      align-items: stretch;
+    }
+    .mecanique-scene {
+      --coupe: 26svh;
+      min-height: 440px;
+    }
+    .mecanique-texte {
+      --sous-fiche: clamp(8px, 2svh, 24px);
+      align-self: center;
+      padding-block: 6px var(--pied);
+    }
+    .mecanique-intro {
+      margin: clamp(6px, 1.4svh, 18px) 0 clamp(8px, 2.2svh, 40px);
+    }
+    .specialite button {
+      min-height: clamp(44px, 7svh, 66px);
+    }
+    .mecanique-action {
+      margin-top: clamp(14px, 3.4svh, 46px);
+    }
+    @media (max-height: 810px) {
+      .apres-mecanique {
+        padding-top: 74px;
+      }
+      .apres-tete {
+        margin-bottom: 12px;
+      }
+      .mecanique h3 {
+        font-size: 2.3rem;
+      }
+      .mecanique-texte {
+        padding-block: 0 12px;
+      }
+      .mecanique-action {
+        gap: 0 24px;
+      }
+      .lien-discret {
+        padding: 8px 0;
+      }
+    }
+    .vente {
+      --scene: 100svh;
+      min-height: 100svh;
+      margin-top: 0;
+    }
+    .vente-image {
+      --coupe: 34svh;
+    }
+    .vente-texte {
+      padding-block: var(--tete) var(--pied);
+    }
+
+    /* Tarifs : le compteur à gauche, les deux familles de prestations côte à côte. */
+    .tarifs {
+      min-height: 100svh;
+      grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.5fr);
+      gap: clamp(36px, 5vw, 96px);
+      align-items: center;
+      padding: var(--tete) var(--marge) var(--pied);
+    }
+    .tarifs-tete {
+      position: static;
+      align-self: center;
+    }
+    .tarifs-tete h2 {
+      font-size: clamp(2.2rem, min(3.9vw, 8svh), 4.6rem);
+    }
+    .tarifs-tete > p {
+      margin-top: 12px;
+    }
+    .compteur {
+      margin-top: clamp(18px, 4.4svh, 56px);
+    }
+    .compteur-nom {
+      font-size: clamp(1.4rem, 1.9vw, 2.1rem);
+    }
+    .compteur-chiffres {
+      font-size: clamp(5rem, min(10vw, 21svh), 12rem);
+    }
+    .compteur-chiffres.est-texte {
+      font-size: clamp(3.4rem, min(6.4vw, 14svh), 7rem);
+    }
+    .tarifs-listes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 clamp(28px, 3.4vw, 64px);
+    }
+    .tarifs-groupe + .tarifs-groupe {
+      margin-top: 0;
+    }
+    .tarifs-groupe h3 {
+      margin-bottom: clamp(8px, 1.6svh, 18px);
+      font-size: clamp(1.5rem, 1.9vw, 2.1rem);
+    }
+    .tarifs-groupe li {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 2px 14px;
+      min-height: clamp(54px, 9.4svh, 86px);
+      align-items: center;
+      padding-block: 6px;
+    }
+    .ligne-nom {
+      font-size: clamp(0.98rem, 1.12vw, 1.12rem);
+      line-height: 1.25;
+      text-wrap: balance;
+    }
+    .ligne-prix {
+      text-align: right;
+      font-size: 1.5rem;
+    }
+    .ligne-prix small {
+      display: block;
+      font-size: 0.76rem;
+      line-height: 1.2;
+    }
+    .tarifs-pied {
+      grid-column: 1/-1;
+      margin-top: clamp(16px, 3.6svh, 40px);
+    }
+
+    /* Foued : portrait sur toute la hauteur, chronologie couchée. */
+    .foued {
+      min-height: 100svh;
+      align-items: stretch;
+      padding: 0 var(--marge) 0 0;
+    }
+    .foued-portrait {
+      position: relative;
+      height: auto;
+    }
+    .foued-portrait > div {
+      position: absolute;
+      inset: 0;
+    }
+    .foued-texte {
+      align-self: center;
+      padding-block: calc(var(--tete) + 4px) var(--pied);
+      padding-left: 5vw;
+    }
+    .foued-texte h2 {
+      margin: 0 0 clamp(16px, 3.6svh, 48px) -11vw;
+      font-size: clamp(3.2rem, min(7.4vw, 14svh), 9rem);
+    }
+    .foued-texte > p {
+      margin-bottom: clamp(8px, 1.7svh, 18px);
+      max-width: 64ch;
+      line-height: 1.5;
+    }
+    .foued-texte > .chapeau {
+      max-width: 52ch;
+      font-size: clamp(1.08rem, min(1.4vw, 2.6svh), 1.5rem);
+    }
+    .route {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin: clamp(18px, 4svh, 52px) 0 clamp(14px, 3svh, 40px);
+    }
+    .route li {
+      display: block;
+      padding: 26px 0 0;
+    }
+    .route li::before {
+      top: 0;
+      left: 2px;
+    }
+    .route li + li::after {
+      left: calc(-100% - 2px);
+      top: 7px;
+      width: calc(100% - 2px);
+      height: 1px;
+    }
+    .route b {
+      display: block;
+      font-size: clamp(1.12rem, 1.3vw, 1.4rem);
+      margin-bottom: 4px;
+    }
+    .route span {
+      font-size: 0.86rem;
+    }
+
+    .zone {
+      padding: var(--tete) var(--marge) var(--pied);
+    }
+    .zone h2 {
+      font-size: clamp(3rem, min(7vw, 14svh), 8.4rem);
+    }
+    .zone-texte > p {
+      margin: clamp(10px, 2.2svh, 20px) 0;
+    }
+    .recherche {
+      margin-top: clamp(14px, 3.2svh, 32px);
+    }
+    .recherche input {
+      height: clamp(54px, 8.6svh, 72px);
+    }
+    .zone-resultat {
+      min-height: clamp(104px, 17svh, 150px);
+      margin-top: clamp(14px, 2.8svh, 28px);
+    }
+    .carte {
+      height: calc(100svh - var(--tete) - var(--pied));
+    }
+
+    /* Conseils : un article en grand, deux en regard, sur la hauteur disponible. */
+    .conseils {
+      min-height: 100svh;
+      grid-template-rows: auto minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-columns: 1.35fr 1fr;
+      gap: clamp(14px, 2.8svh, 32px) clamp(32px, 4vw, 76px);
+      padding: calc(var(--tete) + clamp(4px, 1.6svh, 22px)) var(--marge) var(--pied);
+    }
+    .conseils > h2 {
+      font-size: clamp(2.4rem, min(4.4vw, 8svh), 5rem);
+    }
+    .article {
+      min-height: 0;
+    }
+    .article a {
+      height: 100%;
+    }
+    .article-une a {
+      display: flex;
+      flex-direction: column;
+    }
+    .article-une .article-image {
+      flex: 1;
+      min-height: 200px;
+      aspect-ratio: auto;
+      position: relative;
+    }
+    .article-une .article-image picture {
+      position: absolute;
+      inset: 0;
+    }
+    .article-une h3 {
+      max-width: none;
+      font-size: clamp(1.7rem, min(2.7vw, 5svh), 3.2rem);
+    }
+    .article-texte {
+      padding-top: clamp(10px, 1.8svh, 18px);
+    }
+    .article:not(.article-une) a {
+      display: grid;
+      grid-template-columns: 46% 1fr;
+      gap: clamp(16px, 1.8vw, 30px);
+      align-items: center;
+    }
+    .article:not(.article-une) .article-image {
+      position: relative;
+      height: 100%;
+      min-height: 170px;
+      aspect-ratio: auto;
+    }
+    .article:not(.article-une) .article-image picture {
+      position: absolute;
+      inset: 0;
+    }
+    .article:not(.article-une) h3 {
+      font-size: clamp(1.25rem, 1.7vw, 1.9rem);
+    }
+    .article:not(.article-une) .article-texte {
+      padding: 0;
+    }
+
+    .faq {
+      min-height: 100svh;
+      align-content: center;
+      padding: var(--tete) var(--marge) var(--pied);
+    }
+    .faq h2 {
+      position: static;
+      align-self: center;
+      font-size: clamp(2.6rem, min(5vw, 10svh), 6rem);
+    }
+    .faq summary {
+      min-height: clamp(52px, 9.6svh, 92px);
+      padding: 6px 0;
+      font-size: clamp(1.25rem, min(1.8vw, 3.4svh), 1.95rem);
+    }
+
+    .final {
+      --haut: 100svh;
+    }
+
+    .pied {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: calc(var(--tete) + clamp(4px, 2svh, 30px)) var(--marge) clamp(16px, 3svh, 36px);
+    }
+    .pied-signature {
+      margin: clamp(12px, 2.6svh, 26px) 0 12px;
+    }
+    .pied-nom {
+      margin: clamp(14px, 3svh, 60px) 0 clamp(8px, 1.6svh, 26px);
+      font-size: min(28vw, 44svh);
+    }
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1100px) {
+  :root:has([data-hero]) .final :is(.final-pose, canvas) {
+    --large: min(60vw, var(--haut) * 1.78);
+  }
+}
+/* Très grands écrans : la typographie suit la taille de la scène. */
+@media (min-width: 1921px) and (min-height: 1000px) {
+  :root:has([data-hero]) {
+    font-size: clamp(100%, 0.84vw, 150%);
+  }
+}
+
+/* Écrans tactiles : pas de geste intercepté. Le navigateur recadre doucement une scène quand on s'arrête tout près. */
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  :root:has([data-hero]) {
+    scroll-snap-type: y proximity;
+
+    [data-ecran] {
+      scroll-snap-align: start;
+    }
+  }
+}

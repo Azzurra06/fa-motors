@@ -3,7 +3,7 @@ use FA\Site\Content\Tarif;
 $groupes = $v->contenu->lire('tarifs')['groupes'];
 $prod = $v->config->production();
 $demo = false; ?>
-<section class="tarifs" data-tarifs aria-labelledby="tarifs-titre">
+<section class="tarifs" data-ecran data-tarifs aria-labelledby="tarifs-titre">
   <div class="tarifs-tete">
     <h2 id="tarifs-titre"><?= $v->t($s['titre']) ?></h2>
     <p><?= $v->t($s['texte']) ?></p>

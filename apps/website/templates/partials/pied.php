@@ -10,7 +10,7 @@ $contacts = [
     ['WhatsApp', 'whatsapp', $ent['whatsapp'] ? 'WhatsApp' : null, $ent['whatsapp'] ? 'https://wa.me/' . preg_replace('/\D/', '', $ent['whatsapp']) . '?text=' . rawurlencode($ent['messageWhatsapp']) : null],
 ];
 ?>
-<footer class="pied">
+<footer class="pied" data-ecran>
   <div class="pied-grille">
     <div class="pied-marque">
       <a class="marque" href="<?= $v->url('/') ?>" aria-label="<?= $v->e($ent['nom']) ?>, accueil"><?= $v->monogramme() ?><span><?= $v->e($ent['nomLong']) ?></span></a>

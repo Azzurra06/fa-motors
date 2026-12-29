@@ -1,5 +1,5 @@
 <?php /** @var FA\Site\Vue $v @var array $s */ ?>
-<section class="final" data-final aria-labelledby="final-titre">
+<section class="final" data-ecran data-final aria-labelledby="final-titre">
   <?= $v->image('final', '', '100vw', 'final-pose') ?>
   <canvas data-relight="final" aria-hidden="true"></canvas>
   <div class="final-texte">

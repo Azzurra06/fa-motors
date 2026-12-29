@@ -1,5 +1,5 @@
 <?php /** @var FA\Site\Vue $v @var array $s */ $n = count($s['etapes']); ?>
-<section class="recit est-intro" data-recit style="--etapes: <?= $n ?>" aria-labelledby="recit-titre">
+<section class="recit est-intro" data-ecran data-recit style="--etapes: <?= $n ?>" aria-labelledby="recit-titre">
   <div class="recit-defile"><div class="recit-cadre">
     <div class="recit-images" aria-hidden="true">
       <div class="recit-image recit-image-annonce" data-recit-image><?= $v->image('annonce', '', '(max-width: 900px) 100vw, 70vw') ?></div>

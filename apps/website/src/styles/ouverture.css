@@ -1,33 +1,40 @@
-/* ---------- Hero : une scène rééclairée en direct ----------
-   Toutes les positions sont exprimées dans le repère de l'image (--u = 1 px du rendu),
-   le titre reste donc calé sur la ligne de toit quelle que soit la fenêtre.
-   --haut : hauteur de la section. Sur les écrans confortables, les prestations dépassent déjà en bas.
-   --zone : largeur réservée aux textes et aux actions, à gauche du museau. */
+/* ---------- Ouverture : la 2008 en studio, rééclairée en direct ----------
+   Toutes les positions sont exprimées dans le repère de l'image (--u = 1 px du rendu) :
+   le titre passe derrière le toit de la même façon quelle que soit la fenêtre.
+   --scene : hauteur disponible au-dessus du bandeau de repères. */
 .hero {
-  --l: 1920;
-  --h: 1080;
-  --haut: max(540px, 100svh - clamp(0px, (100svh - 640px) * 0.45, 104px));
-  --u: min(100vw / 1900, var(--haut) / 1120);
-  --zone: clamp(430px, 37vw, 620px);
-  --gauche: max(100vw - var(--l) * var(--u), var(--marge) + var(--zone) - 850 * var(--u));
+  --l: 2200;
+  --h: 1100;
+  --bande: clamp(52px, 9svh, 84px);
+  --haut: max(560px, 100svh);
+  --scene: calc(var(--haut) - var(--bande));
+  --u: min(100vw / 1900, var(--scene) / 960);
+  --tete: clamp(74px, 10svh, 104px);
+  --libre: calc(var(--scene) - 598 * var(--u) - var(--tete)); /* place du titre, entre l'en-tête et le capot */
+  --corps: min(var(--libre) / 1.6, 166 * var(--u));
+  --assise: calc(598 * var(--u) + (var(--libre) - 1.6 * var(--corps)) * 0.55); /* ligne de base, comptée depuis le sol */
   position: relative;
   height: var(--haut);
   overflow: clip;
 }
 .hero-scene {
   position: absolute;
-  bottom: 0;
-  left: var(--gauche);
+  bottom: var(--bande);
+  right: 0;
   width: calc(var(--l) * var(--u));
   height: calc(var(--h) * var(--u));
 }
 .hero-pose,
-.hero-lumiere,
-.hero-titre-plan {
+.hero-lumiere {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  --fondus: linear-gradient(90deg, transparent, #000 22%), linear-gradient(transparent, #000 26%);
+  -webkit-mask: var(--fondus);
+  -webkit-mask-composite: source-in;
+  mask: var(--fondus);
+  mask-composite: intersect;
 }
 .hero-lumiere,
 .final canvas {
@@ -40,11 +47,18 @@
 .js .hero:not(.sans-webgl) .hero-pose img {
   filter: brightness(0.32);
 }
-/* Le plan du titre déborde à gauche de l'image : la silhouette masque la voiture, l'aplat laisse passer le reste. */
+/* Le plan du titre déborde de l'image : la silhouette masque la voiture, les aplats laissent passer le reste. */
 .hero-titre-plan {
-  left: calc(var(--gauche) * -1);
-  width: calc(100% + var(--gauche));
-  --plan: var(--masque-d) 100% 0 / calc(var(--l) * var(--u)) 100% no-repeat, linear-gradient(#000, #000) 0 0 / calc(var(--gauche) + 1px) 100% no-repeat;
+  --gauche: max(0px, 100vw - var(--l) * var(--u));
+  --plan:
+    var(--masque-d) 100% 100% / calc(var(--l) * var(--u)) calc(var(--h) * var(--u)) no-repeat,
+    linear-gradient(#000, #000) 0 0 / calc(var(--gauche) + 1px) 100% no-repeat,
+    linear-gradient(#000, #000) 0 0 / 100% calc(100% - var(--h) * var(--u) + 1px) no-repeat;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  height: max(var(--scene), var(--h) * var(--u));
   -webkit-mask: var(--plan);
   mask: var(--plan);
   pointer-events: none;
@@ -52,8 +66,8 @@
 .hero-titre {
   position: absolute;
   left: var(--marge);
-  bottom: calc(566 * var(--u));
-  font-size: calc(230 * var(--u));
+  bottom: calc(var(--assise) - var(--corps) * 0.13);
+  font-size: var(--corps);
   line-height: 0.88;
   letter-spacing: -0.022em;
 }
@@ -61,60 +75,149 @@
   display: block;
   white-space: nowrap;
 }
+/* Textes et actions : dans la continuité du titre, jusqu'à l'aile de la voiture. */
 .hero-bas {
   position: absolute;
   z-index: 2;
   left: var(--marge);
-  bottom: clamp(26px, 6svh, 64px);
-  width: var(--zone);
+  top: calc(var(--scene) - var(--assise) + clamp(18px, 3.6svh, 40px));
+  width: max(320px, 100vw - 1318 * var(--u) - var(--marge));
   display: flex;
   flex-direction: column;
-  gap: clamp(18px, 3.2svh, 32px);
+  gap: clamp(16px, 2.9svh, 30px);
 }
 .hero-texte {
-  max-width: 45ch;
-  font-size: clamp(1.02rem, min(1.25vw, 2.5svh), 1.32rem);
+  max-width: 38ch;
+  text-wrap: balance;
+  font-size: clamp(1rem, min(1.22vw, 2.3svh), 1.3rem);
   line-height: 1.5;
+  color: #dbe1ec;
 }
 .hero-actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 12px;
 }
 .hero-actions .bouton {
-  --h: clamp(50px, 7.6svh, 60px);
-  width: 100%;
+  --h: clamp(46px, 6.4svh, 54px);
+  width: 18rem;
   gap: 12px;
-  padding-left: 18px;
-  padding-right: calc(10px + var(--coupe));
-  font-size: clamp(1.14rem, 1.36vw, 1.4rem);
+  padding: 0 calc(12px + var(--coupe)) 0 20px;
+  font-size: 1.2rem;
   white-space: nowrap;
 }
-/* La mécanique occupe toute la largeur : troisième activité, visible d'emblée. */
-.hero-actions li:nth-child(3) {
-  grid-column: 1/-1;
-}
-.hero-actions .icone {
+.hero-actions .bouton .icone {
   margin-left: auto;
 }
-.hero-actions .picto {
-  width: 38px;
+/* Mécanique : un accès secondaire, sans plaque. Le trait bleu se déploie au survol. */
+.hero-actions li:last-child {
+  flex-basis: 100%;
 }
-.hero-pose,
-.hero-lumiere {
-  -webkit-mask: linear-gradient(90deg, transparent, #000 16%);
-  mask: linear-gradient(90deg, transparent, #000 16%);
+.hero-lien {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 46px;
+  font-size: 1.02rem;
+  font-weight: 500;
+  color: #dbe1ec;
+  transition: color 0.35s;
+}
+.hero-lien .icone {
+  width: 21px;
+  height: 21px;
+  stroke-width: 1.4;
+}
+.hero-lien .detail {
+  stroke: #6ea0ff;
+}
+.hero-lien .icone:last-child {
+  width: 17px;
+  transition: transform 0.5s var(--ease-volet);
+}
+.hero-lien::after {
+  content: '';
+  position: absolute;
+  left: 32px;
+  right: 28px;
+  bottom: 8px;
+  height: 1.5px;
+  background: var(--color-accent);
+  transform: scaleX(0.16);
+  transform-origin: left;
+  transition: transform 0.55s var(--ease-volet);
+}
+.hero-lien:is(:hover, :focus-visible) {
+  color: var(--color-polaire);
+}
+.hero-lien:is(:hover, :focus-visible)::after {
+  transform: none;
+}
+.hero-lien:is(:hover, :focus-visible) .icone:last-child {
+  transform: translateX(6px);
+}
+/* Repères de confiance : une ligne fine au pied de la scène. */
+.reperes {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--bande);
+  padding-inline: var(--marge);
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  justify-content: space-between;
+  align-items: center;
+  background: var(--color-carbone);
+  box-shadow: inset 0 1px rgb(247 249 252 / 0.12);
+}
+.reperes li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: clamp(0.8rem, 0.95vw, 0.95rem);
+  color: #aab3c3;
+}
+.reperes b {
+  font: 500 clamp(1.15rem, 1.45vw, 1.45rem) / 1 var(--font-titre);
+  color: var(--color-polaire);
+  white-space: nowrap;
+}
+@media (max-width: 1240px) {
+  .reperes {
+    grid-template-columns: repeat(4, 1fr);
+    column-gap: 20px;
+  }
+  .reperes li {
+    display: block;
+    line-height: 1.3;
+  }
+  .reperes b {
+    display: block;
+    margin-bottom: 3px;
+  }
+  .hero {
+    --bande: 84px;
+  }
+}
+@media (min-aspect-ratio: 1/1) and (max-aspect-ratio: 3/2) {
+  .hero {
+    --u: calc(100vw / 2060);
+    --corps: min(var(--libre) / 1.6, 215 * var(--u));
+  }
 }
 @media (max-aspect-ratio: 1/1) {
   .hero {
     --l: 900;
     --h: 1600;
-    --haut: max(620px, 100svh - clamp(0px, (100svh - 700px) * 0.5, 76px));
-    --u: max(100vw / 900, var(--haut) / 1600);
+    --bande: 124px;
+    --haut: max(740px, 100svh);
+    --u: max(100vw / 900, var(--scene) / 1600);
+    --toit: calc(var(--scene) / 2 - 222 * var(--u)); /* haut de la voiture dans la scène */
+    --corps: min(18.4vw, (var(--toit) - 62px) / 3.5);
   }
   .hero-scene {
-    left: calc((100vw - var(--l) * var(--u)) / 2);
-    bottom: calc((var(--haut) - var(--h) * var(--u)) / 2 - var(--haut) * 0.05);
+    right: calc((100vw - var(--l) * var(--u)) / 2);
+    bottom: calc(var(--bande) + (var(--scene) - var(--h) * var(--u)) * 0.5);
   }
   .hero-pose,
   .hero-lumiere {
@@ -124,52 +227,77 @@
   .hero::after {
     content: '';
     position: absolute;
-    inset: 61% 0 0;
-    background: linear-gradient(transparent, rgb(8 9 12 / 0.94) 34%);
+    inset: 54% 0 0;
+    background: linear-gradient(transparent, rgb(8 9 12 / 0.95) 40%);
     pointer-events: none;
   }
   .hero-titre-plan {
-    left: 0;
+    inset: 0;
     width: 100%;
+    height: 100%;
     --plan: var(--masque-m) 0 0/100% 100% no-repeat;
   }
   .hero-titre {
     left: calc((var(--l) * var(--u) - 100vw) / 2 + var(--marge));
-    bottom: calc(1010 * var(--u));
-    font-size: min(18.4vw, 0.088 * var(--haut));
-    line-height: 0.88;
+    bottom: calc(1022 * var(--u) - 12px - var(--corps) * 0.13);
   }
   .hero-titre .mot {
     display: block;
   }
   .hero-bas {
+    top: auto;
     right: var(--marge);
+    bottom: calc(var(--bande) + 10px);
     width: auto;
-    bottom: max(20px, env(safe-area-inset-bottom));
-    gap: 16px;
+    gap: 14px;
   }
   .hero-texte {
     font-size: 1rem;
     max-width: 46ch;
   }
   .hero-actions {
-    gap: 10px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 10px;
+  }
+  .hero-actions li:last-child {
+    grid-column: 1/-1;
+  }
+  .hero-actions .bouton {
+    --h: 52px;
+    width: 100%;
+    padding: 0 calc(2px + var(--coupe)) 0 13px;
+    font-size: clamp(1rem, 4.3vw, 1.25rem);
+  }
+  .reperes {
+    z-index: 2;
+    grid-template-columns: 1fr 1fr;
+    align-content: center;
+    gap: 10px 16px;
+  }
+  .reperes li {
+    font-size: 0.76rem;
+    line-height: 1.25;
+  }
+  .reperes b {
+    font-size: 1.12rem;
+  }
+}
+/* Téléphones peu hauts : la scène prend tout l'écran, les repères viennent juste après. */
+@media (max-aspect-ratio: 1/1) and (max-width: 700px) and (max-height: 799px) {
+  .hero {
+    --haut: calc(max(640px, 100svh) + var(--bande));
   }
 }
 @media (max-width: 700px) {
-  .hero-actions .bouton {
-    --h: 54px;
-    padding-left: 13px;
-    padding-right: calc(2px + var(--coupe));
-    font-size: clamp(1rem, 4.3vw, 1.3rem);
-    gap: 8px;
-  }
-  .hero-actions li:nth-child(-n + 2) .icone {
+  .hero-actions .bouton .icone {
     display: none;
   }
 }
-
 @media (max-aspect-ratio: 1/1) and (min-width: 700px) {
+  .hero {
+    --bande: 84px;
+  }
   .hero-titre {
     font-size: 12.2vw;
     bottom: calc(1046 * var(--u));
@@ -177,226 +305,20 @@
   .hero-titre .mot {
     display: inline;
   }
+  .hero-actions .bouton {
+    padding-left: 22px;
+  }
+  .reperes {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }
 @media (max-width: 359px) {
   .hero {
-    --haut: 740px;
-  }
-  .hero::after {
-    inset: 50% 0 0;
-    background: linear-gradient(transparent, var(--color-carbone) 24%);
+    --haut: calc(max(740px, 100svh) + var(--bande));
   }
   .hero-actions {
     grid-template-columns: 1fr;
-  }
-}
-
-/* ---------- Prestations : trois pistes de départ, dans la continuité du hero ---------- */
-.services {
-  position: relative;
-  overflow: clip;
-  background: var(--color-carbone);
-}
-.services-piste {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1.18fr;
-  border-block: 1px solid var(--filet);
-}
-.services-piste li {
-  position: relative;
-}
-.services-piste li + li::before {
-  content: '';
-  position: absolute;
-  z-index: 1;
-  inset: 0 auto 0 0;
-  width: 1px;
-  background: var(--filet);
-  transform: skewX(-19.8deg);
-}
-.service {
-  --biais: calc(148px * var(--pente) / 2);
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: center;
-  gap: 18px;
-  height: 148px;
-  padding: 0 34px 0 calc(var(--biais) + 14px);
-}
-.services-piste li:first-child .service {
-  padding-left: var(--marge);
-}
-.service::before {
-  content: '';
-  position: absolute;
-  inset: 0 calc(var(--biais) * -1);
-  z-index: -1;
-  background: var(--color-marine);
-  clip-path: polygon(calc(var(--biais) * 2) 100%, calc(var(--biais) * 2) 100%, 0 100%, 0 100%);
-  clip-path: polygon(calc(var(--biais) * 2) 0, calc(var(--biais) * 2) 0, 0 100%, 0 100%);
-  transition: clip-path 0.55s var(--ease-volet);
-}
-.services-piste li:first-child .service::before {
-  left: calc(var(--biais) * -3);
-}
-.services-piste li:last-child .service::before {
-  right: calc(var(--biais) * -3);
-}
-.service:is(:hover, :focus-visible)::before {
-  clip-path: polygon(calc(var(--biais) * 2) 0, 100% 0, calc(100% - var(--biais) * 2) 100%, 0 100%);
-}
-.service .picto {
-  width: clamp(58px, 5vw, 78px);
-  transition: transform 0.55s var(--ease-volet);
-}
-.service:hover .picto {
-  transform: translateX(6px);
-}
-.service-texte b {
-  max-width: 17ch;
-  display: block;
-  font: 600 clamp(1.35rem, 1.85vw, 2.05rem) / 1.02 var(--font-titre);
-  text-wrap: balance;
-}
-.service-texte span {
-  display: block;
-  margin-top: 7px;
-  color: #b4bccb;
-  font-size: 0.92rem;
-  line-height: 1.35;
-}
-.service > .icone {
-  position: absolute;
-  right: 22px;
-  top: 20px;
-  color: var(--color-accent);
-  opacity: 0;
-  transform: translateX(-12px);
-  transition:
-    opacity 0.3s,
-    transform 0.5s var(--ease-volet);
-}
-.service:is(:hover, :focus-visible) > .icone {
-  opacity: 1;
-  transform: none;
-}
-.service:focus-visible {
-  outline-offset: -6px;
-}
-.services-plus {
-  padding: 14px var(--marge);
-  text-align: right;
-  font-size: 0.95rem;
-  color: var(--color-alu);
-}
-.services-plus a {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 32px;
-  margin-left: 8px;
-  color: var(--color-polaire);
-  font-weight: 600;
-  text-decoration: underline;
-  text-decoration-color: var(--color-accent);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 6px;
-}
-.services-plus .icone {
-  transition: transform 0.4s var(--ease-volet);
-}
-.services-plus a:hover .icone {
-  transform: translateX(5px);
-}
-@media (max-width: 900px) {
-  .services-piste {
-    grid-template-columns: 1fr;
-  }
-  .services-piste li + li {
-    border-top: 1px solid var(--filet);
-  }
-  .services-piste li + li::before {
-    display: none;
-  }
-  .service,
-  .services-piste li:first-child .service {
-    grid-template-columns: auto 1fr;
-    height: auto;
-    min-height: 92px;
-    padding-block: 14px;
-    padding-inline: var(--marge) calc(var(--marge) + 34px);
-  }
-  .service .picto {
-    width: 58px;
-  }
-  .service-texte b {
-    max-width: none;
-    font-size: clamp(1.35rem, 5.6vw, 1.9rem);
-  }
-  .service-texte span {
-    margin-top: 4px;
-    font-size: 0.88rem;
-  }
-  .service > .icone {
-    top: calc(50% - 10px);
-    right: var(--marge);
-    opacity: 1;
-    transform: none;
-  }
-  .services-plus {
-    text-align: left;
-  }
-}
-
-/* ---------- Repères : une règle graduée, une aiguille ---------- */
-.reperes {
-  position: relative;
-  padding: clamp(56px, 7vw, 110px) var(--marge) clamp(72px, 9vw, 140px);
-}
-.reperes-regle {
-  position: relative;
-  height: 34px;
-  background:
-    repeating-linear-gradient(90deg, var(--color-alu) 0 1px, transparent 1px 25%) 0 0/100% 100%,
-    repeating-linear-gradient(90deg, color-mix(in srgb, var(--color-alu) 45%, transparent) 0 1px, transparent 1px 1.25%) 0 0/100% 12px no-repeat;
-}
-.reperes-regle i {
-  position: absolute;
-  top: -10px;
-  left: 0;
-  width: 2px;
-  height: 54px;
-  background: var(--color-accent);
-  transform: translateX(calc(var(--p, 0) * (100vw - 2 * var(--marge)))) skewX(-19.8deg);
-}
-.reperes ul {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-}
-.reperes li {
-  padding: 12px 24px 0 0;
-}
-.reperes b {
-  display: block;
-  font: 600 clamp(2rem, 3.5vw, 3.7rem) / 1.05 var(--font-titre);
-}
-.reperes li span {
-  display: block;
-  max-width: 24ch;
-  color: var(--color-alu);
-  line-height: 1.45;
-}
-@media (max-width: 900px) {
-  .reperes ul {
-    grid-template-columns: 1fr 1fr;
-    gap: 26px 0;
-  }
-  .reperes-regle {
-    background:
-      repeating-linear-gradient(90deg, var(--color-alu) 0 1px, transparent 1px 50%) 0 0/100% 100%,
-      repeating-linear-gradient(90deg, color-mix(in srgb, var(--color-alu) 45%, transparent) 0 1px, transparent 1px 2.5%) 0 0/100% 12px no-repeat;
+    gap: 8px;
   }
 }
 

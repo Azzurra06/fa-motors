@@ -1,5 +1,6 @@
 <?php /** @var FA\Site\Vue $v @var array $s */ ?>
-<section class="parcours" data-parcours aria-labelledby="parcours-titre">
+<section class="parcours" data-ecran data-parcours aria-labelledby="parcours-titre">
+  <div class="parcours-cadre">
   <div class="parcours-tete">
     <h2 id="parcours-titre"><?= $v->t($s['titre']) ?></h2>
   </div>
@@ -19,5 +20,6 @@
       </ol></div>
 <?php endforeach ?>
     </div>
+  </div>
   </div>
 </section>
