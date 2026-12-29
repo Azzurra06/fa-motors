@@ -17,6 +17,8 @@ Plaques, lion, nom du modèle, enseigne du vendeur et vignettes sont retirés.
 
 `scripts/render/vehicule.py` construit la voiture entière : caisse lissée, vitrages, optiques, calandre, roues, habitacle simplifié. Les proportions et les contours ont été relevés sur des photographies dont la position de prise de vue a été retrouvée par calcul. Aucun logo, aucune inscription.
 
+L'ouverture change légèrement l'angle de la photo d'origine : l'image est reprojetée sur le modèle 3D.
+
 Limites connues : habitacle simplifié, dessous de caisse absent, motif de calandre approché. Le modèle est fait pour les cadrages du site, pas pour un très gros plan.
 
 ## Droits du constructeur
@@ -37,7 +39,8 @@ Puis, avec `FA_CAR_GLB=voiture.glb` :
 
 1. Rendre les scènes `photo_hero_d`, `photo_hero_m`, `photo_duo`, `photo_duo_m`, `photo_final` avec `scripts/render/studio.py`, chacune dans un dossier `p_<nom>`.
 2. Télécharger les trois photos en 1920 px (`avant.jpg` = 9300, `droite.jpg` = 9298, `arriere.jpg` = 9288) et les détourer (`*-a.png`, modèle ISNet, licence Apache 2.0).
-3. Composer avec `scripts/media/photo2008.py`, puis encoder avec `scripts/media/scenes.py`.
-4. Refaire l'image de repli de l'exploration avec `scripts/media/explorateur.mjs`.
+3. Calculer la housse avec `scripts/render/housse.py housse.npz .029 64`, puis rendre `photo_housse` et `photo_housse_m` avec `--covered housse.npz`.
+4. Composer avec `scripts/media/photo2008.py`, puis encoder avec `scripts/media/scenes.py`.
+5. Refaire l'image de repli de l'exploration avec `scripts/media/explorateur.mjs`.
 
 Les points de contrôle et les caméras de l'exploration sont dans `apps/website/src/scenes/voiture.ts`.

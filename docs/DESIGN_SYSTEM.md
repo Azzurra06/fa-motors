@@ -25,10 +25,22 @@ Barlow Condensed 600 pour les titres, Manrope pour le texte, IBM Plex Mono pour 
 
 ## Mouvement
 
-- Défilement natif, jamais détourné.
+- Accueil sur ordinateur : défilement par scènes, 600 à 900 ms, sans rebond. Ailleurs, défilement natif.
 - `--ease-volet` pour les ouvertures, `--ease-sortie` pour les apparitions.
 - `prefers-reduced-motion` : textes et images affichés d'emblée, lumière fixe.
 - Sans JavaScript, tout le contenu reste lisible.
+
+## Scènes de l'accueil
+
+Une section devient une scène avec l'attribut `data-ecran`. Trois genres, traités par `modules/scenes.ts` :
+
+| Genre | Quand | Comportement |
+| --- | --- | --- |
+| Fixe | Elle tient dans la fenêtre | Un arrêt |
+| Interne | Elle appelle `declarer()` avec ses positions (récit, étapes) | Un arrêt par étape, puis la scène suivante |
+| Libre | Son contenu dépasse la fenêtre | Lecture native du début à la fin, puis la scène suivante |
+
+Une nouvelle section doit tenir dans 1280 x 650, sous un en-tête de 68 px. Le test « composition » le vérifie. Les arrêts sont relus à chaque geste : aucun recalcul à déclencher.
 
 ## Boutons et pictogrammes
 

@@ -18,9 +18,9 @@
 
 **9. Vocabulaire.** « Expert en automobile » est un titre réglementé : il n'est jamais employé. Une inspection donne des observations, pas une garantie ni un contrôle technique.
 
-**10. Le récit ne détourne pas le défilement.** La scène reste fixe pendant environ deux écrans. La position choisit l'état affiché, un premier cran de molette ouvre le premier contrôle, et la jauge avance à chaque geste. Aucun aimantage : la molette et le pavé tactile gardent leur inertie.
+**10. Un défilement par scènes, un seul système.** Remplace le choix initial d'un défilement sans aimantage. `modules/scenes.ts` décide seul où la page s'arrête, sur ordinateur (souris, plus de 900 x 600 px). Le document reste normal : ancres, barre de défilement, historique et référencement fonctionnent. CSS Scroll Snap a été écarté sur ordinateur, car il ne sait ni limiter un geste de pavé tactile à une scène, ni traverser des étapes internes. Aucune bibliothèque ajoutée. Détails dans [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md).
 
-**11. Les sections ne font plus 100 % de la hauteur par principe.** Elles sont bornées en `clamp()`, avec un plafond sur les grands écrans.
+**11. Une scène = une fenêtre, sur ordinateur seulement.** Les compositions sont adaptées dans `styles/scenes.css`. `min-height` et non `height` : un contenu qui grandit (réponse ouverte, zoom) agrandit sa scène, qui se lit alors au défilement natif. Sur tablette et téléphone, hauteurs naturelles.
 
 **12. Trois prestations principales, une complémentaire.** Le périmètre est décrit dans [PRESTATIONS.md](PRESTATIONS.md). Les interventions de mécanique suivent la même règle que les tarifs : non validé, donc non publié.
 
@@ -28,4 +28,8 @@
 
 **14. Une vraie voiture photographiée, une 3D faite maison.** Aucun modèle libre de Peugeot 2008 restylée n'était au niveau. L'ouverture, le diptyque et la conclusion partent de photographies libres, et l'exploration utilise un modèle construit pour le projet. Ce modèle sert aussi à calculer la lumière posée sur les photos, ce qui conserve l'éclairage animé. Droits et limites : [VEHICULE.md](VEHICULE.md).
 
-**15. Mécanique en accordéon.** Quatre lignes, une seule ouverte, une photographie qui suit. Les listes détaillées sont réservées à la page dédiée.
+**15. Mécanique en accordéon.** Quatre lignes, une seule ouverte au plus, une photographie qui suit. Tout est fermé à l'arrivée, avec une photographie générale. Les listes détaillées sont réservées à la page dédiée.
+
+**16. L'image de la vente est un montage.** Vraie Golf 8 photographiée (CC0), bâtiment, téléphone et main en images de synthèse. Elle illustre la prestation, elle ne montre pas un travail réalisé. Le logo du constructeur reste visible, la plaque est vide.
+
+**17. La housse est simulée.** Un vrai calcul de tissu sur le modèle 3D de la voiture (`scripts/render/housse.py`), rendu dans le même studio que la voiture découverte.

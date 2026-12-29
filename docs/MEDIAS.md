@@ -21,7 +21,9 @@ Partout : plaques masquées, accord écrit des personnes et propriétaires, fich
 | Voiture de l'ouverture (IMG 9300), du diptyque (IMG 9298) et de la conclusion (IMG 9288) | Alexander-93, Wikimedia Commons ([9300](https://commons.wikimedia.org/wiki/File:Peugeot_e-2008_Facelift_Autofr%C3%BChling_Ulm_IMG_9300.jpg), [9298](https://commons.wikimedia.org/wiki/File:Peugeot_e-2008_Facelift_Autofr%C3%BChling_Ulm_IMG_9298.jpg), [9288](https://commons.wikimedia.org/wiki/File:Peugeot_e-2008_Facelift_Autofr%C3%BChling_Ulm_IMG_9288.jpg)), modifiées | CC BY-SA 4.0 : **attribution obligatoire** sur `/credits`, images modifiées sous la même licence |
 | Voiture 3D, gros plans carrosserie, échappement et roue | Modélisée pour le projet (`scripts/render/vehicule.py`) | Propriété du projet, hors droits du constructeur (voir [VEHICULE.md](VEHICULE.md)) |
 | Planche de bord, écran et valise de diagnostic | Modélisés pour le projet (`scripts/render/scenes.py`) | Propriété du projet |
-| Voiture bâchée | Poly Haven | CC0 |
+| Voiture sous housse | Tissu simulé pour le projet (`scripts/render/housse.py`) | Propriété du projet |
+| Voiture de la vente | Harvey Bold, « 2024 Volkswagen Golf R-Line TSI, Grey, Front », [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:2024_Volkswagen_Golf_R-Line_TSI_-_1498cc_1.5_(150PS)_Petrol_-_Grey_-_03-2025,_Front.jpg), modifiée. Logo du constructeur visible | CC0 |
+| Bâtiment, téléphone et main de la vente | Images de synthèse (`scripts/render/parvis.py`) | Propriété du projet |
 | Photos d'ambiance | Unsplash, identifiants dans `content/photos.json` | Licence Unsplash |
 | Communes et contours | geo.api.gouv.fr | Licence Ouverte 2.0 |
 | Icônes | Lucide | ISC |
@@ -31,6 +33,8 @@ Plaques et enseignes lisibles floutées, étiquette du bidon d'huile retirée. L
 
 ## Régénérer
 
-Voiture photographiée : marche à suivre dans [VEHICULE.md](VEHICULE.md).
+Voiture photographiée et housse : marche à suivre dans [VEHICULE.md](VEHICULE.md).
+
+Image de la vente : `scripts/render/parvis.py` rend le décor, puis le téléphone (`TELEPHONE=ecran.png`). `scripts/media/compacte.py` détoure, étalonne et assemble.
 
 `scripts/render/` (Blender) produit les scènes. `ecran.py` et `ecrans_bord.py` dessinent les écrans, passés par `FA_ECRAN` et `FA_ECRANS`. Ensuite, `scripts/media/` prépare photos, scènes, modèle et données géographiques.

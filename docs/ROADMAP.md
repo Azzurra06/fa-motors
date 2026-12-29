@@ -17,7 +17,7 @@
 2. Socle PHP, Vite, contenus centralisés, garde du mode démo
 3. Production des images : rendus Blender par lampe, photos étalonnées, modèle 3D allégé
 4. En-tête, menu prestations, menu mobile
-5. Sections : ouverture, accès aux prestations, réassurance, récit de l'annonce, deux situations, exploration 3D, parcours, mécanique à domicile et vente, tarifs, Foued, zone, conseils, questions, conclusion
+5. Sections : ouverture et réassurance, récit de l'annonce, deux situations, exploration 3D, parcours, mécanique à domicile et vente, tarifs, Foued, zone, conseils, questions, conclusion
 6. Accessibilité, mouvement réduit, repli sans WebGL ni JavaScript
 7. Tests, mesures, paquet, documentation
 

@@ -1,5 +1,16 @@
 # Journal
 
+## 0.6.0 - Défilement par scènes
+
+- Accueil sur ordinateur : chaque section remplit la fenêtre, un geste mène exactement à la suivante, dans les deux sens. Récit et étapes gardent leur progression interne. Tablette, téléphone et mouvement réduit : défilement natif.
+- Ouverture recomposée : voiture plus grande, titre et actions rapprochés, mécanique en lien discret, réassurance intégrée. L'accès aux trois prestations est retiré.
+- Diptyque : housse simulée sur le modèle de la voiture, deux véhicules face à face dans le même studio.
+- Étapes : typographie affinée, quatre étapes visibles d'un coup.
+- Mécanique à domicile : tout est fermé à l'arrivée, second clic pour refermer, photographie générale, hauteur stable.
+- Vente : nouvelle composition en miroir de la mécanique et nouvelle image.
+- Tarifs, Foued, zone, conseils, questions, conclusion et pied de page recomposés pour tenir dans la fenêtre.
+- Corrigé : sur téléphone, la navigation des étapes recouvrait le titre de la première.
+
 ## 0.5.0 - Véhicule principal
 
 - Ouverture, diptyque et conclusion : photographies réelles d'une Peugeot 2008 restylée, repeintes en bleu profond, sans plaque ni logo. Éclairage animé conservé.

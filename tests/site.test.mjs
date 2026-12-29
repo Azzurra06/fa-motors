@@ -16,9 +16,12 @@ const FORMATS = [
   [1280, 650],
   [1366, 768],
   [1440, 700],
+  [1440, 790],
   [1440, 900],
   [1536, 864],
   [1920, 1080],
+  [2560, 1440],
+  [1024, 768],
   [768, 1024],
   [390, 844],
   [375, 812],
@@ -200,54 +203,112 @@ describe('Navigateur', { concurrency: 4 }, () => {
     assert.ok(await p.evaluate(() => !document.querySelector('main').inert));
     await p.context().close();
   });
-  test('récit : la molette ouvre les contrôles un par un, dans les deux sens, sans geste mort', async () => {
-    const p = await page({ viewport: { width: 1440, height: 700 } });
-    await p.evaluate(() => scrollTo({ top: document.querySelector('.recit-defile').getBoundingClientRect().top + scrollY, behavior: 'instant' }));
-    await p.waitForTimeout(200);
-    assert.ok(await p.isVisible('.recit h2'));
-    assert.equal(await p.locator('.recit .est-active').count(), 0, 'aucun contrôle ouvert à l’arrivée');
-    const etat = () =>
-      p.evaluate(() => ({
-        i: [...document.querySelectorAll('[data-recit-etape]')].findIndex((e) => e.classList.contains('est-active')),
-        jauge: [...document.querySelectorAll('[data-recit-segment]')].map((b) => b.style.getPropertyValue('--plein')).join(),
-        fixe: Math.abs(document.querySelector('.recit-cadre').getBoundingClientRect().top) < 1,
-      }));
-    // Un cran de molette, puis attente de l'arrêt réel du défilement.
-    const cran = async (y) => {
-      const avant = await p.evaluate(() => scrollY);
-      await p.mouse.wheel(0, y);
-      await p.waitForFunction((a) => scrollY !== a, avant);
-      await p.evaluate(async () => {
-        for (let a = -1; a !== scrollY;) {
-          a = scrollY;
-          await new Promise((f) => setTimeout(f, 60));
-        }
+  /** Un geste de pavé tactile : une rafale d'événements puis sa traîne d'inertie, à leur vraie cadence. */
+  const geste = async (p, sens) => {
+    p.cdp ??= await p.context().newCDPSession(p);
+    const { width, height } = p.viewportSize();
+    const avant = await p.evaluate(() => scrollY);
+    for (const d of [4, 18, 42, 70, 64, 50, 38, 28, 20, 14, 10, 7, 5, 3, 2, 1]) {
+      p.cdp.send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: width / 2, y: height / 2, deltaX: 0, deltaY: d * sens }).catch(() => {});
+      await new Promise((f) => setTimeout(f, 16));
+    }
+    await arret(p, avant);
+  };
+  /** Départ, puis arrêt réel du défilement : indépendant de la vitesse de la machine. */
+  const arret = async (p, avant) => {
+    await p.waitForFunction((a) => scrollY !== a, avant, { timeout: 8000 }).catch(() => {});
+    await p.evaluate(async () => {
+      for (let a = -1, n = 0; n < 4;) {
+        n = a === scrollY ? n + 1 : 0;
+        a = scrollY;
+        await new Promise((f) => requestAnimationFrame(() => setTimeout(f, 60)));
+      }
+    });
+  };
+  /** Scène posée dans la fenêtre, et numéro d'étape de celles qui en ont. */
+  const scene = (p) =>
+    p.evaluate(() => {
+      const vues = [...document.querySelectorAll('[data-ecran]')].filter((e) => {
+        const r = e.getBoundingClientRect();
+        return r.top < innerHeight - 4 && r.bottom > 4;
       });
-    };
-    await p.mouse.move(700, 350);
-    await cran(120);
-    assert.equal((await etat()).i, 0, 'un cran ouvre Pneus récents');
-    const vus = [0];
-    let precedent = await etat();
-    for (let k = 0; k < 24; k++) {
-      await cran(100);
-      const e = await etat();
-      if (!e.fixe) break;
-      assert.notEqual(e.jauge, precedent.jauge, `cran ${k} sans retour visuel`);
-      if (e.i !== vus.at(-1)) vus.push(e.i);
-      precedent = e;
+      const nom = vues.map((e) => e.className.split(' ')[0]).join('+');
+      const q = { recit: '[data-recit-etape]', parcours: '[role="tabpanel"]:not([hidden]) li' }[nom];
+      return q ? `${nom} ${[...document.querySelectorAll(q)].findIndex((e) => e.classList.contains('est-active')) + 1}` : nom;
+    });
+  const DEBUT = ['hero', ...[0, 1, 2, 3, 4, 5].map((k) => `recit ${k}`), 'duo', 'exploration', ...[1, 2, 3, 4].map((k) => `parcours ${k}`)];
+  const SUITE = ['apres-mecanique', 'vente', 'tarifs', 'foued', 'zone', 'conseils', 'faq', 'final', 'pied'];
+  for (const [nom, liste, depart] of [
+    ['du hero aux étapes', DEBUT, null],
+    ['de la mécanique au pied de page', SUITE, '.apres-mecanique'],
+  ])
+    test(`scènes : un geste, un arrêt, dans les deux sens, ${nom}`, async () => {
+      const p = await page({ viewport: { width: 1440, height: 790 } });
+      if (depart) await p.evaluate((q) => scrollTo({ top: document.querySelector(q).getBoundingClientRect().top + scrollY, behavior: 'instant' }), depart);
+      await p.waitForTimeout(700);
+      for (const [sens, attendu] of [
+        [1, liste],
+        [-1, liste.toReversed()],
+      ]) {
+        const vues = [await scene(p)];
+        for (let k = 1; k < liste.length; k++) {
+          await geste(p, sens);
+          vues.push(await scene(p));
+        }
+        assert.deepEqual(vues, attendu);
+      }
+      assert.deepEqual(p.erreurs, []);
+      await p.context().close();
+    });
+  test('scènes : clavier, contenu plus haut que la fenêtre et champs de saisie', async () => {
+    const p = await page({ viewport: { width: 1440, height: 790 } });
+    const pose = () => p.waitForTimeout(1250);
+    for (const [touche, attendu] of [
+      ['PageDown', 'recit 0'],
+      ['Space', 'recit 1'],
+      ['ArrowUp', 'recit 0'],
+      ['Shift+Space', 'hero'],
+      ['End', 'pied'],
+      ['PageUp', 'final'],
+    ]) {
+      const avant = await p.evaluate(() => scrollY);
+      await p.keyboard.press(touche);
+      await arret(p, avant);
+      assert.equal(await scene(p), attendu, touche);
     }
-    assert.deepEqual(vus, [0, 1, 2, 3, 4]);
-    assert.equal((await etat()).fixe, false, 'la scène se libère');
-    const retour = [];
-    for (let k = 0; k < 30; k++) {
-      await cran(-100);
-      const e = await etat();
-      if (e.i !== retour.at(-1)) retour.push(e.i);
-      if (e.i < 0) break;
-    }
-    assert.deepEqual(retour, [4, 3, 2, 1, 0, -1]);
+    // Tabulation vers une autre section : elle devient la scène affichée.
+    const avant = await p.evaluate(() => scrollY);
+    await p.focus('.vente .bouton');
+    await arret(p, avant);
+    assert.equal(await scene(p), 'vente');
+    // Question ouverte : la scène grandit, sa fin reste accessible avant la scène suivante.
+    await p.setViewportSize({ width: 1280, height: 620 });
+    await pose();
+    await aller(p, '.faq');
+    await p.locator('.faq summary').first().click();
+    await pose();
+    assert.ok((await p.$eval('.faq', (e) => e.offsetHeight - innerHeight)) > 0, 'la réponse agrandit la scène');
+    await geste(p, 1);
+    assert.equal(await p.$eval('.faq', (e) => Math.abs(e.getBoundingClientRect().bottom - innerHeight) <= 2), true, 'arrêt sur la fin de la scène');
+    // Dans un champ, les touches restent au champ.
+    await aller(p, '.zone');
+    await p.focus('#commune');
+    await pose();
+    const y = await p.evaluate(() => scrollY);
+    await p.keyboard.press('Space');
+    await p.waitForTimeout(400);
+    assert.equal(await p.evaluate(() => scrollY), y);
     await p.context().close();
+  });
+  test('scènes : sur téléphone et en mouvement réduit, le défilement reste natif', async () => {
+    for (const o of [{ viewport: { width: 390, height: 844 } }, { viewport: { width: 1440, height: 790 }, reducedMotion: 'reduce' }]) {
+      const p = await page(o);
+      await p.mouse.move(200, 400);
+      await p.mouse.wheel(0, 137);
+      await p.waitForTimeout(900);
+      assert.equal(await p.evaluate(() => scrollY), 137);
+      await p.context().close();
+    }
   });
   test('récit : choix direct et clavier', async () => {
     const p = await page({ viewport: { width: 1440, height: 700 } });
@@ -279,12 +340,45 @@ describe('Navigateur', { concurrency: 4 }, () => {
         return {
           visibles: b.filter((e) => r(e).bottom <= innerHeight && r(e).right <= innerWidth && r(e).left >= 0).length,
           coupes: b.filter((e) => e.scrollWidth > e.clientWidth + 1).map((e) => e.textContent.trim()),
-          titre: t.left >= 0 && t.right <= innerWidth && t.top >= r(document.querySelector('.entete')).bottom - 12,
+          titre:
+            t.left >= 0 &&
+            t.right <= innerWidth &&
+            t.top + parseFloat(getComputedStyle(document.querySelector('.hero-titre')).fontSize) * 0.08 >=
+              r(document.querySelector('.entete .marque')).bottom + 8,
           ecart: x.top - t.bottom > 8,
-          services: document.querySelectorAll('.service').length,
+          lien: r(document.querySelector('.hero-lien')).bottom <= innerHeight,
+          reperes: !!document.querySelector('.hero .reperes'),
         };
       });
-      assert.deepEqual(hero, { visibles: 3, coupes: [], titre: true, ecart: true, services: 3 });
+      assert.deepEqual(hero, { visibles: 2, coupes: [], titre: true, ecart: true, lien: true, reperes: true });
+      // Écran large : chaque scène remplit exactement la fenêtre, et aucun texte n'est rogné.
+      if (width > 900 && height >= 600) {
+        const hors = await p.$$eval('[data-ecran]:not(.recit, .parcours)', (l) =>
+          l.filter((e) => Math.abs(e.offsetHeight - innerHeight) > 1).map((e) => `${e.className} ${e.offsetHeight}`),
+        );
+        assert.deepEqual(hors, []);
+        const rognes = await p.$$eval('[data-ecran]:not(.recit, .hero)', (l) =>
+          l.flatMap((s) => {
+            const b = (s.querySelector('.parcours-cadre') ?? s).getBoundingClientRect();
+            return [...s.querySelectorAll('h2, h3, p, .bouton, summary, li')]
+              .filter(
+                (e) =>
+                  e.checkVisibility({ visibilityProperty: true }) && e.offsetHeight > 1 && !e.closest('[aria-hidden="true"], .specialite-detail, .faq-reponse'),
+              )
+              .filter((e) => {
+                const r = e.getBoundingClientRect();
+                return r.top < b.top + 60 || r.bottom > b.bottom - 6;
+              })
+              .map((e) => `${s.className} : ${e.textContent.trim().slice(0, 40)}`);
+          }),
+        );
+        assert.deepEqual(rognes, []);
+      }
+      // La navigation des étapes ne recouvre jamais la première.
+      const couvre = await p.evaluate(
+        () => document.querySelector('.parcours-nav').getBoundingClientRect().bottom - document.querySelector('.parcours li h3').getBoundingClientRect().top,
+      );
+      assert.ok(couvre <= 0, `navigation posée sur l'étape : ${couvre}`);
       // Récit : chaque état tient dans la fenêtre.
       for (const k of [0, 130, 1e4]) {
         const reste = await p.evaluate(async (y) => {
@@ -297,7 +391,7 @@ describe('Navigateur', { concurrency: 4 }, () => {
         assert.ok(reste[0] >= 0 && reste[1] >= 0, `annonce hors cadre (${k}) : ${reste}`);
       }
       // Les libellés des onglets et des points de contrôle ne débordent pas.
-      const debords = await p.$$eval('.parcours-nav button, .exploration-liste button, .specialite button, .service, .contacts .bouton', (l) =>
+      const debords = await p.$$eval('.parcours-nav button, .exploration-liste button, .specialite button, .contacts .bouton', (l) =>
         l
           .filter((e) => {
             // On mesure le texte lui-même : les plaques inclinées dépassent volontairement.
@@ -354,7 +448,7 @@ describe('Navigateur', { concurrency: 4 }, () => {
     await p.evaluate(() => scrollTo({ top: document.querySelector('.parcours').getBoundingClientRect().bottom + scrollY - innerHeight, behavior: 'instant' }));
     await p.waitForTimeout(300);
     const barre = await p.locator('.parcours-nav').boundingBox();
-    assert.ok(barre.y >= 0 && barre.y < 90, 'la navigation reste visible pendant la lecture');
+    assert.ok(barre.y >= 60 && barre.y + barre.height < p.viewportSize().height / 2, 'la navigation reste visible pendant la lecture');
     await p.click('#onglet-mecanique');
     await p.waitForFunction(() => document.querySelector('#parcours-mecanique li').classList.contains('est-active'));
     await p.waitForTimeout(900);
@@ -391,21 +485,24 @@ describe('Navigateur', { concurrency: 4 }, () => {
         ouverts: [...document.querySelectorAll('.specialite button')].filter((b) => b.getAttribute('aria-expanded') === 'true').map((b) => b.id),
         image: [...document.querySelectorAll('[data-mecanique-image]')].findIndex((e) => e.classList.contains('est-devant')),
       }));
-    assert.deepEqual(await etat(), { ouverts: ['specialite-revision'], image: 0 });
-    const h = await p.$eval('.mecanique', (e) => e.offsetHeight);
+    const hauteur = () => p.$eval('.mecanique', (e) => e.offsetHeight);
+    // À l'arrivée tout est fermé, avec la photo générale.
+    assert.deepEqual(await etat(), { ouverts: [], image: 0 });
+    const h = await hauteur();
     await p.click('#specialite-multimedia');
-    await p.waitForSelector('#detail-revision p', { state: 'hidden', timeout: 5000 });
-    assert.deepEqual(await etat(), { ouverts: ['specialite-multimedia'], image: 3 });
-    assert.ok(await p.isVisible('#detail-multimedia p'));
+    await p.waitForSelector('#detail-multimedia p', { state: 'visible' });
+    assert.deepEqual(await etat(), { ouverts: ['specialite-multimedia'], image: 4 });
     await p.focus('#specialite-freinage');
     await p.keyboard.press('Enter');
-    await p.waitForSelector('#detail-multimedia p', { state: 'hidden', timeout: 5000 });
-    await p.waitForTimeout(400);
-    assert.deepEqual(await etat(), { ouverts: ['specialite-freinage'], image: 1 });
-    assert.ok(Math.abs((await p.$eval('.mecanique', (e) => e.offsetHeight)) - h) <= 1, 'la section change de hauteur');
-    // Rouvrir la fiche ouverte ne la referme pas : la photo a toujours son texte.
-    await p.click('#specialite-freinage', { force: true });
-    assert.deepEqual((await etat()).ouverts, ['specialite-freinage']);
+    await p.waitForSelector('#detail-multimedia p', { state: 'hidden' });
+    await p.waitForTimeout(500);
+    assert.deepEqual(await etat(), { ouverts: ['specialite-freinage'], image: 2 });
+    assert.ok(Math.abs((await hauteur()) - h) <= 1, 'la section change de hauteur');
+    // Un second clic referme et ramène la photo générale.
+    await p.click('#specialite-freinage');
+    await p.waitForTimeout(800);
+    assert.deepEqual(await etat(), { ouverts: [], image: 0 });
+    assert.ok(Math.abs((await hauteur()) - h) <= 1);
     assert.deepEqual(p.erreurs, []);
     await p.context().close();
   });
@@ -416,7 +513,8 @@ describe('Navigateur', { concurrency: 4 }, () => {
     await p.waitForTimeout(1200);
     const avant = await places();
     await p.hover('.duo-volet:last-child .duo-texte p');
-    await p.waitForTimeout(1500);
+    await p.waitForFunction(() => getComputedStyle(document.querySelector('.duo-volet:last-child .duo-eclat')).opacity === '1');
+    await p.waitForTimeout(400);
     assert.deepEqual(await places(), avant);
     const o = await p.$$eval('.duo-volet', (l) =>
       l.map((v) => [getComputedStyle(v.querySelector('.duo-image'), '::after').opacity, getComputedStyle(v.querySelector('.duo-eclat')).opacity]),
@@ -431,8 +529,8 @@ describe('Navigateur', { concurrency: 4 }, () => {
     const html = await (await fetch(`${DEMO}/credits`)).text();
     assert.match(html, /Alexander-93/);
     assert.match(html, /creativecommons\.org\/licenses\/by-sa\/4\.0/);
-    assert.equal(html.match(/commons\.wikimedia\.org\/wiki\/File:/g).length, 3);
-    assert.doesNotMatch(html, /Car Concept/);
+    assert.equal(html.match(/commons\.wikimedia\.org\/wiki\/File:/g).length, 4);
+    assert.doesNotMatch(html, /Car Concept|Covered Car/);
     const glb = readFileSync('apps/website/public/media/3d/voiture.glb');
     assert.ok(glb.length < 1.8e6, `modèle 3D trop lourd : ${glb.length}`);
     const json = JSON.parse(glb.subarray(20, 20 + glb.readUInt32LE(12)).toString());
