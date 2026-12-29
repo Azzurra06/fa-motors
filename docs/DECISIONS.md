@@ -1,0 +1,19 @@
+# Décisions
+
+**1. PHP rend les pages publiques, pas Astro.** Astro est excellent pour un contenu connu à la compilation. Ici Foued doit changer un tarif ou un article sans recompiler, et l'hébergement n'a pas de serveur Node durable. Il aurait fallu charger ces contenus en JavaScript (moins bon en SEO) ou relancer une compilation à chaque modification. PHP les écrit directement dans la page.
+
+**2. Pas de React sur la vitrine.** La page d'accueil est surtout du contenu et des scènes graphiques. React est réservé aux écrans à états nombreux (configurateur, réservation, back-office).
+
+**3. Lumière calculée en direct sur des rendus photoréalistes.** Une voiture 3D temps réel dans l'ouverture aurait été lourde et moins belle. Chaque lampe est rendue séparément sous Blender, puis mélangée par un petit shader. Le poids est celui de quelques images.
+
+**4. La 3D temps réel est limitée à l'exploration.** Elle est chargée à l'approche de la section, avec image fixe de repli.
+
+**5. Repli automatique.** Si l'appareil n'atteint pas environ 22 images par seconde au démarrage, l'image fixe remplace la lumière animée.
+
+**6. Mode démo par exclusion.** Sans configuration, le site se comporte comme en production : aucun prix fictif.
+
+**7. Pas de carte Leaflet.** Une carte SVG des deux départements et 691 communes suffit. Elle évite tuiles, clé d'API et appels tiers.
+
+**8. Le site reste non indexé** (`noindex` et `robots.txt`) jusqu'à la validation des contenus réels.
+
+**9. Vocabulaire.** « Expert en automobile » est un titre réglementé : il n'est jamais employé. Une inspection donne des observations, pas une garantie ni un contrôle technique.

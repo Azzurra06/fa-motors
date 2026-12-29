@@ -1,0 +1,32 @@
+# Feuille de route
+
+| Lot | Contenu | État |
+| --- | --- | --- |
+| 0 | Analyse, architecture, arborescence | Fait, à valider |
+| 1 | Direction artistique et page d'accueil | Fait, **à valider** |
+| 2 | Pages prestations, tarifs, à propos, conseils, contact, pages légales, SEO local | |
+| 3 | Base de données, API, back-office, éditeur de contenus | |
+| 4 | Demande de devis, simulateur, envoi de fichiers, e-mails | |
+| 5 | Agenda, disponibilités, réservation | |
+| 6 | Paiement Stripe en mode test, puis réel sur validation | |
+| 7 | Recette, sécurité, performances, mise en ligne sur validation | |
+
+## Détail du lot 1
+
+1. Monogramme, logos, jetons, polices
+2. Socle PHP, Vite, contenus centralisés, garde du mode démo
+3. Production des images : rendus Blender par lampe, photos étalonnées, modèle 3D allégé
+4. En-tête, menu prestations, menu mobile
+5. Sections : ouverture, réassurance, récit de l'annonce, deux situations, exploration 3D, parcours, après l'achat, comparateur, tarifs, Foued, zone, conseils, questions, conclusion
+6. Accessibilité, mouvement réduit, repli sans WebGL ni JavaScript
+7. Tests, mesures, paquet, documentation
+
+## À valider avant le lot 2
+
+- [ ] Direction artistique, logo, rythme de la page
+- [ ] Ton des textes
+- [ ] Voiture de synthèse en ouverture, ou photo d'une vraie voiture plus tard
+- [ ] Informations de Foued : téléphone, WhatsApp, e-mail, intitulé exact du BTS, formulation du parcours chez Peugeot, langues parlées
+- [ ] Tarifs réels, point de départ, paliers et frais de déplacement
+- [ ] Nom définitif, domaine, statut juridique, SIRET, assurance professionnelle, médiateur de la consommation
+- [ ] Médias : voir [MEDIAS.md](MEDIAS.md)
