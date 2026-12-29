@@ -169,50 +169,6 @@
   ],
   "dossier": "scenes"
  },
- "carrosserie-avant": {
-  "largeur": 1600,
-  "hauteur": 1000,
-  "declinaisons": [
-   480,
-   900,
-   1400,
-   1600
-  ],
-  "dossier": "scenes"
- },
- "carrosserie-apres": {
-  "largeur": 1600,
-  "hauteur": 1000,
-  "declinaisons": [
-   480,
-   900,
-   1400,
-   1600
-  ],
-  "dossier": "scenes"
- },
- "jante-avant": {
-  "largeur": 1600,
-  "hauteur": 1000,
-  "declinaisons": [
-   480,
-   900,
-   1400,
-   1600
-  ],
-  "dossier": "scenes"
- },
- "jante-apres": {
-  "largeur": 1600,
-  "hauteur": 1000,
-  "declinaisons": [
-   480,
-   900,
-   1400,
-   1600
-  ],
-  "dossier": "scenes"
- },
  "aa-disque": {
   "largeur": 1040,
   "hauteur": 800,
@@ -232,27 +188,6 @@
    1920
   ],
   "dossier": "scenes"
- },
- "echappement": {
-  "largeur": 968,
-  "hauteur": 719,
-  "declinaisons": [
-   480,
-   900,
-   968
-  ],
-  "dossier": "photos"
- },
- "lavage": {
-  "largeur": 2000,
-  "hauteur": 1334,
-  "declinaisons": [
-   480,
-   900,
-   1400,
-   2000
-  ],
-  "dossier": "photos"
  },
  "detail-pneu": {
   "largeur": 814,
@@ -315,12 +250,13 @@
   "dossier": "scenes"
  },
  "detail-frein": {
-  "largeur": 1200,
-  "hauteur": 750,
+  "largeur": 1600,
+  "hauteur": 1000,
   "declinaisons": [
    480,
    900,
-   1200
+   1400,
+   1600
   ],
   "dossier": "scenes"
  },
@@ -331,6 +267,61 @@
    480,
    900,
    1200
+  ],
+  "dossier": "scenes"
+ },
+ "vidange": {
+  "largeur": 1980,
+  "hauteur": 1467,
+  "declinaisons": [
+   480,
+   900,
+   1400,
+   1980
+  ],
+  "dossier": "photos"
+ },
+ "optique-apres": {
+  "largeur": 1600,
+  "hauteur": 1000,
+  "declinaisons": [
+   480,
+   900,
+   1400,
+   1600
+  ],
+  "dossier": "scenes"
+ },
+ "optique-avant": {
+  "largeur": 1600,
+  "hauteur": 1000,
+  "declinaisons": [
+   480,
+   900,
+   1400,
+   1600
+  ],
+  "dossier": "scenes"
+ },
+ "multimedia-avant": {
+  "largeur": 1600,
+  "hauteur": 1000,
+  "declinaisons": [
+   480,
+   900,
+   1400,
+   1600
+  ],
+  "dossier": "scenes"
+ },
+ "multimedia-apres": {
+  "largeur": 1600,
+  "hauteur": 1000,
+  "declinaisons": [
+   480,
+   900,
+   1400,
+   1600
   ],
   "dossier": "scenes"
  }

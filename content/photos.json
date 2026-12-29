@@ -49,36 +49,30 @@
   },
   "vidange": {
     "source": "1487754180451-c456f719a1fc",
-    "etalonnage": {
-      "expo": 0.8,
-      "sat": 0.35
-    },
-    "actif": false
-  },
-  "lavage": {
-    "source": "1607860108855-64acf2078ed9",
-    "flouter": [
-      [
-        0,
-        0.77,
-        0.095,
-        0.91
-      ],
-      [
-        0.185,
-        0.76,
-        0.29,
-        0.91
-      ]
+    "cadre": [
+      0.1,
+      0,
+      1,
+      1
     ],
     "etalonnage": {
-      "sat": 0.22,
-      "expo": 0.95
-    }
-  },
-  "mousse": {
-    "source": "1520340356584-f9917d1eea6f",
-    "actif": false
+      "expo": 0.8,
+      "sat": 0.3
+    },
+    "flouter": [
+      [
+        0.69,
+        0.24,
+        0.94,
+        0.51
+      ],
+      [
+        0.7,
+        0.83,
+        0.79,
+        0.88
+      ]
+    ]
   },
   "optique": {
     "source": "1542282088-fe8426682b8f",
@@ -142,28 +136,6 @@
       "expo": 0.8
     },
     "actif": false
-  },
-  "echappement": {
-    "source": "1520340356584-f9917d1eea6f",
-    "cadre": [
-      0.42,
-      0.42,
-      0.86,
-      1
-    ],
-    "etalonnage": {
-      "expo": 0.5,
-      "sat": 0.45,
-      "contrast": 1.45
-    },
-    "flouter": [
-      [
-        0.67,
-        0.445,
-        0.8,
-        0.585
-      ]
-    ]
   },
   "detail-pneu": {
     "source": "1578844251758-2f71da64c96f",

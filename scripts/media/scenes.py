@@ -24,8 +24,9 @@ RELIGHT = {
 }
 # Melange « lumieres installees » : sert d'image fixe (LCP, sans JS, mouvement reduit).
 POSE = {"tube1": 0.35, "tube2": 0.3, "tube3": 0.34, "tube4": 0.3, "tube5": 0.2, "contre": 0.9, "flanc": 0.55, "face": 0.16, "feux": 0.75}
-STILLS = {"duo-trouvee": ("duo_trouvee", 1.0), "duo-cherchee": ("duo_cherchee", 1.35), "carrosserie-avant": ("aa_carrosserie", 1.0),
-          "carrosserie-apres": ("aa_carrosserie", 1.0), "jante-avant": ("aa_jante", 1.1), "jante-apres": ("aa_jante", 1.1),
+STILLS = {"aa-disque": ("disque", 1.1), "duo-trouvee": ("duo_trouvee", 1.0), "duo-cherchee": ("duo_cherchee", 1.35),
+          "optique-avant": ("optique", 1.0), "optique-apres": ("optique", 1.0),
+          "multimedia-avant": ("multimedia", 1.0), "multimedia-apres": ("multimedia", 1.0),
           "detail-carrosserie": ("detail_carrosserie", 1.0), "detail-frein": ("detail_frein", 1.0), "detail-valise": ("detail_valise", 1.0),
           "detail-echappement": ("detail_echappement", 1.9)}
 CARBONE = np.array([8, 9, 12], np.float32) / 255
@@ -76,9 +77,9 @@ for name, (d, e) in STILLS.items():
     f = f"{SRC}/{d}/{name}.exr"
     if (not only or name in only) and os.path.exists(f):
         im = fond(tone(load(f) * e))
-        media[name] = variants(im, name, OUT) | {"dossier": "scenes"}
-        if name == "jante-apres":
+        if name == "aa-disque":
             w, h = im.size
-            media["aa-disque"] = variants(im.crop((int(w * .2), 0, int(w * .85), int(h * .8))), "aa-disque", OUT) | {"dossier": "scenes"}
+            im = im.crop((int(w * .2), 0, int(w * .85), int(h * .8)))
+        media[name] = variants(im, name, OUT) | {"dossier": "scenes"}
         print(name)
 json.dump(media, open(path, "w"), indent=1); json.dump(plans, open(scenes_path, "w"), indent=1)
