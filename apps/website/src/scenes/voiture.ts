@@ -123,6 +123,8 @@ export async function creerVoiture(canvas: HTMLCanvasElement, reperes: HTMLEleme
   const boutons = $$('[data-repere]', reperes);
   boutons.forEach((b, i) => b.style.setProperty('--i', String(i)));
   const p = new Vector3();
+  // Dernière vue dessinée : tant qu'elle ne change pas, la carte graphique se repose.
+  let pose = '';
 
   const dimensionner = (): void => {
     const { clientWidth: l, clientHeight: h } = canvas.parentElement!;
@@ -134,6 +136,7 @@ export async function creerVoiture(canvas: HTMLCanvasElement, reperes: HTMLEleme
     // La voiture doit toujours tenir dans la largeur.
     recul = Math.max(1, 1.36 / camera.aspect);
     camera.updateProjectionMatrix();
+    pose = '';
   };
 
   const placer = (dt: number): void => {
@@ -190,8 +193,12 @@ export async function creerVoiture(canvas: HTMLCanvasElement, reperes: HTMLEleme
     avant = t;
     if (!choisi && !prise && !calme.matches && t - dernierGeste > 2600) but = { ...but, angle: but.angle + dt * 0.12 };
     placer(dt);
-    marquer();
-    rendu.render(scene, camera);
+    const nouvelle = `${choisi} ${Object.values(vue).map((n) => n.toFixed(4))}`;
+    if (nouvelle !== pose) {
+      pose = nouvelle;
+      marquer();
+      rendu.render(scene, camera);
+    }
     if (visible) image = requestAnimationFrame(boucle);
   };
 

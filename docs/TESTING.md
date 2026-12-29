@@ -23,19 +23,19 @@ La suite lance deux serveurs PHP (démo et production) et Chromium.
 
 | | Objectif | Bureau | Mobile, WebGL actif | Mobile, sans WebGL |
 | --- | --- | --- | --- | --- |
-| Performance | > 90 | 98 à 100 | **70** | 99 |
-| Accessibilité | > 95 | 100 | 100 | non remesurée |
+| Performance | > 90 | 100 | **65** | 99 |
+| Accessibilité | > 95 | 100 | 100 | 100 |
 | Bonnes pratiques | > 95 | 100 | 100 | 100 |
 | SEO | > 95 | **66** | **66** | **66** |
-| LCP | < 2,5 s | 0,4 à 0,6 s | 2,4 s | 1,9 s |
+| LCP | < 2,5 s | 0,4 s | 2,4 à 2,6 s | 2,1 s |
 | CLS | < 0,1 | 0 | 0 | 0 |
-| Blocage (TBT) | | 60 à 120 ms | **1 210 à 1 390 ms** | 60 ms |
+| Blocage (TBT) | | 20 ms | **2 620 à 3 010 ms** | 40 ms |
 
 Sur bureau, la machine de mesure a déclenché le repli sur image fixe : ce score ne mesure pas l'animation.
 
 ### Écarts
 
-- **Performance mobile, 70.** La machine de mesure calcule le WebGL sur le processeur, ralenti quatre fois par Lighthouse. Sans WebGL le score est de 99, ce qui désigne l'animation de lumière comme seule cause. Le résultat sur un vrai téléphone reste **à mesurer**.
+- **Performance mobile, 65.** La machine de mesure calcule le WebGL sur le processeur, ralenti quatre fois par Lighthouse. Sans WebGL le score est de 99, ce qui désigne l'animation de lumière comme seule cause. Le résultat sur un vrai téléphone reste **à mesurer**.
 - **SEO, 66.** Seul audit en échec : l'indexation est bloquée volontairement (`noindex`). À lever à la mise en ligne.
 - **INP** ne se mesure que sur des visites réelles.
 

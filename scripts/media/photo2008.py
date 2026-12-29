@@ -77,7 +77,7 @@ def poly(f, zones, e, flou=0):
     return cv2.GaussianBlur(m, (0, 0), flou) if flou else m
 
 
-def nettoyer(nom):
+def detourer(nom):
     """Photo sans marque, detourage et masque des vitres, a la definition d'origine."""
     im = cv2.imread(f"{PHOTOS}/{nom}.jpg"); a = cv2.imread(f"{PHOTOS}/{nom}-a.png", 0)
     e = im.shape[1] / 500; R = RETOUCHES[nom]; f = im.shape[:2]
@@ -106,7 +106,7 @@ def exr(f, taille=None):
 def traiter(cadre):
     d = f"{RENDUS}/{DOSSIER.get(cadre, 'p_' + cadre)}"; nom = CADRES[cadre][0]
     ident = exr(f"{d}/id.exr").clip(0, 1); h, w = ident.shape[:2]; r = w / CADRES[cadre][1]
-    im, a, *zones = nettoyer(nom)
+    im, a, *zones = detourer(nom)
     P = cadrer(im, cadre, w, h); a = cadrer(a, cadre, w, h).astype(np.float32) / 255; vitre, mat, peint, garde, comble, plaque = (cadrer(z, cadre, w, h).astype(np.float32) / 255 for z in zones)
     guide = P.astype(np.float32) / 255; L8 = P.max(2).astype(np.float32) / 255; sat = guide.max(2) - guide.min(2)
     P = lin(guide[..., ::-1])

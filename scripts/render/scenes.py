@@ -138,16 +138,80 @@ def scene_duo_trouvee_m(k): _duo(k, "trouvee", False, True)
 def scene_duo_cherchee_m(k): _duo(k, "cherchee", True, True)
 
 
+def _roue_ajouree(M, centre):
+    """Jante a dix rayons fins, flanc de pneu nervure, disque ventile et etrier : pour voir le frein a travers la roue."""
+    import math, vehicule as v
+    from mathutils import Vector
+    for n, m in M.items(): v.MAT[n] = m
+    v.MAT["fonte"] = M["Disque"].copy(); v.MAT["bol"] = M["Disque"].copy()
+    R, d, os = v.ROUE, math.radians, []
+    P = [(-.085, .222), (-.108, .270), (-.108, .305), (-.080, .3425), (0, R + .0008), (.045, R), (.072, .3445), (.084, .3400), (.094, .3330), (.0985, .3270), (.1000, .3262), (.1035, .3180), (.1065, .3000),
+         (.1072, .2985), (.1085, .2975), (.1088, .2955), (.1075, .2940), (.1085, .2720), (.1095, .2710), (.1095, .2690), (.1080, .2670), (.1060, .2500), (.1010, .2370), (.0960, .2300), (.0860, .2220)]
+    os.append(v.tour("pneu", P, "Tireside", 160))
+
+    def pave(a, r0, r1, x0, x1, larg, vrille, mat, ep=.0016):
+        """Petit pave radial : entre r0 et r1, face avant en x0 puis x1, tourne de `vrille`."""
+        L = []
+        for x in (0, -ep):
+            for r, xx, s in ((r0, x0, -1), (r0, x0, 1), (r1, x1, 1), (r1, x1, -1)):
+                t = a + (vrille if r == r1 else 0) + s * larg / r
+                L.append(Vector((xx + x, r * math.cos(t), r * math.sin(t))))
+        os.append(v.maille("pave", L, [(0, 1, 2, 3), (7, 6, 5, 4), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)], mat, False))
+    for i in range(72):   # epaules de la bande de roulement
+        pave(d(i * 5), .3275, .3425, .1015, .0800, .0105, d(1.1), "Tireside", .006)
+    for i in range(180):  # stries du flanc
+        pave(d(i * 2), .2745, .2925, .1092, .1084, .0011, d(1.5), "Tireside")
+    os.append(v.tour("jante", [(-.085, .223), (-.08, .208), (0, .204), (.055, .207), (.080, .212), (.088, .2165), (.090, .2205), (.088, .2245), (.080, .2255)], "Satin", 160))
+    os.append(v.tour("disque", [(-.004, .085), (-.004, .182), (-.001, .184), (.018, .184), (.021, .182), (.021, .108), (.021, .100)], "fonte", 160))
+    for r in (.112, .127, .143, .159, .175):  # traces d'usure concentriques
+        os.append(v.tour("trace", [(.0208, r), (.0215, r + .0012), (.0208, r + .0024)], "bol", 160))
+    os.append(v.tour("bol", [(.021, .106), (.030, .103), (.046, .098), (.050, .092), (.050, .001)], "Jante", 96))
+    face = lambda r: .062 + .022 * min(1, max(0, (r - .04) / .15))
+    for i in range(5):
+        for s in (-1, 1):
+            a = d(90 + 72 * i)
+            for mat, l0, l1, dx in (("Jante", .0135, .0105, -.004), ("Satin", .0105, .0078, 0)):
+                L = []
+                for x in (0, 1):
+                    for r, l, t in ((.045, l0, s * d(8)), (.125, l1, s * d(10)), (.2105, l1, s * d(14.5))):
+                        for u in (-1, 1): L.append(Vector(((.030 if x else face(r) + dx), r * math.cos(a + t + u * l / r), r * math.sin(a + t + u * l / r))))
+                F = [(0, 1, 3, 2), (2, 3, 5, 4), (7, 6, 8, 9), (9, 8, 10, 11), (0, 2, 8, 6), (2, 4, 10, 8), (3, 1, 7, 9), (5, 3, 9, 11), (1, 0, 6, 7), (4, 5, 11, 10)]
+                os.append(v.maille("rayon", L, F, mat, False))
+        t = d(126 + 72 * i)
+        os.append(v.tour("vis", [(.060, .0105), (.072, .0100), (.074, .0085), (.074, .001)], "Chrome", 6)); os[-1].location = (0, .034 * math.cos(t), .034 * math.sin(t))
+    os.append(v.tour("moyeu", [(.030, .058), (.062, .056), (.067, .052), (.067, .001)], "Satin", 96))
+    os.append(v.tour("cache", [(.067, .021), (.077, .020), (.079, .017), (.079, .001)], "NoirLaque", 64))
+    # Etrier : arc de matiere a cheval sur le disque.
+    L = [Vector((x, r * math.cos(d(t)), r * math.sin(d(t)))) for x in (-.03, .046) for r in (.128, .196) for t in range(-32, 33, 4)]
+    n = 17; F = []
+    for q in range(n - 1): F += [(q, q + 1, n + q + 1, n + q), (2 * n + q + 1, 2 * n + q, 3 * n + q, 3 * n + q + 1), (n + q, n + q + 1, 3 * n + q + 1, 3 * n + q), (q + 1, q, 2 * n + q, 2 * n + q + 1)]
+    F += [(0, n, 3 * n, 2 * n), (2 * n - 1, n - 1, 3 * n - 1, 4 * n - 1)]
+    os.append(v.maille("etrier", L, F, "Brake", False))
+    b = os[-1].modifiers.new("b", "BEVEL"); b.width, b.segments, b.limit_method = .008, 4, "ANGLE"
+    for o in os: o.location = Vector(o.location) + Vector(centre)
+    return os
+
+
 def scene_disque(k):
-    """Roue propre, disque visible a travers la jante (recit de l'annonce)."""
-    k.load_car(); k.floor()
+    """Frein visible a travers une jante ajouree (recit de l'annonce)."""
+    objs, M = k.load_car(); k.floor()
+    from mathutils import Vector
+    centre = (.752, -1.303, .3465)
+    for o in objs:  # la roue du modele laisse la place
+        if o.type != "MESH": continue
+        c = sum((o.matrix_world @ Vector(p) for p in o.bound_box), Vector()) / 8
+        if c.x > .5 and abs(c.y - centre[1]) < .25 and c.z < .5 and max(o.dimensions) < .8: o.hide_render = True
+    _roue_ajouree(M, centre)
+    k.setp(M["Satin"], Base_Color=(0.42, 0.44, 0.48, 1), Metallic=1.0, Roughness=0.24)
+    k.setp(M["Brake"], Base_Color=(0.008, 0.035, 0.20, 1), Roughness=0.35); k.setp(M["Laque"], Base_Color=(0.004, 0.013, 0.036, 1))
     c = (0.80, -1.30, 0.36)
     lights = [
-        k.area("a", (3.2, -2.5, 1.9), (1.6, 1.2), target=c, power=70, color=ICE),
-        k.area("b", (2.6, 0.7, 0.9), (0.3, 1.8), target=c, power=60, color=COLD),
-        k.area("c", (1.2, -1.3, 3.0), (3, 0.4), target=(1, -1.3, 0), power=80, color=ICE),
+        k.area("a", (3.2, -2.5, 1.9), (1.6, 1.2), target=c, power=62, color=ICE),
+        k.area("b", (2.6, 0.7, 0.9), (0.3, 1.8), target=c, power=22, color=COLD),
+        k.area("c", (1.2, -1.3, 3.0), (3, 0.4), target=(1, -1.3, 0), power=60, color=ICE),
+        k.spot("d", (2.6, -1.7, 1.0), c, 60, angle=22, blend=1, color=ICE, radius=0.25),
     ]
-    k.camera((2.75, -2.20, 0.52), (0.80, -1.28, 0.40), 62, 1600, 1000, fstop=5.6)
+    k.camera((2.75, -2.05, 0.50), (0.80, -1.29, 0.375), 68, 1600, 1000, fstop=8)
     k.solo(lights, "aa-disque")
 
 

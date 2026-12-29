@@ -305,11 +305,12 @@
   "dossier": "scenes"
  },
  "duo-trouvee-m": {
-  "largeur": 850,
-  "hauteur": 1275,
+  "largeur": 1000,
+  "hauteur": 1500,
   "declinaisons": [
    480,
-   850
+   900,
+   1000
   ],
   "dossier": "scenes"
  },
