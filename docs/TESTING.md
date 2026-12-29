@@ -26,9 +26,9 @@ La suite lance deux serveurs PHP (démo et production) et Chromium.
 | Accessibilité | > 95 | 100 | 100 | non remesurée |
 | Bonnes pratiques | > 95 | 100 | 100 | 100 |
 | SEO | > 95 | **66** | **66** | **66** |
-| LCP | < 2,5 s | 0,3 s | 1,9 s | 1,9 s |
+| LCP | < 2,5 s | 0,4 à 0,6 s | 2,4 s | 1,9 s |
 | CLS | < 0,1 | 0 | 0 | 0 |
-| Blocage (TBT) | | 60 ms | **3 510 ms** | 50 ms |
+| Blocage (TBT) | | 60 à 120 ms | **1 210 à 1 390 ms** | 60 ms |
 
 Sur bureau, la machine de mesure a déclenché le repli sur image fixe : ce score ne mesure pas l'animation.
 
