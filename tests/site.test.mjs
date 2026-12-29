@@ -4,7 +4,7 @@
  */
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { after, before, describe, test } from 'node:test';
 import { chromium } from 'playwright';
@@ -25,6 +25,8 @@ const FORMATS = [
 ];
 let serveurs = [];
 let nav;
+
+const lire = (n) => JSON.parse(readFileSync(`content/${n}.json`, 'utf8'));
 
 const servir = (port, APP_ENV) =>
   spawn('php', ['-S', `localhost:${port}`, '-t', 'apps/website/public', 'apps/website/public/index.php'], {
@@ -94,6 +96,62 @@ describe('Serveur', { concurrency: true }, () => {
     assert.ok(!/\d\s*€/.test(tarifs), 'un montant fictif est publié');
     assert.ok(!/data-centimes="\d/.test(tarifs));
     for (const t of ['à venir', 'data-a-renseigner', 'data-comparateur', 'à confirmer', 'démonstration']) assert.ok(!prod.includes(t), t);
+  });
+  test('périmètre : trois prestations principales, une complémentaire, plus aucune trace de l’ancienne', async () => {
+    const interdit = /nettoy|lavage|detailing|lustrage/i;
+    const parcourir = (d) =>
+      readdirSync(d, { withFileTypes: true }).flatMap((f) => (f.name === 'build' ? [] : f.isDirectory() ? parcourir(`${d}/${f.name}`) : [`${d}/${f.name}`]));
+    for (const f of ['content', 'apps', 'docs', 'packages', 'scripts']
+      .flatMap((d) => (existsSync(d) ? parcourir(d) : []))
+      .filter((f) => !f.includes('node_modules'))) {
+      assert.ok(!interdit.test(f), f);
+      if (/\.(json|php|css|ts|py|mjs|md)$/.test(f)) assert.ok(!interdit.test(readFileSync(f, 'utf8')), f);
+    }
+    const { prestations } = lire('prestations');
+    assert.deepEqual(
+      prestations.map((p) => [p.id, p.rang]),
+      [
+        ['inspection', 'principale'],
+        ['recherche', 'principale'],
+        ['mecanique', 'principale'],
+        ['vente', 'complementaire'],
+      ],
+    );
+    assert.equal((await fetch(`${DEMO}/nettoyage-automobile-domicile`)).status, 404);
+  });
+  test('mécanique : sur devis, interventions non validées absentes de la production', async () => {
+    const [demo, prod] = await Promise.all([DEMO, PROD].map(async (u) => (await fetch(u)).text()));
+    for (const t of ['Certaines interventions nécessitent du matériel spécifique', 'Décrire mon besoin', 'Demander un devis'])
+      assert.ok(demo.includes(t) && prod.includes(t), t);
+    assert.ok(demo.includes('Caméra de recul') && !prod.includes('Caméra de recul'));
+    const tarifs = lire('tarifs');
+    const lignes = tarifs.groupes.flatMap((g) => g.lignes).filter((l) => l.id.startsWith('meca-'));
+    assert.equal(lignes.length, 4);
+    for (const l of lignes) {
+      assert.equal(l.mode, 'devis');
+      assert.deepEqual(
+        Object.keys(l.composantes),
+        tarifs.composantes.map((c) => c.id),
+      );
+    }
+  });
+  test('devis mécanique : la définition du formulaire est complète et cohérente', () => {
+    const f = lire('formulaires/devis-mecanique');
+    assert.deepEqual(
+      f.categories.map((c) => c.id),
+      ['revision', 'freinage', 'optiques', 'multimedia', 'autre'],
+    );
+    const specialites = lire('mecanique').specialites.map((s) => `mecanique.${s.id}`);
+    for (const c of f.categories) {
+      const champs = [...c.champs, ...f.communs];
+      assert.equal(new Set(champs.map((x) => x.id)).size, champs.length, 'identifiant en double');
+      for (const x of champs) {
+        if (x.source) assert.ok(specialites.includes(x.source), x.source);
+        for (const [cle, val] of Object.entries(x.si ?? {}))
+          for (const v of [val].flat()) assert.ok(champs.find((y) => y.id === cle).options.includes(v), `${x.id} : ${v}`);
+      }
+    }
+    for (const id of ['immatriculation', 'photos', 'motorisation']) assert.ok(!f.communs.find((x) => x.id === id).requis);
   });
   test('aucun avis client inventé', async () => {
     assert.deepEqual(JSON.parse(readFileSync('content/avis.json')).avis, []);
@@ -219,7 +277,7 @@ describe('Navigateur', { concurrency: 4 }, () => {
           services: document.querySelectorAll('.service').length,
         };
       });
-      assert.deepEqual(hero, { visibles: 4, coupes: [], titre: true, ecart: true, services: 4 });
+      assert.deepEqual(hero, { visibles: 3, coupes: [], titre: true, ecart: true, services: 3 });
       // Récit : chaque état tient dans la fenêtre.
       for (const k of [0, 130, 1e4]) {
         const reste = await p.evaluate(async (y) => {
@@ -232,7 +290,7 @@ describe('Navigateur', { concurrency: 4 }, () => {
         assert.ok(reste[0] >= 0 && reste[1] >= 0, `annonce hors cadre (${k}) : ${reste}`);
       }
       // Les libellés des onglets et des points de contrôle ne débordent pas.
-      const debords = await p.$$eval('.parcours-nav button, .exploration-liste button, .service, .contacts .bouton', (l) =>
+      const debords = await p.$$eval('.parcours-nav button, .exploration-liste button, .specialites-choix button, .service, .contacts .bouton', (l) =>
         l
           .filter((e) => {
             // On mesure le texte lui-même : les plaques inclinées dépassent volontairement.
@@ -244,7 +302,7 @@ describe('Navigateur', { concurrency: 4 }, () => {
           .map((e) => e.textContent.trim()),
       );
       assert.deepEqual(debords, []);
-      const mince = await p.$$eval('.parcours-nav button, .exploration-liste button, .bouton', (l) =>
+      const mince = await p.$$eval('.parcours-nav button, .exploration-liste button, .specialites-choix button, .bouton', (l) =>
         l.filter((e) => e.offsetHeight && e.offsetHeight < 44).map((e) => e.textContent.trim()),
       );
       assert.deepEqual(mince, []);
@@ -298,13 +356,28 @@ describe('Navigateur', { concurrency: 4 }, () => {
     await p.waitForTimeout(300);
     const barre = await p.locator('.parcours-nav').boundingBox();
     assert.ok(barre.y >= 0 && barre.y < 90, 'la navigation reste visible pendant la lecture');
-    await p.click('#onglet-nettoyage');
-    await p.waitForFunction(() => document.querySelector('#parcours-nettoyage li').classList.contains('est-active'));
+    await p.click('#onglet-mecanique');
+    await p.waitForFunction(() => document.querySelector('#parcours-mecanique li').classList.contains('est-active'));
     await p.waitForTimeout(900);
     const [nav2, li] = await p.evaluate(() =>
-      ['.parcours-nav', '#parcours-nettoyage li'].map((q) => document.querySelector(q).getBoundingClientRect()).map((b) => [b.top, b.bottom]),
+      ['.parcours-nav', '#parcours-mecanique li'].map((q) => document.querySelector(q).getBoundingClientRect()).map((b) => [b.top, b.bottom]),
     );
     assert.ok(li[0] >= nav2[1] - 2, 'la première étape est sous la navigation');
+    await p.context().close();
+  });
+  test('mécanique : l’image et la fiche suivent la spécialité, au clic et au clavier', async () => {
+    const p = await page();
+    await p.click('#specialite-multimedia');
+    assert.ok(await p.isVisible('#detail-multimedia'));
+    assert.ok(await p.isHidden('#detail-revision'));
+    const devant = () => p.$$eval('[data-mecanique-image]', (l) => l.findIndex((e) => e.classList.contains('est-devant')));
+    assert.equal(await devant(), 3);
+    const h = await p.$eval('.mecanique', (e) => e.offsetHeight);
+    await p.keyboard.press('ArrowDown');
+    assert.equal(await devant(), 0);
+    assert.equal(await p.evaluate(() => document.activeElement.id), 'specialite-revision');
+    assert.equal(await p.$eval('.mecanique', (e) => e.offsetHeight), h, 'la section change de hauteur');
+    assert.deepEqual(p.erreurs, []);
     await p.context().close();
   });
   test('exploration 3D : chargement différé et fiche', async () => {

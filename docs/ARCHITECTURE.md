@@ -55,6 +55,8 @@ Les gabarits ne connaissent que l'interface `ContentRepository`. Aujourd'hui `Js
 
 Garde anti-publication : `Tarif::depuis()` retire tout montant marqué `demo: true` quand `APP_ENV=production`, et `production` est la valeur par défaut. Oublier la configuration masque donc les prix, jamais l'inverse. Un test le vérifie. La même règle s'appliquera côté serveur au paiement.
 
+Même principe pour les interventions de mécanique : une liste marquée `aValider` n'est pas publiée. Périmètre et règles : [PRESTATIONS.md](PRESTATIONS.md).
+
 ## Arborescence du site
 
 | URL | Page | Lot |
@@ -63,8 +65,7 @@ Garde anti-publication : `Tarif::depuis()` retire tout montant marqué `demo: tr
 | `/credits` | Crédits des médias et données | 1 |
 | `/inspection-avant-achat` | Inspection avant achat | 2 |
 | `/recherche-vehicule` | Recherche de véhicule | 2 |
-| `/mecanique-entretien-domicile` | Mécanique et entretien | 2 |
-| `/nettoyage-automobile-domicile` | Nettoyage | 2 |
+| `/mecanique-entretien-domicile` | Mécanique et entretien à domicile | 2 |
 | `/accompagnement-vente` | Accompagnement à la vente | 2 |
 | `/tarifs`, `/a-propos`, `/contact` | | 2 |
 | `/conseils`, `/conseils/{article}` | | 2 |
@@ -80,9 +81,9 @@ Montants en centimes, dates en UTC, affichage en Europe/Paris.
 
 - `users`, `login_attempts`, `password_resets`, `audit_log`
 - `settings` (coordonnées, horaires, mode démo), `media`
-- `services`, `service_options`, `prices` (avec `is_demo`), `travel_tiers`
+- `services` (rang principal ou complémentaire), `specialities`, `interventions` (avec `is_validated`), `prices` (avec `is_demo`), `price_components` (main-d'œuvre, pièces, équipements, déplacement), `travel_tiers`
 - `pages`, `articles`, `faqs`, `reviews` (source et preuve obligatoires), `works` (avant/après réels)
-- `customers`, `vehicles`, `quote_requests`, `quote_files`, `quotes`, `quote_lines`
+- `customers`, `vehicles`, `quote_requests` (catégorie et réponses propres à la catégorie), `quote_files`, `quotes`, `quote_lines`
 - `availability_rules`, `availability_exceptions`, `appointments` (créneau unique, verrouillage transactionnel)
 - `payments`, `stripe_events` (idempotence), `mail_queue`
 

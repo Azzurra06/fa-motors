@@ -17,3 +17,11 @@
 **8. Le site reste non indexé** (`noindex` et `robots.txt`) jusqu'à la validation des contenus réels.
 
 **9. Vocabulaire.** « Expert en automobile » est un titre réglementé : il n'est jamais employé. Une inspection donne des observations, pas une garantie ni un contrôle technique.
+
+**10. Le récit ne détourne pas le défilement.** La scène reste fixe pendant environ deux écrans. La position choisit l'état affiché, un premier cran de molette ouvre le premier contrôle, et la jauge avance à chaque geste. Aucun aimantage : la molette et le pavé tactile gardent leur inertie.
+
+**11. Les sections ne font plus 100 % de la hauteur par principe.** Elles sont bornées en `clamp()`, avec un plafond sur les grands écrans.
+
+**12. Trois prestations principales, une complémentaire.** Le périmètre est décrit dans [PRESTATIONS.md](PRESTATIONS.md). Les interventions de mécanique suivent la même règle que les tarifs : non validé, donc non publié.
+
+**13. L'avant/après montre un phare et un écran.** Ce sont des images de synthèse, signalées comme telles et retirées en production.

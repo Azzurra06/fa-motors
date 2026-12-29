@@ -30,6 +30,11 @@ Barlow Condensed 600 pour les titres, Manrope pour le texte, IBM Plex Mono pour 
 - `prefers-reduced-motion` : textes et images affichés d'emblée, lumière fixe.
 - Sans JavaScript, tout le contenu reste lisible.
 
+## Boutons et pictogrammes
+
+- `bouton-plein` : action principale. `bouton-contour` : action secondaire, même plaque biseautée mais tracée. `bouton-fort` : une seule par écran.
+- Pictogrammes des prestations dans `Vue::picto()` : une même silhouette de voiture, un geste différent en accent.
+
 ## Règles
 
 Pas de grilles de trois cartes, d'effet verre, de néon, de dégradé décoratif, de pastille ni de coin très arrondi. Deux sections voisines n'ont jamais la même composition.

@@ -50,8 +50,9 @@ Tous les textes, tarifs et listes sont dans `content/*.json`. Aucune recompilati
 | Photos | Photos d'ambiance sous licence libre. Elles ne montrent ni Foued ni ses réalisations |
 | Avis | Aucun. La section reste masquée tant que `content/avis.json` est vide |
 | Téléphone, WhatsApp, e-mail | **À renseigner**. Les boutons concernés l'expliquent au lieu de simuler un envoi |
+| Interventions de mécanique | Exemples **à valider par Foued**. Leur liste est retirée en production |
 | Devis, simulateur, réservation, paiement | Non développés. Les liens mènent à une page « en préparation » |
 
 ## Documentation
 
-[Architecture](docs/ARCHITECTURE.md) · [Direction artistique](docs/DESIGN_SYSTEM.md) · [Feuille de route](docs/ROADMAP.md) · [Décisions](docs/DECISIONS.md) · [Déploiement](docs/DEPLOYMENT.md) · [Tests](docs/TESTING.md) · [Médias à fournir](docs/MEDIAS.md) · [Journal](CHANGELOG.md)
+[Prestations](docs/PRESTATIONS.md) · [Architecture](docs/ARCHITECTURE.md) · [Direction artistique](docs/DESIGN_SYSTEM.md) · [Feuille de route](docs/ROADMAP.md) · [Décisions](docs/DECISIONS.md) · [Déploiement](docs/DEPLOYMENT.md) · [Tests](docs/TESTING.md) · [Médias à fournir](docs/MEDIAS.md) · [Journal](CHANGELOG.md)

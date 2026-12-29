@@ -1,5 +1,21 @@
 # Journal
 
+## 0.3.0 - Nouveau périmètre commercial
+
+- Trois prestations principales (inspection, recherche, mécanique à domicile) et une complémentaire (vente).
+- Une ancienne prestation est retirée partout : page, menus, tarifs, parcours, médias, scènes 3D, documentation.
+- Mécanique à domicile : scène interactive à quatre spécialités, demande libre, orientation vers un atelier sans citer d'établissement.
+- Avant/après réorienté vers un phare rénové et un écran multimédia.
+- Tarifs de mécanique sur devis, avec quatre composantes prêtes à être renseignées.
+- Spécification du formulaire de devis mécanique (lot 4). Le formulaire n'est pas développé.
+
+## 0.2.0 - Deuxième itération de la page d'accueil
+
+- Ouverture recomposée, accès direct aux prestations, boutons secondaires biseautés.
+- Récit de l'annonce en une seule scène, environ trois fois plus court.
+- Diptyque, exploration 3D, parcours, après l'achat, conclusion et pied de page revus.
+- Gros plans précis pour les huit points de contrôle.
+
 ## 0.1.0 - Lot 1
 
 - Identité : monogramme FA, logos, jetons de design, polices auto-hébergées.
