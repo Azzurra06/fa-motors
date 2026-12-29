@@ -9,12 +9,13 @@ La suite lance deux serveurs PHP (démo et production) et Chromium.
 ## Résultat : 36 tests sur 36
 
 - Codes HTTP, redirections, liens internes, contenu présent dans le HTML initial.
-- Production : aucun montant fictif, aucune mention provisoire, aucun faux avant/après, aucun avis inventé.
+- Production : aucun montant fictif, aucune mention provisoire, aucun avis inventé.
 - Périmètre : trois prestations principales, une complémentaire, aucune trace de l'ancienne, URL retirée en 404.
-- Mécanique : quatre spécialités au clic et au clavier, hauteur stable, interventions non validées absentes de la production, tarifs sur devis.
+- Mécanique : accordéon à ouverture unique au clic et au clavier, photographie synchronisée, hauteur stable, aucune liste d'interventions sur l'accueil, tarifs sur devis.
+- Diptyque : textes immobiles au survol. Parcours : navigation fine, trait aligné sur l'onglet actif.
 - Définition du formulaire de devis mécanique complète et cohérente.
 - Aucun débordement horizontal en 1920, 1280, 768, 390 et 320 px.
-- Menu au clavier, menu mobile, récit, onglets, comparateur, recherche de commune, exploration 3D.
+- Menu au clavier, menu mobile, récit, onglets, recherche de commune, exploration 3D.
 - Lecture sans JavaScript et avec mouvement réduit.
 - axe, WCAG 2.1 AA : aucune violation automatique, bureau et mobile.
 

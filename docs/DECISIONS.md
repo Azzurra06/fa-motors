@@ -24,4 +24,8 @@
 
 **12. Trois prestations principales, une complémentaire.** Le périmètre est décrit dans [PRESTATIONS.md](PRESTATIONS.md). Les interventions de mécanique suivent la même règle que les tarifs : non validé, donc non publié.
 
-**13. L'avant/après montre un phare et un écran.** Ce sont des images de synthèse, signalées comme telles et retirées en production.
+**13. Pas de comparaison avant/après.** Sans travaux réels à montrer, la section n'apportait qu'une image de synthèse. Elle est retirée avec ses ressources. Elle pourra revenir avec de vraies photos.
+
+**14. La voiture principale reste provisoire.** Aucun modèle libre de Peugeot 2008 restylée n'est au niveau. Options, droits et remplacement : [VEHICULE.md](VEHICULE.md).
+
+**15. Mécanique en accordéon.** Quatre lignes, une seule ouverte, une photographie qui suit. Les listes détaillées sont réservées à la page dédiée.

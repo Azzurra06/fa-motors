@@ -15,7 +15,7 @@ L'ordre, les noms et l'activation viennent de `content/prestations.json`. Menu, 
 
 Contenus dans `content/mecanique.json`. Quatre spécialités sont mises en avant : révision, freinage, optiques, multimédia. Une cinquième entrée, « Une autre intervention ? », laisse le client décrire son besoin. Foued étudie la demande avant de confirmer la faisabilité.
 
-**À valider par Foued.** La liste détaillée des interventions est un exemple. Tant que `aValider` vaut `true`, elle n'apparaît pas en production. Passer la valeur à `false`, spécialité par spécialité, suffit à la publier.
+**À valider par Foued.** La liste détaillée des interventions est un exemple. Elle est réservée à la page dédiée (lot 2) et n'apparaît jamais sur l'accueil. Tant que `aValider` vaut `true`, elle ne doit pas être publiée. Passer la valeur à `false`, spécialité par spécialité, suffit à la publier.
 
 « Apple CarPlay » et « Android Auto » désignent une compatibilité. Aucun logo de ces marques n'est utilisé.
 

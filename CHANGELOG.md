@@ -1,5 +1,14 @@
 # Journal
 
+## 0.4.0 - Recette graphique
+
+- Diptyque recomposé : deux univers photographiques sur toute la hauteur, éclairage progressif au survol, cadrages propres au mobile.
+- Parcours : navigation fine, un seul trait bleu qui glisse d'un intitulé à l'autre.
+- Mécanique à domicile : accordéon à ouverture unique et photographie synchronisée. Listes détaillées réservées à la page dédiée.
+- Comparaison avant/après supprimée avec ses ressources, scripts et rendus.
+- Exploration 3D : l'indicateur bleu ne déborde plus sur la section suivante.
+- Étude du véhicule principal : options et droits dans docs/VEHICULE.md. Aucun achat, voiture actuelle conservée.
+
 ## 0.3.0 - Nouveau périmètre commercial
 
 - Trois prestations principales (inspection, recherche, mécanique à domicile) et une complémentaire (vente).

@@ -46,11 +46,11 @@ Tous les textes, tarifs et listes sont dans `content/*.json`. Aucune recompilati
 | --- | --- |
 | Tarifs | **Fictifs** (`demo: true`), signalés à l'écran. En production ils deviennent « Sur devis » |
 | Zone d'intervention | Communes réelles (données officielles). Point de départ et paliers **fictifs** |
-| Voiture 3D, scènes, avant/après | Images de synthèse, signalées. L'avant/après est retiré en production |
+| Voiture 3D, scènes | Images de synthèse, signalées. Véhicule provisoire, voir [VEHICULE.md](docs/VEHICULE.md) |
 | Photos | Photos d'ambiance sous licence libre. Elles ne montrent ni Foued ni ses réalisations |
 | Avis | Aucun. La section reste masquée tant que `content/avis.json` est vide |
 | Téléphone, WhatsApp, e-mail | **À renseigner**. Les boutons concernés l'expliquent au lieu de simuler un envoi |
-| Interventions de mécanique | Exemples **à valider par Foued**. Leur liste est retirée en production |
+| Interventions de mécanique | Exemples **à valider par Foued**. Leur liste n'est pas affichée sur l'accueil |
 | Devis, simulateur, réservation, paiement | Non développés. Les liens mènent à une page « en préparation » |
 
 ## Documentation

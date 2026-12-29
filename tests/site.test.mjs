@@ -87,7 +87,7 @@ describe('Serveur', { concurrency: true }, () => {
     assert.equal(html.match(/<h1/g).length, 1);
     assert.ok(!html.includes('—') && !html.includes('–'), 'tiret long interdit');
   });
-  test('production : aucun tarif fictif, aucune mention provisoire, aucun faux avant/après', async () => {
+  test('production : aucun tarif fictif, aucune mention provisoire', async () => {
     const demo = await (await fetch(DEMO)).text();
     const prod = await (await fetch(PROD)).text();
     assert.match(demo, /99 €|99\u00a0€/);
@@ -95,7 +95,7 @@ describe('Serveur', { concurrency: true }, () => {
     assert.ok(tarifs.includes('Sur devis'));
     assert.ok(!/\d\s*€/.test(tarifs), 'un montant fictif est publié');
     assert.ok(!/data-centimes="\d/.test(tarifs));
-    for (const t of ['à venir', 'data-a-renseigner', 'data-comparateur', 'à confirmer', 'démonstration']) assert.ok(!prod.includes(t), t);
+    for (const t of ['à venir', 'data-a-renseigner', 'à confirmer', 'démonstration']) assert.ok(!prod.includes(t), t);
   });
   test('périmètre : trois prestations principales, une complémentaire, plus aucune trace de l’ancienne', async () => {
     const interdit = /nettoy|lavage|detailing|lustrage/i;
@@ -119,11 +119,18 @@ describe('Serveur', { concurrency: true }, () => {
     );
     assert.equal((await fetch(`${DEMO}/nettoyage-automobile-domicile`)).status, 404);
   });
-  test('mécanique : sur devis, interventions non validées absentes de la production', async () => {
+  test('comparaison avant/après : aucune trace dans le site', async () => {
+    const vus = ['apps/website/src', 'apps/website/templates', 'apps/website/app', 'content', 'scripts/render', 'scripts/media'];
+    const lus = (d) => readdirSync(d, { withFileTypes: true }).flatMap((f) => (f.isDirectory() ? lus(`${d}/${f.name}`) : [`${d}/${f.name}`]));
+    for (const f of vus.flatMap(lus).filter((f) => /\.(json|php|css|ts|py|mjs)$/.test(f)))
+      assert.ok(!/comparateur|comparaison|optique-(avant|apres)|multimedia-(avant|apres)/i.test(readFileSync(f, 'utf8')), f);
+    assert.ok(!readdirSync('apps/website/public/media/scenes').some((f) => /-(avant|apres)-/.test(f)));
+  });
+  test('mécanique : sur devis, aucune liste d’interventions sur l’accueil', async () => {
     const [demo, prod] = await Promise.all([DEMO, PROD].map(async (u) => (await fetch(u)).text()));
-    for (const t of ['Certaines interventions nécessitent du matériel spécifique', 'Décrire mon besoin', 'Demander un devis'])
-      assert.ok(demo.includes(t) && prod.includes(t), t);
-    assert.ok(demo.includes('Caméra de recul') && !prod.includes('Caméra de recul'));
+    for (const t of ['Une autre intervention\u00a0? Contactez-moi.', 'Demander un devis']) assert.ok(demo.includes(t) && prod.includes(t), t);
+    // Les listes détaillées, à valider par Foued, sont réservées à la page dédiée.
+    for (const i of lire('mecanique').specialites.flatMap((x) => x.interventions)) assert.ok(!demo.includes(`<li>${i}`) && !prod.includes(`<li>${i}`), i);
     const tarifs = lire('tarifs');
     const lignes = tarifs.groupes.flatMap((g) => g.lignes).filter((l) => l.id.startsWith('meca-'));
     assert.equal(lignes.length, 4);
@@ -290,7 +297,7 @@ describe('Navigateur', { concurrency: 4 }, () => {
         assert.ok(reste[0] >= 0 && reste[1] >= 0, `annonce hors cadre (${k}) : ${reste}`);
       }
       // Les libellés des onglets et des points de contrôle ne débordent pas.
-      const debords = await p.$$eval('.parcours-nav button, .exploration-liste button, .specialites-choix button, .service, .contacts .bouton', (l) =>
+      const debords = await p.$$eval('.parcours-nav button, .exploration-liste button, .specialite button, .service, .contacts .bouton', (l) =>
         l
           .filter((e) => {
             // On mesure le texte lui-même : les plaques inclinées dépassent volontairement.
@@ -302,7 +309,7 @@ describe('Navigateur', { concurrency: 4 }, () => {
           .map((e) => e.textContent.trim()),
       );
       assert.deepEqual(debords, []);
-      const mince = await p.$$eval('.parcours-nav button, .exploration-liste button, .specialites-choix button, .bouton', (l) =>
+      const mince = await p.$$eval('.parcours-nav button, .exploration-liste button, .specialite button, .bouton', (l) =>
         l.filter((e) => e.offsetHeight && e.offsetHeight < 44).map((e) => e.textContent.trim()),
       );
       assert.deepEqual(mince, []);
@@ -338,14 +345,6 @@ describe('Navigateur', { concurrency: 4 }, () => {
     await p.waitForFunction(() => /Hors de ma zone/.test(document.querySelector('[data-resultat]').textContent));
     await p.context().close();
   });
-  test('comparateur utilisable au clavier', async () => {
-    const p = await page({ reducedMotion: 'reduce' });
-    await aller(p, '.comparateur');
-    await p.focus('.comparaison:not([hidden]) input');
-    await p.keyboard.press('Home');
-    assert.equal(await p.$eval('.comparaison', (e) => e.style.getPropertyValue('--x')), '0');
-    await p.context().close();
-  });
   test('parcours : les onglets changent les étapes', async () => {
     const p = await page();
     await p.click('#onglet-recherche');
@@ -365,19 +364,67 @@ describe('Navigateur', { concurrency: 4 }, () => {
     assert.ok(li[0] >= nav2[1] - 2, 'la première étape est sous la navigation');
     await p.context().close();
   });
-  test('mécanique : l’image et la fiche suivent la spécialité, au clic et au clavier', async () => {
+  test('parcours : navigation fine, un seul trait qui suit l’onglet actif', async () => {
+    const p = await page({ reducedMotion: 'reduce' });
+    await aller(p, '.parcours');
+    for (const id of ['mecanique', 'recherche']) {
+      await p.click(`#onglet-${id}`);
+      const e = await p.evaluate((q) => {
+        const [n, b] = [document.querySelector('.parcours-nav'), document.querySelector(q)];
+        const t = b.querySelector('span').getBoundingClientRect();
+        const st = getComputedStyle(n);
+        return {
+          x: Math.abs(parseFloat(st.getPropertyValue('--x')) - (t.left - n.getBoundingClientRect().left)) < 1.5,
+          l: Math.abs(parseFloat(st.getPropertyValue('--l')) - t.width) < 1.5,
+          fond: getComputedStyle(b).backgroundColor,
+          mince: b.offsetHeight <= 64,
+        };
+      }, `#onglet-${id}`);
+      assert.deepEqual(e, { x: true, l: true, fond: 'rgba(0, 0, 0, 0)', mince: true });
+    }
+    await p.context().close();
+  });
+  test('mécanique : accordéon à ouverture unique, la photographie suit', async () => {
     const p = await page();
-    await p.click('#specialite-multimedia');
-    assert.ok(await p.isVisible('#detail-multimedia'));
-    assert.ok(await p.isHidden('#detail-revision'));
-    const devant = () => p.$$eval('[data-mecanique-image]', (l) => l.findIndex((e) => e.classList.contains('est-devant')));
-    assert.equal(await devant(), 3);
+    const etat = () =>
+      p.evaluate(() => ({
+        ouverts: [...document.querySelectorAll('.specialite button')].filter((b) => b.getAttribute('aria-expanded') === 'true').map((b) => b.id),
+        image: [...document.querySelectorAll('[data-mecanique-image]')].findIndex((e) => e.classList.contains('est-devant')),
+      }));
+    assert.deepEqual(await etat(), { ouverts: ['specialite-revision'], image: 0 });
     const h = await p.$eval('.mecanique', (e) => e.offsetHeight);
-    await p.keyboard.press('ArrowDown');
-    assert.equal(await devant(), 0);
-    assert.equal(await p.evaluate(() => document.activeElement.id), 'specialite-revision');
-    assert.equal(await p.$eval('.mecanique', (e) => e.offsetHeight), h, 'la section change de hauteur');
+    await p.click('#specialite-multimedia');
+    await p.waitForSelector('#detail-revision p', { state: 'hidden', timeout: 5000 });
+    assert.deepEqual(await etat(), { ouverts: ['specialite-multimedia'], image: 3 });
+    assert.ok(await p.isVisible('#detail-multimedia p'));
+    await p.focus('#specialite-freinage');
+    await p.keyboard.press('Enter');
+    await p.waitForSelector('#detail-multimedia p', { state: 'hidden', timeout: 5000 });
+    await p.waitForTimeout(400);
+    assert.deepEqual(await etat(), { ouverts: ['specialite-freinage'], image: 1 });
+    assert.ok(Math.abs((await p.$eval('.mecanique', (e) => e.offsetHeight)) - h) <= 1, 'la section change de hauteur');
+    // Rouvrir la fiche ouverte ne la referme pas : la photo a toujours son texte.
+    await p.click('#specialite-freinage', { force: true });
+    assert.deepEqual((await etat()).ouverts, ['specialite-freinage']);
     assert.deepEqual(p.erreurs, []);
+    await p.context().close();
+  });
+  test('duo : au survol, les textes ne bougent pas et l’autre univers s’assombrit', async () => {
+    const p = await page({ viewport: { width: 1440, height: 900 } });
+    await aller(p, '.duo');
+    const places = () => p.$$eval('.duo-texte, .duo-texte .bouton', (l) => l.map((e) => [e.getBoundingClientRect().left, e.offsetWidth, e.offsetTop]));
+    await p.waitForTimeout(1200);
+    const avant = await places();
+    await p.hover('.duo-volet:last-child .duo-texte p');
+    await p.waitForTimeout(1500);
+    assert.deepEqual(await places(), avant);
+    const o = await p.$$eval('.duo-volet', (l) =>
+      l.map((v) => [getComputedStyle(v.querySelector('.duo-image'), '::after').opacity, getComputedStyle(v.querySelector('.duo-eclat')).opacity]),
+    );
+    assert.deepEqual(o, [
+      ['0.3', '0'],
+      ['0', '1'],
+    ]);
     await p.context().close();
   });
   test('exploration 3D : chargement différé et fiche', async () => {

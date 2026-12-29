@@ -6,7 +6,7 @@ Une annonce montre ce qui brille. La lampe d'inspection montre le reste. La lumi
 
 ## Une seule pente
 
-Le F et l'A du monogramme partagent le même toit. Cette pente (0,36, soit 19,8 degrés, `--pente`) sert à tous les biais : boutons, volets, planches, comparateur. Aucun autre angle.
+Le F et l'A du monogramme partagent le même toit. Cette pente (0,36, soit 19,8 degrés, `--pente`) sert à tous les biais : boutons, volets, planches. Aucun autre angle. La plaque biseautée est réservée aux appels à l'action : onglets, filtres et navigation utilisent un intitulé et un trait fin.
 
 ## Couleurs
 
