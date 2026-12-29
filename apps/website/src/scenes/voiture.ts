@@ -30,7 +30,7 @@ interface Vue {
 /** Repère du modèle : x = côté conducteur, y = haut, z = avant. */
 const POINTS: Record<string, Vue & { repere: [number, number, number] }> = {
   moteur: { repere: [0, 0.8, 1.55], cible: [0, 0.65, 1.4], angle: 0.35, hauteur: 0.5, distance: 4.3 },
-  carrosserie: { repere: [1.03, 0.6, -0.15], cible: [0.7, 0.55, 0], angle: 1.05, hauteur: 0.1, distance: 4.6 },
+  carrosserie: { repere: [1.03, 0.6, -0.15], cible: [0.8, 0.55, -0.25], angle: 1.05, hauteur: 0.1, distance: 4.6 },
   optiques: { repere: [0.66, 0.68, 2.08], cible: [0.55, 0.62, 2.0], angle: 0.5, hauteur: 0.12, distance: 3.1 },
   pneumatiques: { repere: [1.12, 0.12, 1.49], cible: [1, 0.36, 1.49], angle: 1.02, hauteur: 0.04, distance: 3.1 },
   freinage: { repere: [1.02, 0.5, -1.32], cible: [1, 0.4, -1.32], angle: 1.7, hauteur: 0.06, distance: 2.6 },
@@ -38,7 +38,7 @@ const POINTS: Record<string, Vue & { repere: [number, number, number] }> = {
   electronique: { repere: [0, 0.86, 0.85], cible: [0, 0.72, 0.7], angle: 0.25, hauteur: 0.62, distance: 3.6 },
   echappement: { repere: [0.55, 0.25, -2.0], cible: [0.2, 0.45, -1.9], angle: 2.72, hauteur: 0.08, distance: 4.2 },
 };
-const ENSEMBLE: Vue = { cible: [0, 0.5, 0], angle: 0.72, hauteur: 0.13, distance: 7.4 };
+const ENSEMBLE: Vue = { cible: [0, 0.5, 0], angle: 0.72, hauteur: 0.13, distance: 5.7 };
 
 /** Studio de réflexion : quelques tubes dans le noir, comme les rendus du hero. */
 function studio(): Scene {
@@ -54,7 +54,9 @@ function studio(): Scene {
   for (const z of [-6, -3, 0, 3, 6]) tube(0, 7, z, 9, 0.5, 9);
   tube(9, 2.4, 0, 14, 0.9, 6);
   tube(-9, 2.2, 0, 14, 1.2, 7, true);
-  tube(0, 3, 11, 8, 1.4, 3);
+  // Un filet bas dessine la ligne de caisse, un panneau avant ouvre le capot.
+  tube(7, 0.5, 3, 10, 0.18, 5);
+  tube(0, 3, 11, 8, 1.4, 4);
   tube(0, 3, -11, 9, 1.4, 6, true);
   return s;
 }
@@ -78,13 +80,13 @@ export interface Voiture {
   choisir(id: string | null): void;
 }
 
-export async function creerVoiture(canvas: HTMLCanvasElement, reperes: HTMLElement, ids: string[]): Promise<Voiture> {
+export async function creerVoiture(canvas: HTMLCanvasElement, reperes: HTMLElement, rotation: HTMLElement, ids: string[]): Promise<Voiture> {
   const rendu = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   rendu.toneMapping = ACESFilmicToneMapping;
-  rendu.toneMappingExposure = 0.95;
+  rendu.toneMappingExposure = 1.3;
   const scene = new Scene();
   const pmrem = new PMREMGenerator(rendu);
-  scene.environment = pmrem.fromScene(studio(), 0.012).texture;
+  scene.environment = pmrem.fromScene(studio(), 0.004, 0.1, 100, { size: 512 }).texture;
   const appoint = new SpotLight(0xdfeaff, 60, 20, 0.7, 1);
   appoint.position.set(4, 6, 6);
   scene.add(appoint, ombre());
@@ -119,6 +121,7 @@ export async function creerVoiture(canvas: HTMLCanvasElement, reperes: HTMLEleme
   let image = 0;
   let densite = Math.min(devicePixelRatio, 2);
   const boutons = $$('[data-repere]', reperes);
+  boutons.forEach((b, i) => b.style.setProperty('--i', String(i)));
   const p = new Vector3();
 
   const dimensionner = (): void => {
@@ -146,7 +149,7 @@ export async function creerVoiture(canvas: HTMLCanvasElement, reperes: HTMLEleme
     vers('hauteur', but.hauteur);
     vers('distance', but.distance * (choisi ? Math.sqrt(recul) : recul));
     // Fiche à droite : le sujet glisse vers la gauche.
-    vers('decalage', etroit ? 0 : choisi ? 0.15 : -0.07);
+    vers('decalage', etroit ? 0 : choisi ? 0.19 : -0.07);
     const { clientWidth: l, clientHeight: h } = canvas;
     camera.setViewOffset(l, h, vue.decalage * l, etroit ? 0 : -0.03 * h, l, h);
     const r = vue.distance * Math.cos(vue.hauteur);
@@ -156,6 +159,8 @@ export async function creerVoiture(canvas: HTMLCanvasElement, reperes: HTMLEleme
 
   const marquer = (): void => {
     camera.updateMatrixWorld();
+    rotation.style.setProperty('--ax', Math.sin(vue.angle).toFixed(3));
+    rotation.style.setProperty('--ay', Math.cos(vue.angle).toFixed(3));
     boutons.forEach((b, i) => {
       const id = ids[i]!;
       const pt = POINTS[id]!;

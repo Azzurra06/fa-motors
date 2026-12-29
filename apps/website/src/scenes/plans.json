@@ -104,7 +104,7 @@
   "lampes": [
    {
     "nom": "tube1",
-    "expo": 5.3714,
+    "expo": 5.4809,
     "pose": 0.35
    },
    {
@@ -119,17 +119,17 @@
    },
    {
     "nom": "contre",
-    "expo": 1.5673,
+    "expo": 1.5884,
     "pose": 0.9
    },
    {
     "nom": "flanc",
-    "expo": 3.2156,
+    "expo": 3.1706,
     "pose": 0.55
    },
    {
     "nom": "feux",
-    "expo": 0.9908,
+    "expo": 0.8205,
     "pose": 0.75
    }
   ]

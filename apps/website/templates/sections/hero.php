@@ -18,11 +18,13 @@ $jeu = fn (string $n, array $x, string $ext) => implode(', ', array_map(fn ($l) 
   </div>
   <div class="hero-bas">
     <p class="hero-texte"><?= $v->t($s['texte']) ?></p>
-    <div class="hero-actions">
+    <ul class="hero-actions" aria-label="Mes prestations">
 <?php foreach ($s['actions'] as $act): ?>
-      <a class="plaque" href="<?= $v->url($act['chemin']) ?>"><span class="plaque-titre"><?= $v->t($act['libelle']) ?></span><span class="plaque-aide"><?= $v->t($act['aide']) ?></span><?= $v->icone('fleche') ?></a>
+      <li><?= $v->rendre('partials/bouton', $act) ?></li>
 <?php endforeach ?>
-    </div>
-    <p class="hero-second"><?= $v->t($s['secondaire']['intro']) ?> <?php foreach ($s['secondaire']['liens'] as $l): ?><a href="<?= $v->url($l['chemin']) ?>"><?= $v->t($l['libelle']) ?></a> <?php endforeach ?></p>
+<?php foreach ($s['secondaires'] as $act): ?>
+      <li><?= $v->rendre('partials/bouton', $act + ['variante' => 'contour']) ?></li>
+<?php endforeach ?>
+    </ul>
   </div>
 </section>

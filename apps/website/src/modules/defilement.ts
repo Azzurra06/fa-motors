@@ -6,55 +6,118 @@ import { $, $$, borne, calme, observer } from './outils';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
+/**
+ * Récit de l'annonce : l'état affiché dépend seulement de la position de défilement.
+ * -1 = introduction, puis un contrôle tous les --pas pixels. Le premier s'ouvre après --amorce,
+ * soit un cran de molette. Rien n'est intercepté : on peut traverser, revenir ou choisir librement.
+ */
 function recit(): void {
   const s = $('[data-recit]');
   if (!s) return;
   const defile = $('.recit-defile', s)!;
+  const cadre = $('.recit-cadre', s)!;
   const images = $$('[data-recit-image]', s);
   const etapes = $$('[data-recit-etape]', s);
+  const choix = $$<HTMLButtonElement>('[data-recit-choix]', s);
+  const segments = $$<HTMLButtonElement>('[data-recit-segment]', s);
+  const compte = $('[data-recit-compte]', s)!;
+  const invite = compte.textContent;
   const n = etapes.length;
-  let active = Number.NaN;
-  const maj = (p: number): void => {
-    // p va de 0 à n + 1,2 : ouverture plein cadre, puis une unité par affirmation.
-    const x = p * (n + 1.2);
-    s.style.setProperty('--entree', String(gsap.parseEase('power2.inOut')(borne((x - 0.35) / 0.6))));
-    s.style.setProperty('--sortie', String(borne((x - 0.2) / 0.5)));
-    images[0]!.style.setProperty('--p', String(borne(x)));
-    images.slice(1).forEach((im, i) => im.style.setProperty('--p', String(gsap.parseEase('power2.inOut')(borne((x - 0.85 - i) / 0.5)))));
-    const i = Math.min(n - 1, Math.floor(x - 1.05));
-    if (i === active) return;
-    active = i;
+  const AMORCE = 110;
+  const RESTE = 0.6; // part du dernier pas parcourue avant de quitter la scène
+  let etat = Number.NaN;
+  let verrou: number | null = null;
+  let minuteur = 0;
+
+  const pas = (): number => (defile.offsetHeight - cadre.offsetHeight - AMORCE) / (n - 1 + RESTE);
+  const poser = (i: number): void => {
+    if (i === etat) return;
+    etat = i;
+    s.classList.toggle('est-intro', i < 0);
+    images.forEach((im, k) => im.classList.toggle('est-ouverte', k <= i + 1));
     etapes.forEach((e, k) => {
-      e.classList.toggle('est-active', k === Math.max(i, 0));
-      e.classList.toggle('est-passee', k <= i);
+      e.classList.toggle('est-active', k === i);
+      e.classList.toggle('est-passee', k < i);
+      choix[k]!.setAttribute('aria-expanded', String(k === i));
+      segments[k]!.toggleAttribute('aria-current', k === i);
+      segments[k]!.tabIndex = k === Math.max(i, 0) ? 0 : -1;
     });
+    compte.textContent = i < 0 ? invite : `${i + 1} / ${n}`;
   };
-  ScrollTrigger.create({ trigger: defile, start: 'top top', end: 'bottom bottom', onUpdate: (t) => maj(t.progress), onRefresh: (t) => maj(t.progress) });
-  maj(0);
+  const lire = (): void => {
+    const d = -defile.getBoundingClientRect().top - AMORCE;
+    const u = pas();
+    // Entre deux états, la jauge et le cadrage avancent : aucun geste n'est sans effet.
+    segments.forEach((b, k) => b.style.setProperty('--plein', String(borne((d - k * u) / (k === n - 1 ? u * RESTE : u)))));
+    const k = Math.max(etat || 0, 0);
+    images[Math.min(n, (etat || 0) + 1)]!.style.setProperty('--avance', String(borne((d - k * u) / u)));
+    if (verrou !== null) return;
+    let i = Math.min(n - 1, Math.floor(d / u));
+    // Légère inertie de seuil au retour, pour ne pas clignoter sur une frontière.
+    if (i === etat - 1 && d > etat * u - 24) i = etat;
+    poser(Math.max(-1, i));
+  };
+  const liberer = (): void => {
+    if (verrou === null) return;
+    verrou = null;
+    clearTimeout(minuteur);
+    lire();
+  };
+  const aller = (i: number): void => {
+    clearTimeout(minuteur);
+    verrou = i;
+    poser(i);
+    const y = scrollY + defile.getBoundingClientRect().top + AMORCE + (i + 0.3) * pas();
+    scrollTo({ top: y, behavior: calme.matches ? 'auto' : 'smooth' });
+    minuteur = window.setTimeout(liberer, 1200);
+  };
+  addEventListener('scrollend', liberer);
+  for (const geste of ['wheel', 'touchstart'] as const) addEventListener(geste, liberer, { passive: true });
+
+  for (const groupe of [choix, segments])
+    groupe.forEach((b, i) => {
+      b.addEventListener('click', () => aller(i));
+      b.addEventListener('keydown', (e) => {
+        const sens = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+        if (!sens) return;
+        e.preventDefault();
+        const k = borne(i + sens, 0, n - 1);
+        aller(k);
+        groupe[k]!.focus({ preventScroll: true });
+      });
+    });
+  ScrollTrigger.create({ trigger: defile, start: 'top bottom', end: 'bottom top', onUpdate: lire, onRefresh: lire });
+  lire();
 }
 
+let majParcours = (): void => undefined;
 function parcours(): void {
   const s = $('[data-parcours]');
   if (!s) return;
   const tambour = $('[data-tambour]', s)!;
-  $$('li', s).forEach((li) => {
-    ScrollTrigger.create({
-      trigger: li,
-      start: 'top 62%',
-      end: 'bottom 62%',
-      onToggle: (t) => {
-        li.classList.toggle('est-active', t.isActive);
-        if (t.isActive) tambour.style.setProperty('--n', li.dataset.etape!);
-      },
-    });
-  });
+  const panneaux = $$('[role="tabpanel"]', s);
+  majParcours = () => {
+    const li = $$(
+      'li',
+      panneaux.find((p) => !p.hidden)!,
+    );
+    const seuil = innerHeight * 0.62;
+    const i = Math.max(
+      0,
+      li.findLastIndex((l) => l.getBoundingClientRect().top <= seuil),
+    );
+    li.forEach((l, k) => l.classList.toggle('est-active', k === i));
+    tambour.style.setProperty('--n', String(i));
+  };
+  ScrollTrigger.create({ trigger: s, start: 'top bottom', end: 'bottom top', onUpdate: () => majParcours(), onRefresh: () => majParcours() });
+  majParcours();
 }
 
 function titres(): void {
   if (calme.matches) return;
   // Grands titres : les mots montent derrière un cache incliné.
   $$('main h2, .planche h3').forEach((h) => {
-    if (h.closest('.recit-ouverture')) return;
+    if (h.closest('.recit')) return;
     SplitText.create(h, {
       type: 'words',
       mask: 'words',
@@ -84,7 +147,7 @@ function titres(): void {
     gsap.fromTo(
       d.words,
       { opacity: 0.42 },
-      { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: p, start: 'top 78%', end: 'bottom 52%', scrub: true } },
+      { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: p, start: 'top 84%', end: 'bottom 60%', scrub: true } },
     );
   });
   $$('.hero-ligne > span').forEach((l, i) => gsap.from(l, { y: 34, duration: 1.3, delay: i * 0.08, ease: 'expo.out', clearProps: 'transform' }));
@@ -125,4 +188,5 @@ export function initDefilement(): void {
 
 export const rafraichir = (): void => {
   ScrollTrigger.refresh();
+  majParcours();
 };

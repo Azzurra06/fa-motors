@@ -16,6 +16,7 @@ export function initEntete(): void {
       e.classList.toggle('est-cache', y > avant && y > innerHeight * 0.8 && !e.classList.contains('est-ouvert'));
       avant = y;
     }
+    document.documentElement.style.setProperty('--entete', e.classList.contains('est-cache') ? '0px' : '68px');
     const max = document.documentElement.scrollHeight - innerHeight;
     e.style.setProperty('--lu', String(max > 0 ? y / max : 0));
   };

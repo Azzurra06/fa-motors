@@ -2,12 +2,12 @@
 <section class="parcours" data-parcours aria-labelledby="parcours-titre">
   <div class="parcours-tete">
     <h2 id="parcours-titre"><?= $v->t($s['titre']) ?></h2>
-    <div class="onglets" role="tablist" aria-label="Choisir une prestation">
+  </div>
+    <div class="parcours-nav" role="tablist" data-parcours-nav aria-label="Choisir une prestation">
 <?php foreach ($s['variantes'] as $i => $va): ?>
-      <button type="button" role="tab" id="onglet-<?= $v->e($va['id']) ?>" aria-controls="parcours-<?= $v->e($va['id']) ?>" aria-selected="<?= $i ? 'false' : 'true' ?>" tabindex="<?= $i ? -1 : 0 ?>"><?= $v->t($va['nom']) ?></button>
+      <button type="button" role="tab" id="onglet-<?= $v->e($va['id']) ?>" aria-controls="parcours-<?= $v->e($va['id']) ?>" aria-selected="<?= $i ? 'false' : 'true' ?>" tabindex="<?= $i ? -1 : 0 ?>"><?= $v->picto($va['id']) ?><span><?= $v->t($va['nom']) ?></span></button>
 <?php endforeach ?>
     </div>
-  </div>
   <div class="parcours-corps">
     <div class="tambour" aria-hidden="true"><span>0</span><span class="tambour-rouleau"><span data-tambour><i>1</i><i>2</i><i>3</i><i>4</i></span></span></div>
     <div class="parcours-listes">

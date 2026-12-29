@@ -5,14 +5,16 @@ $liens = [
     ['WhatsApp', 'message', $ent['whatsapp'] ? 'https://wa.me/' . preg_replace('/\D/', '', $ent['whatsapp']) . '?text=' . rawurlencode($ent['messageWhatsapp']) : null, 'whatsapp'],
     ['Téléphone', 'telephone', $ent['telephone'] ? 'tel:' . preg_replace('/\s+/', '', $ent['telephone']) : null, 'telephone'],
 ];
+// WhatsApp est l'action principale, les deux autres restent en retrait.
+$corps = fn (string $icone, string $nom): string => $v->icone($icone) . '<span class="bouton-texte" data-texte="' . $nom . '"><span>' . $nom . '</span></span>';
 ?>
 <div class="contacts">
-<?php foreach ($liens as [$nom, $icone, $href, $cle]): ?>
+<?php foreach ($liens as $i => [$nom, $icone, $href, $cle]): $classe = 'bouton ' . ($i ? 'bouton-contour' : 'bouton-plein bouton-fort'); ?>
 <?php if ($href): ?>
-  <a class="contact" href="<?= $v->e($href) ?>"><?= $v->icone($icone) ?><span><?= $nom ?></span></a>
+  <a class="<?= $classe ?>" href="<?= $v->e($href) ?>"><?= $corps($icone, $nom) ?></a>
 <?php elseif (!$v->config->production()): // Coordonnée manquante : signalée en recette, masquée en production. ?>
-  <button type="button" class="contact" data-a-renseigner="<?= $v->t("Numéro à renseigner : champ « {$cle} » dans content/entreprise.json.") ?>"><?= $v->icone($icone) ?><span><?= $nom ?></span></button>
+  <button type="button" class="<?= $classe ?>" data-a-renseigner="<?= $v->t("Numéro à renseigner : champ « {$cle} » dans content/entreprise.json.") ?>"><?= $corps($icone, $nom) ?></button>
 <?php endif ?>
 <?php endforeach ?>
-  <a class="contact" href="<?= $v->url('/contact') ?>"><?= $v->icone('courrier') ?><span>Formulaire</span></a>
+  <a class="bouton bouton-contour" href="<?= $v->url('/contact') ?>"><?= $corps('courrier', 'Formulaire') ?></a>
 </div>

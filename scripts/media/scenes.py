@@ -25,7 +25,9 @@ RELIGHT = {
 # Melange « lumieres installees » : sert d'image fixe (LCP, sans JS, mouvement reduit).
 POSE = {"tube1": 0.35, "tube2": 0.3, "tube3": 0.34, "tube4": 0.3, "tube5": 0.2, "contre": 0.9, "flanc": 0.55, "face": 0.16, "feux": 0.75}
 STILLS = {"duo-trouvee": ("duo_trouvee", 1.0), "duo-cherchee": ("duo_cherchee", 1.35), "carrosserie-avant": ("aa_carrosserie", 1.0),
-          "carrosserie-apres": ("aa_carrosserie", 1.0), "jante-avant": ("aa_jante", 1.1), "jante-apres": ("aa_jante", 1.1)}
+          "carrosserie-apres": ("aa_carrosserie", 1.0), "jante-avant": ("aa_jante", 1.1), "jante-apres": ("aa_jante", 1.1),
+          "detail-carrosserie": ("detail_carrosserie", 1.0), "detail-frein": ("detail_frein", 1.0), "detail-valise": ("detail_valise", 1.0),
+          "detail-echappement": ("detail_echappement", 1.9)}
 CARBONE = np.array([8, 9, 12], np.float32) / 255
 os.makedirs(OUT, exist_ok=True)
 

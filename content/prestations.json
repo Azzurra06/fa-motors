@@ -3,32 +3,40 @@
     {
       "id": "inspection", "rang": "principale", "actif": true,
       "nom": "Inspection avant achat", "chemin": "/inspection-avant-achat",
+      "accroche": "Je la vérifie avant que vous signiez.",
       "resume": "Je vérifie la voiture avec vous, ou à votre place.",
       "cta": "Faire vérifier une voiture", "media": "duo-trouvee"
     },
     {
       "id": "recherche", "rang": "principale", "actif": true,
       "nom": "Recherche de véhicule", "chemin": "/recherche-vehicule",
+      "accroche": "Je trouve, je trie, vous choisissez.",
       "resume": "Vous me donnez un budget et un usage. Je trouve et je trie.",
       "cta": "Confier ma recherche", "media": "duo-cherchee"
     },
     {
       "id": "mecanique", "rang": "complementaire", "actif": true,
       "nom": "Mécanique et entretien", "chemin": "/mecanique-entretien-domicile",
+      "accroche": "Je viens chez vous avec mes outils.",
+      "titre": "Mécanique à domicile", "tarifs": ["mecanique"],
       "resume": "Vidange, freins, batterie, bougies, recherche de panne. Je viens avec mes outils, vous gardez votre journée.",
       "detail": "Selon le véhicule, l'équipement nécessaire et le lieu, certaines interventions doivent se faire en atelier. Je vous le dis avant de me déplacer.",
       "cta": "Obtenir un devis", "media": "mecanicien"
     },
     {
       "id": "nettoyage", "rang": "complementaire", "actif": true,
-      "nom": "Nettoyage à domicile", "chemin": "/nettoyage-automobile-domicile",
+      "nom": "Nettoyage automobile", "chemin": "/nettoyage-automobile-domicile",
+      "accroche": "Intérieur, extérieur, optiques.",
+      "titre": "Nettoyage intérieur et extérieur", "tarifs": ["net-interieur", "net-exterieur", "net-complet"],
       "resume": "Intérieur, extérieur, complet ou approfondi. Et des optiques de phares qui éclairent à nouveau.",
       "detail": "Le lavage dépend de l'emplacement et des règles locales, notamment en période de restriction d'eau.",
       "cta": "Réserver un nettoyage", "media": "lavage"
     },
     {
       "id": "vente", "rang": "complementaire", "actif": true,
-      "nom": "Vendre votre voiture", "chemin": "/accompagnement-vente",
+      "nom": "Accompagnement à la vente", "chemin": "/accompagnement-vente",
+      "accroche": "Préparation, photos et annonce.",
+      "titre": "Accompagnement à la vente", "tarifs": ["vente"],
       "resume": "Préparation, photos, rédaction de l'annonce, conseils pour les visites. Votre voiture se présente sous son vrai jour.",
       "detail": "Je vous aide aussi à réunir les documents à remettre à l'acheteur.",
       "cta": "Préparer ma vente", "media": "citadine"

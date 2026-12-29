@@ -253,5 +253,85 @@
    2000
   ],
   "dossier": "photos"
+ },
+ "detail-pneu": {
+  "largeur": 814,
+  "hauteur": 509,
+  "declinaisons": [
+   480,
+   814
+  ],
+  "dossier": "photos"
+ },
+ "detail-moteur": {
+  "largeur": 1540,
+  "hauteur": 768,
+  "declinaisons": [
+   480,
+   900,
+   1400,
+   1540
+  ],
+  "dossier": "photos"
+ },
+ "detail-habitacle": {
+  "largeur": 1320,
+  "hauteur": 836,
+  "declinaisons": [
+   480,
+   900,
+   1320
+  ],
+  "dossier": "photos"
+ },
+ "detail-optique": {
+  "largeur": 1320,
+  "hauteur": 825,
+  "declinaisons": [
+   480,
+   900,
+   1320
+  ],
+  "dossier": "photos"
+ },
+ "detail-echappement": {
+  "largeur": 1200,
+  "hauteur": 750,
+  "declinaisons": [
+   480,
+   900,
+   1200
+  ],
+  "dossier": "scenes"
+ },
+ "detail-carrosserie": {
+  "largeur": 1200,
+  "hauteur": 750,
+  "declinaisons": [
+   480,
+   900,
+   1200
+  ],
+  "dossier": "scenes"
+ },
+ "detail-frein": {
+  "largeur": 1200,
+  "hauteur": 750,
+  "declinaisons": [
+   480,
+   900,
+   1200
+  ],
+  "dossier": "scenes"
+ },
+ "detail-valise": {
+  "largeur": 1200,
+  "hauteur": 750,
+  "declinaisons": [
+   480,
+   900,
+   1200
+  ],
+  "dossier": "scenes"
  }
 }

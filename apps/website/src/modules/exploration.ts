@@ -12,6 +12,7 @@ export function initExploration(): void {
   const liste = $('[role="tablist"]', s)!;
   const fiches = $$('[data-fiche]', s);
   const ids = $$('[data-point]', liste).map((b) => b.dataset.point!);
+  const rang = $('[data-fiche-rang]', s)!;
   const retour = $<HTMLButtonElement>('[data-vue-ensemble]', s)!;
   let voiture: Voiture | null = null;
   let courant = -1;
@@ -20,16 +21,16 @@ export function initExploration(): void {
     courant = i;
     marquer(i);
     fiches.forEach((f, k) => (f.hidden = k !== i));
-    retour.hidden = i < 0;
+    if (i >= 0) rang.textContent = String(i + 1);
     s.classList.toggle('a-une-fiche', i >= 0);
     voiture?.choisir(i < 0 ? null : ids[i]!);
-    $$('[role="tab"]', liste)[i]?.scrollIntoView({ block: 'nearest', inline: 'center' });
   };
   const marquer = onglets(liste, choisir);
   retour.addEventListener('click', () => {
     choisir(-1);
     $('[role="tab"]', liste)!.focus({ preventScroll: true });
   });
+  $$('[data-pas]', s).forEach((b) => b.addEventListener('click', () => choisir((courant + Number(b.dataset.pas) + ids.length) % ids.length)));
   $$('[data-repere]', s).forEach((b, i) => b.addEventListener('click', () => choisir(i)));
 
   const statique = (): void => {
@@ -43,7 +44,7 @@ export function initExploration(): void {
       if (!proche || lance) return;
       lance = true;
       import('../scenes/voiture')
-        .then((m) => m.creerVoiture($<HTMLCanvasElement>('[data-canvas]', s)!, $('[data-reperes-3d]', s)!, ids))
+        .then((m) => m.creerVoiture($<HTMLCanvasElement>('[data-canvas]', s)!, $('[data-reperes-3d]', s)!, $('[data-rotation]', s)!, ids))
         .then((v) => {
           voiture = v;
           v.choisir(courant < 0 ? null : ids[courant]!);

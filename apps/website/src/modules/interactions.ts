@@ -5,10 +5,18 @@ export function initParcoursOnglets(): void {
   const s = $('[data-parcours]');
   if (!s) return;
   const listes = $$('[role="tabpanel"]', s);
-  const marquer = onglets($('[role="tablist"]', s)!, (i) => {
+  const nav = $('[data-parcours-nav]', s)!;
+  const corps = $('.parcours-corps', s)!;
+  const marquer = onglets(nav, (i) => {
     marquer(i);
     listes.forEach((l, k) => (l.hidden = k !== i));
     rafraichir();
+    // Déjà plus bas dans les étapes : on remonte en douceur à la première du nouveau parcours.
+    // (l'en-tête compact, 68 px, réapparaît quand on remonte : la place lui est réservée)
+    const haut = corps.getBoundingClientRect().top;
+    const ecart = haut - nav.offsetHeight - 68;
+    if (haut < nav.getBoundingClientRect().bottom - 4 && getComputedStyle(nav).position === 'sticky')
+      scrollBy({ top: ecart, behavior: calme.matches ? 'auto' : 'smooth' });
   });
 }
 

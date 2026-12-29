@@ -164,5 +164,56 @@
         0.585
       ]
     ]
+  },
+  "detail-pneu": {
+    "source": "1578844251758-2f71da64c96f",
+    "cadre": [
+      0.33,
+      0.42,
+      0.7,
+      0.767
+    ],
+    "etalonnage": {
+      "expo": 1.15,
+      "sat": 0.35
+    }
+  },
+  "detail-moteur": {
+    "source": "1625047509248-ec889cbff17f",
+    "cadre": [
+      0.3,
+      0.36,
+      1,
+      0.98
+    ],
+    "etalonnage": {
+      "expo": 1.05
+    }
+  },
+  "detail-habitacle": {
+    "source": "1449965408869-eaa3f722e40d",
+    "cadre": [
+      0.4,
+      0.28,
+      1,
+      0.85
+    ],
+    "etalonnage": {
+      "expo": 1.35,
+      "sat": 0.45
+    }
+  },
+  "detail-optique": {
+    "source": "1542282088-fe8426682b8f",
+    "cadre": [
+      0.4,
+      0.5,
+      1,
+      0.75
+    ],
+    "etalonnage": {
+      "expo": 1.2,
+      "sat": 0.7
+    }
   }
 }
