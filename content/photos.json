@@ -1,0 +1,168 @@
+{
+  "annonce": {
+    "source": "1541899481282-d53bffe3c35d",
+    "etalonnage": {
+      "expo": 1.0,
+      "sat": 0.6
+    },
+    "flouter": [
+      [
+        0.785,
+        0.575,
+        0.872,
+        0.672
+      ]
+    ]
+  },
+  "pneus": {
+    "source": "1578844251758-2f71da64c96f",
+    "etalonnage": {
+      "expo": 0.85
+    }
+  },
+  "moteur": {
+    "source": "1486262715619-67b85e0b08d3"
+  },
+  "compteur": {
+    "source": "1498887960847-2a5e46312788",
+    "etalonnage": {
+      "sat": 0.75
+    }
+  },
+  "compartiment": {
+    "source": "1625047509248-ec889cbff17f",
+    "etalonnage": {
+      "expo": 1.05
+    }
+  },
+  "mecanicien": {
+    "source": "1615906655593-ad0386982a0f",
+    "cadre": [
+      0,
+      0.12,
+      1,
+      0.92
+    ],
+    "etalonnage": {
+      "expo": 1.1
+    }
+  },
+  "vidange": {
+    "source": "1487754180451-c456f719a1fc",
+    "etalonnage": {
+      "expo": 0.8,
+      "sat": 0.35
+    },
+    "actif": false
+  },
+  "lavage": {
+    "source": "1607860108855-64acf2078ed9",
+    "flouter": [
+      [
+        0,
+        0.77,
+        0.095,
+        0.91
+      ],
+      [
+        0.185,
+        0.76,
+        0.29,
+        0.91
+      ]
+    ],
+    "etalonnage": {
+      "sat": 0.22,
+      "expo": 0.95
+    }
+  },
+  "mousse": {
+    "source": "1520340356584-f9917d1eea6f",
+    "actif": false
+  },
+  "optique": {
+    "source": "1542282088-fe8426682b8f",
+    "etalonnage": {
+      "expo": 1.2,
+      "sat": 0.7
+    }
+  },
+  "conduite": {
+    "source": "1449965408869-eaa3f722e40d",
+    "etalonnage": {
+      "expo": 0.8,
+      "sat": 0.35
+    }
+  },
+  "parking": {
+    "source": "1590674899484-d5640e854abe",
+    "etalonnage": {
+      "expo": 0.85,
+      "sat": 0.25
+    },
+    "flouter": [
+      [
+        0.385,
+        0.17,
+        0.545,
+        0.265
+      ],
+      [
+        0.405,
+        0.465,
+        0.48,
+        0.515
+      ]
+    ]
+  },
+  "brume": {
+    "source": "1609521263047-f8f205293f24",
+    "etalonnage": {
+      "expo": 1.15
+    },
+    "actif": false
+  },
+  "citadine": {
+    "source": "1549317661-bd32c8ce0db2",
+    "etalonnage": {
+      "expo": 0.72,
+      "sat": 0.4
+    }
+  },
+  "mains": {
+    "source": "1619642751034-765dfdf7c58e",
+    "etalonnage": {
+      "expo": 1.25,
+      "sat": 0.2
+    }
+  },
+  "outils": {
+    "source": "1530046339160-ce3e530c7d2f",
+    "etalonnage": {
+      "expo": 0.8
+    },
+    "actif": false
+  },
+  "echappement": {
+    "source": "1520340356584-f9917d1eea6f",
+    "cadre": [
+      0.42,
+      0.42,
+      0.86,
+      1
+    ],
+    "etalonnage": {
+      "expo": 0.5,
+      "sat": 0.45,
+      "contrast": 1.45
+    },
+    "flouter": [
+      [
+        0.67,
+        0.445,
+        0.8,
+        0.585
+      ]
+    ]
+  }
+}

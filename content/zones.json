@@ -1,0 +1,11 @@
+{
+  "_note": "Point de départ et paliers FICTIFS, à remplacer par les conditions réelles de Foued. Les distances sont calculées à vol d'oiseau.",
+  "demo": true,
+  "depart": "Montpellier",
+  "paliers": [
+    { "km": 20, "nom": "Zone 1", "texte": "Je me déplace facilement chez vous, y compris pour un simple nettoyage." },
+    { "km": 50, "nom": "Zone 2", "texte": "Je me déplace chez vous. Des frais de déplacement peuvent s'ajouter, toujours annoncés avant." },
+    { "km": 200, "nom": "Zone 3", "texte": "Je me déplace sur rendez-vous, en priorité pour une inspection ou une recherche. Les frais sont fixés avec vous avant le départ." }
+  ],
+  "reperes": ["Montpellier", "Nîmes", "Béziers", "Alès", "Sète", "Lunel", "Beaucaire", "Lodève", "Le Vigan"]
+}

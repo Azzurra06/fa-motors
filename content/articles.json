@@ -1,0 +1,8 @@
+{
+  "_note": "Sujets proposés pour le lancement du blog. Les articles complets seront rédigés au lot 2.",
+  "articles": [
+    { "titre": "Lire une annonce sans se faire avoir", "chapeau": "Kilométrage rond, photos de nuit, « à saisir rapidement » : les formules qui doivent vous faire poser une question de plus.", "theme": "Avant l'achat", "media": "parking", "chemin": "/conseils" },
+    { "titre": "Les dix minutes d'essai qui comptent", "chapeau": "Ce qu'il faut écouter, sentir et tester au volant.", "theme": "Essai routier", "media": "conduite", "chemin": "/conseils" },
+    { "titre": "Quels frais prévoir juste après l'achat ?", "chapeau": "Vidange, pneus, distribution : gardez une réserve.", "theme": "Budget", "media": "compartiment", "chemin": "/conseils" }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "questions": [
+    { "q": "Est-ce que je dois être présent pendant l'inspection ?", "r": "Non. Si vous êtes là, je vous montre tout au fur et à mesure. Sinon, je m'organise avec le vendeur et vous recevez mes observations avec des photos et des vidéos." },
+    { "q": "Que se passe-t-il si la voiture ne vaut pas le coup ?", "r": "Je vous le dis, avec les raisons. Vous restez libre de votre décision. Mieux vaut un déplacement pour rien qu'un achat que vous regrettez." },
+    { "q": "Est-ce que votre inspection garantit l'absence de panne ?", "r": "Non, et personne ne peut vous le garantir sur une voiture d'occasion. Je vérifie ce qui est visible et accessible le jour de ma visite, sans démontage. Mon avis ne remplace ni le contrôle technique, ni une expertise." },
+    { "q": "Je n'y connais rien en voitures. C'est un problème ?", "r": "C'est même pour ça que je fais ce métier. Je vous explique les choses simplement, sans jargon, et vous pouvez me poser toutes vos questions." },
+    { "q": "La voiture est loin de chez moi. Vous pouvez y aller ?", "r": "Oui, dans tout l'Hérault et le Gard. Les conditions de déplacement dépendent de la distance. Envoyez-moi le lien de l'annonce, je vous réponds avec un prix clair avant de partir." },
+    { "q": "Vous intervenez le week-end ?", "r": "Oui, selon mon planning. C'est souvent le moment le plus simple pour les vendeurs particuliers comme pour vous." },
+    { "q": "Toutes les réparations sont possibles à domicile ?", "r": "Non. L'entretien courant et beaucoup de petites réparations, oui. Dès qu'il faut un pont ou un équipement d'atelier, je vous le dis avant de me déplacer." }
+  ]
+}

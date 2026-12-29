@@ -1,0 +1,27 @@
+{
+  "nom": "FA Motors",
+  "nomLong": "Motors",
+  "signature": "Achetez mieux. Roulez sereinement.",
+  "fondateur": "Foued Addou",
+  "prenom": "Foued",
+  "metier": "Conseiller et mécanicien automobile indépendant",
+  "zone": "Hérault (34) et Gard (30)",
+  "url": null,
+  "telephone": null,
+  "whatsapp": null,
+  "email": null,
+  "messageWhatsapp": "Bonjour Foued, je vous contacte depuis votre site au sujet d'une voiture.",
+  "monogramme": {
+    "viewBox": "0 0 168 100",
+    "structure": "M0 100H20L49.5 18H105.5L76 100H96L122 27.8L148 100H168L132 0H36Z",
+    "accent": "M46.5 42H83L76.5 60H40Z"
+  },
+  "couleurs": {
+    "carbone": "#08090c",
+    "nuit": "#091426",
+    "marine": "#102447",
+    "polaire": "#f7f9fc",
+    "aluminium": "#a1a8b5",
+    "accent": "#397bff"
+  }
+}

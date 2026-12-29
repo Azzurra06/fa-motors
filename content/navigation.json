@@ -1,0 +1,34 @@
+{
+  "principale": [
+    { "libelle": "Accueil", "chemin": "/" },
+    { "libelle": "Prestations", "chemin": "/inspection-avant-achat", "menu": "prestations" },
+    { "libelle": "Tarifs", "chemin": "/tarifs" },
+    { "libelle": "À propos", "chemin": "/a-propos" },
+    { "libelle": "Conseils", "chemin": "/conseils" },
+    { "libelle": "Contact", "chemin": "/contact" }
+  ],
+  "action": { "libelle": "Prendre rendez-vous", "chemin": "/reservation" },
+  "legale": [
+    { "libelle": "Mentions légales", "chemin": "/mentions-legales" },
+    { "libelle": "Confidentialité", "chemin": "/confidentialite" },
+    { "libelle": "CGV", "chemin": "/conditions-generales-de-vente" },
+    { "libelle": "Crédits", "chemin": "/credits" }
+  ],
+  "enPreparation": {
+    "/inspection-avant-achat": { "titre": "Inspection avant achat", "lot": 2 },
+    "/recherche-vehicule": { "titre": "Recherche de véhicule", "lot": 2 },
+    "/mecanique-entretien-domicile": { "titre": "Mécanique et entretien à domicile", "lot": 2 },
+    "/nettoyage-automobile-domicile": { "titre": "Nettoyage automobile à domicile", "lot": 2 },
+    "/accompagnement-vente": { "titre": "Accompagnement à la vente", "lot": 2 },
+    "/tarifs": { "titre": "Tarifs et formules", "lot": 2 },
+    "/a-propos": { "titre": "À propos", "lot": 2 },
+    "/conseils": { "titre": "Conseils automobiles", "lot": 2 },
+    "/contact": { "titre": "Contact", "lot": 2 },
+    "/devis": { "titre": "Demande de devis", "lot": 4 },
+    "/simulateur": { "titre": "Simulateur de tarif", "lot": 4 },
+    "/reservation": { "titre": "Réservation", "lot": 5 },
+    "/mentions-legales": { "titre": "Mentions légales", "lot": 2 },
+    "/confidentialite": { "titre": "Politique de confidentialité", "lot": 2 },
+    "/conditions-generales-de-vente": { "titre": "Conditions générales de vente", "lot": 2 }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "_note": "Montants FICTIFS (demo: true), en centimes. Tant que demo vaut true, un prix n'est jamais affiché lorsque APP_ENV=production : il est remplacé par « Sur devis ». Voir FA\\Site\\Content\\Tarif.",
+  "groupes": [
+    {
+      "nom": "Avant l'achat",
+      "lignes": [
+        { "id": "annonce", "nom": "Analyse d'annonce", "aide": "Je lis l'annonce et l'historique disponible, je vous dis si elle mérite le déplacement.", "mode": "a_partir_de", "montant": 2900, "demo": true },
+        { "id": "inspection", "nom": "Inspection avant achat", "aide": "Contrôle visuel, valise, essai routier si les conditions le permettent, photos et vidéos.", "mode": "a_partir_de", "montant": 9900, "demo": true },
+        { "id": "recherche", "nom": "Recherche personnalisée", "aide": "Budget, usage, modèles conseillés, puis une présélection d'annonces triées.", "mode": "a_partir_de", "montant": 14900, "demo": true },
+        { "id": "recherche-inspection", "nom": "Recherche et inspection", "aide": "La recherche, puis la vérification sur place de la voiture retenue.", "mode": "a_partir_de", "montant": 22900, "demo": true },
+        { "id": "complet", "nom": "Accompagnement complet", "aide": "De la définition du besoin jusqu'à la négociation et aux papiers.", "mode": "a_partir_de", "montant": 29900, "demo": true }
+      ]
+    },
+    {
+      "nom": "Au quotidien",
+      "lignes": [
+        { "id": "diagnostic", "nom": "Diagnostic électronique", "aide": "Lecture des calculateurs à la valise et explication des défauts relevés.", "mode": "a_partir_de", "montant": 3900, "demo": true },
+        { "id": "mecanique", "nom": "Mécanique", "aide": "Le prix dépend du modèle, des pièces et du temps. Je chiffre avant d'intervenir.", "mode": "devis", "montant": null, "demo": false },
+        { "id": "net-interieur", "nom": "Nettoyage intérieur", "aide": "Aspiration, plastiques, vitres et textiles.", "mode": "a_partir_de", "montant": 4900, "demo": true },
+        { "id": "net-exterieur", "nom": "Nettoyage extérieur", "aide": "Carrosserie, jantes, vitres.", "mode": "a_partir_de", "montant": 2900, "demo": true },
+        { "id": "net-complet", "nom": "Nettoyage complet", "aide": "Intérieur et extérieur dans la même visite.", "mode": "a_partir_de", "montant": 6900, "demo": true },
+        { "id": "optiques", "nom": "Rénovation des optiques", "aide": "Pour des phares ternis ou jaunis.", "mode": "a_partir_de", "montant": 5900, "demo": true },
+        { "id": "vente", "nom": "Accompagnement à la vente", "aide": "Préparation, photos, annonce et conseils pour les visites.", "mode": "a_partir_de", "montant": 8900, "demo": true }
+      ]
+    }
+  ]
+}

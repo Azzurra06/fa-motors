@@ -1,0 +1,110 @@
+{
+  "seo": {
+    "titre": "Inspection et recherche de voiture d'occasion - Hérault et Gard",
+    "description": "Foued Addou, mécanicien automobile indépendant, vous aide à trouver et vérifier votre voiture d'occasion à Montpellier, Nîmes et dans tout l'Hérault et le Gard."
+  },
+  "hero": {
+    "titre": ["Achetez mieux.", "Roulez sereinement."],
+    "texte": "Je vous accompagne dans la recherche, la vérification et l'entretien de votre voiture, partout dans l'Hérault et le Gard.",
+    "actions": [
+      { "libelle": "J'ai trouvé une voiture", "aide": "Je la vérifie pour vous", "chemin": "/inspection-avant-achat" },
+      { "libelle": "Je cherche une voiture", "aide": "Je la trouve avec vous", "chemin": "/recherche-vehicule" }
+    ],
+    "secondaire": { "intro": "Déjà au volant ?", "liens": [
+      { "libelle": "Mécanique et entretien", "chemin": "/mecanique-entretien-domicile" },
+      { "libelle": "Nettoyage", "chemin": "/nettoyage-automobile-domicile" }
+    ] }
+  },
+  "reassurance": [
+    { "valeur": "4 ans", "texte": "d'expérience chez Peugeot" },
+    { "valeur": "Occasion", "texte": "j'ai été responsable de véhicules d'occasion" },
+    { "valeur": "À domicile", "texte": "je viens à vous, ou à la voiture" },
+    { "valeur": "Week-end", "texte": "disponible selon mon planning" }
+  ],
+  "recit": {
+    "titre": "Une belle annonce ne dit pas tout.",
+    "intro": "Peinture brillante, belles photos, vendeur sympathique. Regardons-la de plus près.",
+    "annonce": { "modele": "Citadine essence", "details": ["Première main", "68 000 km", "Très bon état"], "prix": "8 490 €", "mention": "Annonce fictive" },
+    "etapes": [
+      { "phrase": "Pneus récents", "media": "pneus", "titre": "Récents, mais de quelle année ?", "texte": "La date de fabrication est gravée sur le flanc. Je la lis, et je regarde si l'usure est régulière." },
+      { "phrase": "Freins OK", "media": "aa-disque", "titre": "Un disque usé se voit à travers la jante.", "texte": "Encore faut-il savoir quoi regarder. Des freins à refaire, ça se chiffre avant de signer." },
+      { "phrase": "Moteur, rien à signaler", "media": "moteur", "titre": "Un moteur trop propre pose aussi question.", "texte": "Je cherche les fuites apparentes, les durites fatiguées, les niveaux anormaux." },
+      { "phrase": "Aucun voyant allumé", "media": "compteur", "titre": "Un voyant, ça s'efface.", "texte": "La valise peut faire apparaître des défauts que le tableau de bord n'affiche pas." },
+      { "phrase": "Entretien suivi", "media": null, "titre": "Suivi par qui, et jusqu'à quand ?", "texte": "Je compare le carnet, les factures et le kilométrage. Les trous racontent souvent quelque chose." }
+    ],
+    "conclusion": "Rien de tout cela n'est forcément grave. Encore faut-il le savoir avant."
+  },
+  "duo": [
+    { "prestation": "inspection", "titre": "Vous avez trouvé la bonne voiture ?", "texte": "Envoyez-moi l'annonce. Je vais la voir, avec vous ou à votre place, et je vous dis ce que j'en pense." },
+    { "prestation": "recherche", "titre": "Vous ne savez pas encore laquelle choisir ?", "texte": "Votre budget, vos trajets, vos contraintes. Je trie le marché et je ne vous présente que des voitures qui vous correspondent." }
+  ],
+  "exploration": {
+    "titre": "Ce que je vérifie pour vous.",
+    "texte": "Tournez autour de la voiture et choisissez un point de contrôle.",
+    "points": [
+      { "id": "moteur", "nom": "Moteur", "media": "compartiment", "texte": "J'ouvre, j'écoute, je contrôle les niveaux et je cherche les fuites apparentes.", "signes": ["Suintement d'huile", "Liquide de refroidissement trouble", "Démarrage hésitant"] },
+      { "id": "carrosserie", "nom": "Carrosserie", "media": "carrosserie-apres", "texte": "Alignements, teintes, vernis. Une réparation bien faite n'est pas un défaut, à condition d'être annoncée.", "signes": ["Écarts irréguliers", "Différence de teinte", "Traces de peinture sur les joints"] },
+      { "id": "optiques", "nom": "Optiques", "media": "optique", "texte": "Je vérifie tous les éclairages et l'état des optiques, qui comptent aussi au contrôle technique.", "signes": ["Optique jaunie", "Buée à l'intérieur", "Phare plus récent que l'autre"] },
+      { "id": "pneumatiques", "nom": "Pneus", "media": "pneus", "texte": "Profondeur, âge, marque, régularité de l'usure. Quatre pneus racontent la géométrie de la voiture.", "signes": ["Usure sur un seul bord", "Flanc craquelé", "Montes dépareillées"] },
+      { "id": "freinage", "nom": "Freins", "media": "aa-disque", "texte": "J'observe les disques et plaquettes accessibles sans démontage, puis je teste le freinage à l'essai.", "signes": ["Disque creusé", "Vibration à la pédale", "Voiture qui tire d'un côté"] },
+      { "id": "habitacle", "nom": "Habitacle", "media": "conduite", "texte": "L'usure du volant, du siège et des pédales doit coller avec le kilométrage affiché.", "signes": ["Volant lissé à faible kilométrage", "Humidité au plancher", "Commande inactive"] },
+      { "id": "electronique", "nom": "Électronique", "media": "compteur", "texte": "Je branche la valise et je lis les défauts enregistrés par les calculateurs.", "signes": ["Voyant qui ne s'allume pas au contact", "Défauts effacés récemment", "Batterie faible"] },
+      { "id": "echappement", "nom": "Échappement", "media": "echappement", "texte": "Couleur des fumées, bruit, corrosion visible. L'arrière de la voiture parle beaucoup du moteur.", "signes": ["Fumée bleue ou blanche persistante", "Bruit métallique", "Corrosion avancée"] }
+    ]
+  },
+  "parcours": {
+    "titre": "Comment ça se passe.",
+    "variantes": [
+      { "id": "inspection", "nom": "Inspection", "etapes": [
+        ["Vous m'expliquez votre besoin.", "Vous m'envoyez le lien de l'annonce et vos questions. Je vous dis si elle mérite le déplacement."],
+        ["Nous organisons l'intervention.", "Je contacte le vendeur et je cale un créneau, avec ou sans vous."],
+        ["Je vérifie le véhicule.", "Documents, mécanique visible, électronique, essai routier si les conditions le permettent."],
+        ["Je vous partage mes observations.", "Photos, vidéos, frais à prévoir et conseils pour négocier. La décision reste la vôtre."] ] },
+      { "id": "recherche", "nom": "Recherche", "etapes": [
+        ["Vous m'expliquez votre besoin.", "Budget, trajets, famille, envies. On parle de votre usage avant de parler de modèles."],
+        ["Je vous conseille des modèles.", "Je vous propose les modèles et motorisations qui tiennent la route pour vous."],
+        ["Je trie les annonces.", "J'écarte, je compare, j'appelle les vendeurs. Vous recevez une sélection courte."],
+        ["On va voir la bonne.", "J'organise la visite. L'inspection sur place est possible en option."] ] },
+      { "id": "entretien", "nom": "Entretien", "etapes": [
+        ["Vous m'expliquez votre besoin.", "Modèle, kilométrage, symptômes. Une photo ou une vidéo aide beaucoup."],
+        ["Je vous envoie un devis.", "Vous connaissez le prix avant que je sorte un outil."],
+        ["Je viens chez vous.", "J'interviens sur place quand le véhicule et le lieu le permettent."],
+        ["Je vous explique ce que j'ai fait.", "Et ce qu'il faudra surveiller dans les prochains mois."] ] },
+      { "id": "nettoyage", "nom": "Nettoyage", "etapes": [
+        ["Vous m'expliquez votre besoin.", "Type de véhicule, état général, options. Quelques photos suffisent."],
+        ["Nous choisissons la formule.", "Intérieur, extérieur, complet ou approfondi."],
+        ["Je viens chez vous.", "Je vérifie simplement l'emplacement et les règles locales avant."],
+        ["Vous retrouvez votre voiture.", "On fait le tour ensemble avant que je parte."] ] }
+    ]
+  },
+  "apres": { "titre": "Et après l'achat ?", "texte": "Une fois la voiture chez vous, je reste votre contact." },
+  "comparateur": {
+    "titre": "Le même angle. Pas la même voiture.",
+    "texte": "Faites glisser la ligne.",
+    "mention": "Démonstration en images de synthèse. Les réalisations de Foued prendront leur place ici.",
+    "realisations": [
+      { "nom": "Carrosserie", "avant": "carrosserie-avant", "apres": "carrosserie-apres", "demo": true },
+      { "nom": "Jantes", "avant": "jante-avant", "apres": "jante-apres", "demo": true }
+    ]
+  },
+  "tarifs": { "titre": "Le prix, avant la visite.", "texte": "Vous savez ce que vous payez avant que je prenne la route." },
+  "foued": {
+    "titre": "Je m'appelle Foued.",
+    "paragraphes": [
+      "Je suis mécanicien automobile de formation. J'ai passé quatre ans chez Peugeot, deux en alternance puis deux en CDI, à l'atelier et comme responsable des véhicules d'occasion.",
+      "J'ai donc vu les voitures des deux côtés : celles qu'on répare et celles qu'on vend. C'est ce regard que je mets à votre service.",
+      "Avec moi, vous parlez directement à la personne qui se déplace. Je vous explique ce que je vois avec des mots simples, et vous décidez."
+    ],
+    "parcours": [
+      { "titre": "BTS en mécanique automobile", "texte": "Intitulé exact à confirmer", "aConfirmer": true },
+      { "titre": "Peugeot, en alternance", "texte": "2 ans" },
+      { "titre": "Peugeot, en CDI", "texte": "2 ans" },
+      { "titre": "Conseiller et mécanicien indépendant", "texte": "Hérault et Gard" }
+    ],
+    "portrait": { "media": "mains", "provisoire": true, "mention": "Portrait de Foued à venir" }
+  },
+  "zone": { "titre": "Où êtes-vous ?", "texte": "Tapez votre commune ou votre code postal pour connaître les conditions de déplacement." },
+  "conseils": { "titre": "Avant de signer, lisez ça." },
+  "faq": { "titre": "Vous vous demandez sûrement." },
+  "final": { "titre": "On regarde votre prochaine voiture ensemble ?", "texte": "Un lien d'annonce, une question, un doute. Écrivez-moi, je vous réponds personnellement." }
+}

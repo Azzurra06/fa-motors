@@ -1,0 +1,37 @@
+{
+  "prestations": [
+    {
+      "id": "inspection", "rang": "principale", "actif": true,
+      "nom": "Inspection avant achat", "chemin": "/inspection-avant-achat",
+      "resume": "Je vérifie la voiture avec vous, ou à votre place.",
+      "cta": "Faire vérifier une voiture", "media": "duo-trouvee"
+    },
+    {
+      "id": "recherche", "rang": "principale", "actif": true,
+      "nom": "Recherche de véhicule", "chemin": "/recherche-vehicule",
+      "resume": "Vous me donnez un budget et un usage. Je trouve et je trie.",
+      "cta": "Confier ma recherche", "media": "duo-cherchee"
+    },
+    {
+      "id": "mecanique", "rang": "complementaire", "actif": true,
+      "nom": "Mécanique et entretien", "chemin": "/mecanique-entretien-domicile",
+      "resume": "Vidange, freins, batterie, bougies, recherche de panne. Je viens avec mes outils, vous gardez votre journée.",
+      "detail": "Selon le véhicule, l'équipement nécessaire et le lieu, certaines interventions doivent se faire en atelier. Je vous le dis avant de me déplacer.",
+      "cta": "Obtenir un devis", "media": "mecanicien"
+    },
+    {
+      "id": "nettoyage", "rang": "complementaire", "actif": true,
+      "nom": "Nettoyage à domicile", "chemin": "/nettoyage-automobile-domicile",
+      "resume": "Intérieur, extérieur, complet ou approfondi. Et des optiques de phares qui éclairent à nouveau.",
+      "detail": "Le lavage dépend de l'emplacement et des règles locales, notamment en période de restriction d'eau.",
+      "cta": "Réserver un nettoyage", "media": "lavage"
+    },
+    {
+      "id": "vente", "rang": "complementaire", "actif": true,
+      "nom": "Vendre votre voiture", "chemin": "/accompagnement-vente",
+      "resume": "Préparation, photos, rédaction de l'annonce, conseils pour les visites. Votre voiture se présente sous son vrai jour.",
+      "detail": "Je vous aide aussi à réunir les documents à remettre à l'acheteur.",
+      "cta": "Préparer ma vente", "media": "citadine"
+    }
+  ]
+}

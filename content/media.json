@@ -1,0 +1,257 @@
+{
+ "annonce": {
+  "largeur": 2000,
+  "hauteur": 1334,
+  "declinaisons": [
+   480,
+   900,
+   1400,
+   2000
+  ],
+  "dossier": "photos"
+ },
+ "pneus": {
+  "largeur": 2000,
+  "hauteur": 1333,
+  "declinaisons": [
+   480,
+   900,
+   1400,
+   2000
+  ],
+  "dossier": "photos"
+ },
+ "moteur": {
+  "largeur": 2000,
+  "hauteur": 1125,
+  "declinaisons": [
+   480,
+   900,
+   1400,
+   2000
+  ],
+  "dossier": "photos"
+ },
+ "compteur": {
+  "largeur": 2000,
+  "hauteur": 1335,
+  "declinaisons": [
+   480,
+   900,
+   1400,
+   2000
+  ],
+  "dossier": "photos"
+ },
+ "compartiment": {
+  "largeur": 2000,
+  "hauteur": 1125,
+  "declinaisons": [
+   480,
+   900,
+   1400,
+   2000
+  ],
+  "dossier": "photos"
+ },
+ "mecanicien": {
+  "largeur": 2000,
+  "hauteur": 2400,
+  "declinaisons": [
+   480,
+   900,
+   1400,
+   2000
+  ],
+  "dossier": "photos"
+ },
+ "optique": {
+  "largeur": 2000,
+  "hauteur": 3000,
+  "declinaisons": [
+   480,
+   900,
+   1400,
+   2000
+  ],
+  "dossier": "photos"
+ },
+ "conduite": {
+  "largeur": 2000,
+  "hauteur": 1334,
+  "declinaisons": [
+   480,
+   900,
+   1400,
+   2000
+  ],
+  "dossier": "photos"
+ },
+ "parking": {
+  "largeur": 2000,
+  "hauteur": 1339,
+  "declinaisons": [
+   480,
+   900,
+   1400,
+   2000
+  ],
+  "dossier": "photos"
+ },
+ "citadine": {
+  "largeur": 2000,
+  "hauteur": 1334,
+  "declinaisons": [
+   480,
+   900,
+   1400,
+   2000
+  ],
+  "dossier": "photos"
+ },
+ "mains": {
+  "largeur": 2000,
+  "hauteur": 1500,
+  "declinaisons": [
+   480,
+   900,
+   1400,
+   2000
+  ],
+  "dossier": "photos"
+ },
+ "hero-d": {
+  "largeur": 1920,
+  "hauteur": 1080,
+  "declinaisons": [
+   480,
+   900,
+   1920
+  ],
+  "dossier": "scenes"
+ },
+ "hero-m": {
+  "largeur": 900,
+  "hauteur": 1600,
+  "declinaisons": [
+   480,
+   900
+  ],
+  "dossier": "scenes"
+ },
+ "final": {
+  "largeur": 1920,
+  "hauteur": 1080,
+  "declinaisons": [
+   480,
+   900,
+   1920
+  ],
+  "dossier": "scenes"
+ },
+ "duo-trouvee": {
+  "largeur": 1200,
+  "hauteur": 1400,
+  "declinaisons": [
+   480,
+   900,
+   1200
+  ],
+  "dossier": "scenes"
+ },
+ "duo-cherchee": {
+  "largeur": 1200,
+  "hauteur": 1400,
+  "declinaisons": [
+   480,
+   900,
+   1200
+  ],
+  "dossier": "scenes"
+ },
+ "carrosserie-avant": {
+  "largeur": 1600,
+  "hauteur": 1000,
+  "declinaisons": [
+   480,
+   900,
+   1400,
+   1600
+  ],
+  "dossier": "scenes"
+ },
+ "carrosserie-apres": {
+  "largeur": 1600,
+  "hauteur": 1000,
+  "declinaisons": [
+   480,
+   900,
+   1400,
+   1600
+  ],
+  "dossier": "scenes"
+ },
+ "jante-avant": {
+  "largeur": 1600,
+  "hauteur": 1000,
+  "declinaisons": [
+   480,
+   900,
+   1400,
+   1600
+  ],
+  "dossier": "scenes"
+ },
+ "jante-apres": {
+  "largeur": 1600,
+  "hauteur": 1000,
+  "declinaisons": [
+   480,
+   900,
+   1400,
+   1600
+  ],
+  "dossier": "scenes"
+ },
+ "aa-disque": {
+  "largeur": 1040,
+  "hauteur": 800,
+  "declinaisons": [
+   480,
+   900,
+   1040
+  ],
+  "dossier": "scenes"
+ },
+ "explorateur": {
+  "largeur": 1920,
+  "hauteur": 1080,
+  "declinaisons": [
+   480,
+   900,
+   1920
+  ],
+  "dossier": "scenes"
+ },
+ "echappement": {
+  "largeur": 968,
+  "hauteur": 719,
+  "declinaisons": [
+   480,
+   900,
+   968
+  ],
+  "dossier": "photos"
+ },
+ "lavage": {
+  "largeur": 2000,
+  "hauteur": 1334,
+  "declinaisons": [
+   480,
+   900,
+   1400,
+   2000
+  ],
+  "dossier": "photos"
+ }
+}
