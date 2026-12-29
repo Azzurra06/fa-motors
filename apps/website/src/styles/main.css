@@ -1,0 +1,10 @@
+@import 'tailwindcss/theme' layer(theme);
+@import 'tailwindcss/preflight' layer(base);
+@import 'tailwindcss/utilities' layer(utilities) source('../../templates');
+@import '../../../../packages/ui/tokens.css';
+@import './fonts.css';
+@import './base.css' layer(components);
+@import './entete.css' layer(components);
+@import './ouverture.css' layer(components);
+@import './preuves.css' layer(components);
+@import './suite.css' layer(components);

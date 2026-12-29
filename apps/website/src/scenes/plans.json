@@ -1,0 +1,137 @@
+{
+ "hero_d": {
+  "gamma": 3.0,
+  "lampes": [
+   {
+    "nom": "tube1",
+    "expo": 7.4286,
+    "pose": 0.35
+   },
+   {
+    "nom": "tube2",
+    "expo": 8.6667,
+    "pose": 0.3
+   },
+   {
+    "nom": "tube3",
+    "expo": 7.6471,
+    "pose": 0.34
+   },
+   {
+    "nom": "tube4",
+    "expo": 6.9774,
+    "pose": 0.3
+   },
+   {
+    "nom": "tube5",
+    "expo": 4.4353,
+    "pose": 0.2
+   },
+   {
+    "nom": "contre",
+    "expo": 2.8889,
+    "pose": 0.9
+   },
+   {
+    "nom": "flanc",
+    "expo": 3.5644,
+    "pose": 0.55
+   },
+   {
+    "nom": "face",
+    "expo": 0.5628,
+    "pose": 0.16
+   },
+   {
+    "nom": "feux",
+    "expo": 3.4667,
+    "pose": 0.75
+   }
+  ]
+ },
+ "hero_m": {
+  "gamma": 3.0,
+  "lampes": [
+   {
+    "nom": "tube1",
+    "expo": 7.4286,
+    "pose": 0.35
+   },
+   {
+    "nom": "tube2",
+    "expo": 8.6667,
+    "pose": 0.3
+   },
+   {
+    "nom": "tube3",
+    "expo": 7.6471,
+    "pose": 0.34
+   },
+   {
+    "nom": "tube4",
+    "expo": 5.5704,
+    "pose": 0.3
+   },
+   {
+    "nom": "tube5",
+    "expo": 4.0906,
+    "pose": 0.2
+   },
+   {
+    "nom": "contre",
+    "expo": 2.8889,
+    "pose": 0.9
+   },
+   {
+    "nom": "flanc",
+    "expo": 1.1638,
+    "pose": 0.55
+   },
+   {
+    "nom": "face",
+    "expo": 0.5467,
+    "pose": 0.16
+   },
+   {
+    "nom": "feux",
+    "expo": 3.4667,
+    "pose": 0.75
+   }
+  ]
+ },
+ "final": {
+  "gamma": 3.0,
+  "lampes": [
+   {
+    "nom": "tube1",
+    "expo": 5.3714,
+    "pose": 0.35
+   },
+   {
+    "nom": "tube2",
+    "expo": 8.6667,
+    "pose": 0.3
+   },
+   {
+    "nom": "tube3",
+    "expo": 7.6471,
+    "pose": 0.34
+   },
+   {
+    "nom": "contre",
+    "expo": 1.5673,
+    "pose": 0.9
+   },
+   {
+    "nom": "flanc",
+    "expo": 3.2156,
+    "pose": 0.55
+   },
+   {
+    "nom": "feux",
+    "expo": 0.9908,
+    "pose": 0.75
+   }
+  ]
+ }
+}
